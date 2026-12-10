@@ -1,0 +1,99 @@
+plugins { id 'com.android.application' }
+
+def mapSdkEnabled = providers.gradleProperty('QINGLAN_MAPS').orElse('false').get().toBoolean()
+def amapVersion = '11.2.100_loc11.2.100_sea9.8.1'
+configurations { amapSdk }
+android {
+    namespace 'com.qinglan.qimen'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'com.qinglan.publicapp'
+        minSdk 26
+        targetSdk 35
+        versionCode 3
+        versionName '0.3.0'
+        buildConfigField 'boolean', 'MAPS_ENABLED', mapSdkEnabled.toString()
+        buildConfigField 'boolean', 'MEASUREMENT', 'false'
+        buildConfigField 'boolean', 'CLOUD', 'false'
+        buildConfigField 'boolean', 'CLOUD_DIAGNOSTICS', 'false'
+        manifestPlaceholders = [amapKey: providers.gradleProperty('AMAP_KEY').orElse('').get(), appLabel: '青岚公开版']
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+    }
+    buildFeatures { buildConfig true }
+    packaging { resources { excludes += ['assets/**', 'lib/**'] } }
+    buildTypes {
+        debug { debuggable true }
+        release { minifyEnabled false }
+        cloud {
+            initWith release
+            debuggable false
+            signingConfig signingConfigs.debug
+            applicationIdSuffix '.cloud'
+            versionNameSuffix '-cloud-pilot'
+            buildConfigField 'boolean', 'CLOUD', 'true'
+            buildConfigField 'boolean', 'CLOUD_DIAGNOSTICS', providers.gradleProperty('QINGLAN_CLOUD_DIAGNOSTICS').orElse('false').get()
+            manifestPlaceholders = [amapKey: '', appLabel: '青岚云端']
+            matchingFallbacks = ['release']
+        }
+        benchmark {
+            initWith debug
+            applicationIdSuffix '.benchmark'
+            versionNameSuffix '-benchmark'
+            buildConfigField 'boolean', 'MEASUREMENT', 'true'
+            manifestPlaceholders = [amapKey: '', appLabel: '青岚帧率测试']
+            matchingFallbacks = ['debug']
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets.main {
+        java.srcDirs += [mapSdkEnabled ? 'src/maps/java' : 'src/noMaps/java']
+        if (mapSdkEnabled) {
+        assets.srcDirs += [layout.buildDirectory.dir('generated/amap/assets').get().asFile]
+        jniLibs.srcDirs += [layout.buildDirectory.dir('generated/amap/lib').get().asFile]
+        }
+    }
+    ['debug','release','benchmark'].each { variant ->
+        sourceSets.getByName(variant).assets.srcDir(layout.buildDirectory.dir('generated/web').get().asFile)
+    }
+    sourceSets.getByName('cloud').assets.srcDir(layout.buildDirectory.dir('generated/cloud-web').get().asFile)
+}
+dependencies {
+    if (mapSdkEnabled) {
+    implementation 'com.baidu.lbsyun:BaiduMapSDK_Map:8.2.0'
+    implementation 'com.baidu.lbsyun:BaiduMapSDK_Search:8.2.0'
+    implementation 'com.baidu.lbsyun:BaiduMapSDK_Util:8.2.0'
+    implementation "com.amap.api:3dmap-location-search:${amapVersion}"
+    amapSdk "com.amap.api:3dmap-location-search:${amapVersion}"
+    }
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}
+androidComponents {
+    onVariants(selector().withBuildType('cloud')) { variant ->
+        variant.outputs.each { output ->
+            output.versionCode.set(4)
+            output.versionName.set('0.2.3-cloud-pilot')
+        }
+    }
+}
+tasks.register('bundleWeb', Sync) {
+    from '../../dist'
+    into layout.buildDirectory.dir('generated/web/web')
+    doFirst { if (!file('../../dist/index.html').exists()) throw new GradleException('Run npm run build in the project root before packaging Android.') }
+}
+tasks.register('bundleCloudWeb', Sync) {
+    from '../../dist-cloud'
+    into layout.buildDirectory.dir('generated/cloud-web/web')
+    doFirst { if (!file('../../dist-cloud/index.html').exists()) throw new GradleException('Run npm run build:cloud in the project root before packaging Android Cloud.') }
+}
+tasks.register('extractAmap', Copy) {
+    from { configurations.amapSdk.collect { zipTree(it) } }
+    include 'assets/**', 'lib/arm64-v8a/**', 'lib/armeabi-v7a/**'
+    into layout.buildDirectory.dir('generated/amap')
+}
+tasks.named('preBuild').configure { dependsOn 'extractAmap' }
+tasks.matching { it.name in ['mergeDebugAssets','mergeReleaseAssets','mergeBenchmarkAssets','lintVitalAnalyzeRelease','generateReleaseLintVitalReportModel'] }.configureEach { dependsOn 'bundleWeb' }
+tasks.matching { it.name in ['mergeCloudAssets','lintVitalAnalyzeCloud','generateCloudLintVitalReportModel'] }.configureEach { dependsOn 'bundleCloudWeb' }
+
+if (mapSdkEnabled) { android.sourceSets.release.manifest.srcFile 'src/maps/AndroidManifest.xml'; android.sourceSets.debug.manifest.srcFile 'src/maps/AndroidManifest.xml' }

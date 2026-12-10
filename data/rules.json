@@ -1,0 +1,667 @@
+[
+  {
+    "id": "pair:白入荧",
+    "version": "0.1.0",
+    "name": "白入荧",
+    "terms": [
+      "奇门:白入荧"
+    ],
+    "source": "yanbo",
+    "condition": "天盘庚加地盘丙",
+    "exclusions": "寄干未纳入此判式；不据名称生成必然吉凶。",
+    "status": "verified",
+    "kind": "pair",
+    "top": "庚",
+    "bottom": "丙"
+  },
+  {
+    "id": "pair:荧入白",
+    "version": "0.1.0",
+    "name": "荧入白",
+    "terms": [
+      "奇门:荧入白"
+    ],
+    "source": "yanbo",
+    "condition": "天盘丙加地盘庚",
+    "exclusions": "寄干未纳入此判式；不据名称生成必然吉凶。",
+    "status": "verified",
+    "kind": "pair",
+    "top": "丙",
+    "bottom": "庚"
+  },
+  {
+    "id": "pair:螣蛇夭矫",
+    "version": "0.1.0",
+    "name": "螣蛇夭矫",
+    "terms": [
+      "奇门:螣蛇夭矫"
+    ],
+    "source": "yanbo",
+    "condition": "天盘癸加地盘丁",
+    "exclusions": "寄干未纳入此判式；不据名称生成必然吉凶。",
+    "status": "verified",
+    "kind": "pair",
+    "top": "癸",
+    "bottom": "丁"
+  },
+  {
+    "id": "pair:朱雀投江",
+    "version": "0.1.0",
+    "name": "朱雀投江",
+    "terms": [
+      "奇门:朱雀投江"
+    ],
+    "source": "yanbo",
+    "condition": "天盘丁加地盘癸",
+    "exclusions": "寄干未纳入此判式；不据名称生成必然吉凶。",
+    "status": "verified",
+    "kind": "pair",
+    "top": "丁",
+    "bottom": "癸"
+  },
+  {
+    "id": "pair:青龙逃走",
+    "version": "0.1.0",
+    "name": "青龙逃走",
+    "terms": [
+      "奇门:青龙逃走"
+    ],
+    "source": "yanbo",
+    "condition": "天盘乙加地盘辛",
+    "exclusions": "寄干未纳入此判式；不据名称生成必然吉凶。",
+    "status": "verified",
+    "kind": "pair",
+    "top": "乙",
+    "bottom": "辛"
+  },
+  {
+    "id": "pair:白虎猖狂",
+    "version": "0.1.0",
+    "name": "白虎猖狂",
+    "terms": [
+      "奇门:白虎猖狂"
+    ],
+    "source": "yanbo",
+    "condition": "天盘辛加地盘乙",
+    "exclusions": "寄干未纳入此判式；不据名称生成必然吉凶。",
+    "status": "verified",
+    "kind": "pair",
+    "top": "辛",
+    "bottom": "乙"
+  },
+  {
+    "id": "pair:大格",
+    "version": "0.1.0",
+    "name": "大格",
+    "terms": [
+      "奇门:大格"
+    ],
+    "source": "yanbo",
+    "condition": "天盘庚加地盘癸",
+    "exclusions": "寄干未纳入此判式；不据名称生成必然吉凶。",
+    "status": "verified",
+    "kind": "pair",
+    "top": "庚",
+    "bottom": "癸"
+  },
+  {
+    "id": "pair:刑格",
+    "version": "0.1.0",
+    "name": "刑格",
+    "terms": [
+      "奇门:刑格"
+    ],
+    "source": "yanbo",
+    "condition": "天盘庚加地盘己",
+    "exclusions": "寄干未纳入此判式；不据名称生成必然吉凶。",
+    "status": "verified",
+    "kind": "pair",
+    "top": "庚",
+    "bottom": "己"
+  },
+  {
+    "id": "pair:上格",
+    "version": "0.1.0",
+    "name": "上格",
+    "terms": [
+      "奇门:上格"
+    ],
+    "source": "yanbo",
+    "condition": "天盘庚加地盘壬",
+    "exclusions": "寄干未纳入此判式；不据名称生成必然吉凶。",
+    "status": "verified",
+    "kind": "pair",
+    "top": "庚",
+    "bottom": "壬"
+  },
+  {
+    "id": "rule:门迫",
+    "version": "0.1.0",
+    "name": "门迫",
+    "terms": [
+      "奇门:门迫"
+    ],
+    "source": "yanbo",
+    "condition": "门五行克宫五行",
+    "exclusions": "传统条件学习，不保证现实结果；其他破格仍须并列核实。",
+    "status": "verified",
+    "kind": "door-controls-palace"
+  },
+  {
+    "id": "rule:宫制门",
+    "version": "0.1.0",
+    "name": "宫制门",
+    "terms": [
+      "奇门:宫制门"
+    ],
+    "source": "yanbo",
+    "condition": "宫五行克门五行",
+    "exclusions": "传统条件学习，不保证现实结果；其他破格仍须并列核实。",
+    "status": "verified",
+    "kind": "palace-controls-door"
+  },
+  {
+    "id": "rule:星伏吟",
+    "version": "0.1.0",
+    "name": "星伏吟",
+    "terms": [
+      "奇门:星伏吟"
+    ],
+    "source": "yanbo",
+    "condition": "本局星回到本位宫",
+    "exclusions": "传统条件学习，不保证现实结果；其他破格仍须并列核实。",
+    "status": "verified",
+    "kind": "star-still"
+  },
+  {
+    "id": "rule:星反吟",
+    "version": "0.1.0",
+    "name": "星反吟",
+    "terms": [
+      "奇门:星反吟"
+    ],
+    "source": "yanbo",
+    "condition": "本局星到本位对宫",
+    "exclusions": "传统条件学习，不保证现实结果；其他破格仍须并列核实。",
+    "status": "verified",
+    "kind": "star-opposite"
+  },
+  {
+    "id": "rule:门伏吟",
+    "version": "0.1.0",
+    "name": "门伏吟",
+    "terms": [
+      "奇门:门伏吟"
+    ],
+    "source": "yanbo",
+    "condition": "本局门回本位宫",
+    "exclusions": "传统条件学习，不保证现实结果；其他破格仍须并列核实。",
+    "status": "verified",
+    "kind": "door-still"
+  },
+  {
+    "id": "rule:门反吟",
+    "version": "0.1.0",
+    "name": "门反吟",
+    "terms": [
+      "奇门:门反吟"
+    ],
+    "source": "yanbo",
+    "condition": "本局门到本位对宫",
+    "exclusions": "传统条件学习，不保证现实结果；其他破格仍须并列核实。",
+    "status": "verified",
+    "kind": "door-opposite"
+  },
+  {
+    "id": "rule:天遁",
+    "version": "0.1.0",
+    "name": "天遁",
+    "terms": [
+      "奇门:天遁"
+    ],
+    "source": "yanbo",
+    "condition": "生门＋天盘丙＋地盘丁",
+    "exclusions": "传统条件学习，不保证现实结果；其他破格仍须并列核实。",
+    "status": "verified",
+    "kind": "sky-escape"
+  },
+  {
+    "id": "rule:地遁",
+    "version": "0.1.0",
+    "name": "地遁",
+    "terms": [
+      "奇门:地遁"
+    ],
+    "source": "yanbo",
+    "condition": "开门＋天盘乙＋地盘己",
+    "exclusions": "传统条件学习，不保证现实结果；其他破格仍须并列核实。",
+    "status": "verified",
+    "kind": "earth-escape"
+  },
+  {
+    "id": "rule:人遁",
+    "version": "0.1.0",
+    "name": "人遁",
+    "terms": [
+      "奇门:人遁"
+    ],
+    "source": "yanbo",
+    "condition": "休门＋天盘丁＋八神太阴",
+    "exclusions": "传统条件学习，不保证现实结果；其他破格仍须并列核实。",
+    "status": "verified",
+    "kind": "human-escape"
+  },
+  {
+    "id": "pending:天三门",
+    "version": "0.1.0",
+    "name": "天三门",
+    "terms": [
+      "奇门:天三门"
+    ],
+    "source": "requirement",
+    "condition": "太冲、小吉、从魁成员已核；月将加时与落支标记已在画布实现，尚未接入自动建议。",
+    "exclusions": "不参与自动建议",
+    "status": "pending",
+    "kind": "unsupported"
+  },
+  {
+    "id": "pending:地四户",
+    "version": "0.1.0",
+    "name": "地四户",
+    "terms": [
+      "奇门:地四户"
+    ],
+    "source": "requirement",
+    "condition": "除、危、定、开成员已核；法窍月建加时顺布已在画布实现，尚未接入自动建议。",
+    "exclusions": "不参与自动建议",
+    "status": "pending",
+    "kind": "unsupported"
+  },
+  {
+    "id": "pending:地私门",
+    "version": "0.1.0",
+    "name": "地私门",
+    "terms": [
+      "奇门:地私门"
+    ],
+    "source": "requirement",
+    "condition": "六合、太阴、太常成员已核；旦暮贵人与顺逆排布已在画布实现，尚未接入自动建议。",
+    "exclusions": "不参与自动建议",
+    "status": "pending",
+    "kind": "unsupported"
+  },
+  {
+    "id": "pending:三奇得使",
+    "version": "0.2.0",
+    "name": "三奇得使",
+    "terms": [
+      "奇门:三奇得使"
+    ],
+    "source": "fei-deshi-selected",
+    "condition": "同宫天乙地己或辛、天丙地戊或庚、天丁地壬或癸；采用费秉勋六组加干配法（B-R-008）。",
+    "exclusions": "仅外八宫天盘主干与地盘干；寄干不替代，不要求特定八门或本旬身份；并列保留同宫其他格局。",
+    "status": "verified",
+    "kind": "three-wonders-de-shi"
+  },
+  {
+    "id": "pending:天网",
+    "version": "0.1.0",
+    "name": "天网〔直符加地癸待核〕",
+    "terms": [
+      "奇门:天网"
+    ],
+    "source": "gui-net-selected",
+    "condition": "另一传本的直符旬首加地癸身份映射未统一，未和主癸落宫口径合并",
+    "exclusions": "不参与自动建议",
+    "status": "pending",
+    "kind": "unsupported"
+  },
+  {
+    "id": "pending:地网",
+    "version": "0.3.0",
+    "name": "地网",
+    "terms": [
+      "奇门:地网"
+    ],
+    "source": "yu-earth-net-md",
+    "condition": "余书MD印133页地网遮蔽：天盘主壬加同宫地盘用时干；甲时按该甲时柱遁仪表示。",
+    "exclusions": "外八宫主干判断；寄壬不替代；不把己壬干格地网高张当成地网遮蔽。",
+    "status": "verified",
+    "kind": "earth-net"
+  },
+  {
+    "id": "pending:天网四张",
+    "version": "0.1.0",
+    "name": "天网四张〔统一取用待核〕",
+    "terms": [
+      "奇门:天网四张"
+    ],
+    "source": "gui-net-selected",
+    "condition": "所选主癸落宫记录已接入；高低取用异文及整盘条件未统一，不自动决定可出入",
+    "exclusions": "不参与自动建议",
+    "status": "pending",
+    "kind": "unsupported"
+  },
+  {
+    "id": "pending:十二月将",
+    "version": "0.1.0",
+    "name": "十二月将",
+    "terms": [
+      "奇门:十二月将"
+    ],
+    "source": "requirement",
+    "condition": "中气换将、月将加时与落支显示已实现；这是一层排布，不是单个吉凶事件，尚未接入自动建议。",
+    "exclusions": "不参与自动建议",
+    "status": "pending",
+    "kind": "unsupported"
+  },
+  {
+    "id": "pending:十二建除",
+    "version": "0.1.0",
+    "name": "十二建除",
+    "terms": [
+      "奇门:十二建除"
+    ],
+    "source": "requirement",
+    "condition": "法窍月建加时顺布与落支显示已实现；这是一层排布，尚未接入自动建议。",
+    "exclusions": "不参与自动建议",
+    "status": "pending",
+    "kind": "unsupported"
+  },
+  {
+    "id": "pending:十二天将",
+    "version": "0.1.0",
+    "name": "十二天将",
+    "terms": [
+      "奇门:十二天将"
+    ],
+    "source": "requirement",
+    "condition": "旦暮贵人、月将加时、落支顺逆与落支显示已实现；这是一层排布，尚未接入自动建议。",
+    "exclusions": "不参与自动建议",
+    "status": "pending",
+    "kind": "unsupported"
+  },
+  {
+    "id": "pending:年命",
+    "version": "0.1.0",
+    "name": "年命",
+    "terms": [
+      "奇门:年命"
+    ],
+    "source": "requirement",
+    "condition": "出生四柱和日主已实现；出生年干如何取用、落中宫及寄干如何比较尚未形成已核完整规则，未接入年命建议。",
+    "exclusions": "不参与自动建议",
+    "status": "pending",
+    "kind": "unsupported"
+  },
+  {
+    "id": "rule:真诈",
+    "version": "0.1.0",
+    "name": "真诈",
+    "terms": [
+      "奇门:真诈"
+    ],
+    "source": "faqiao-true-deception",
+    "condition": "同宫开休生任一门＋天盘主干乙丙丁任一奇＋八神太阴",
+    "exclusions": "寄奇仅按本应用寄宫预设单列参考，不代替主干。仍并看门迫、击刑、入墓等限制，不作整宫吉凶结论。",
+    "status": "verified",
+    "kind": "true-deception"
+  },
+  {
+    "id": "rule:休诈",
+    "version": "0.1.0",
+    "name": "休诈",
+    "terms": [
+      "奇门:休诈"
+    ],
+    "source": "faqiao-true-deception",
+    "condition": "同宫开休生任一门＋天盘主干乙丙丁任一奇＋八神六合",
+    "exclusions": "寄奇仅按本应用寄宫预设单列参考，不代替主干。仍并看门迫、击刑、入墓等限制，不作整宫吉凶结论。",
+    "status": "verified",
+    "kind": "rest-deception"
+  },
+  {
+    "id": "rule:重诈",
+    "version": "0.1.0",
+    "name": "重诈",
+    "terms": [
+      "奇门:重诈"
+    ],
+    "source": "faqiao-true-deception",
+    "condition": "同宫开休生任一门＋天盘主干乙丙丁任一奇＋八神九地",
+    "exclusions": "寄奇仅按本应用寄宫预设单列参考，不代替主干。仍并看门迫、击刑、入墓等限制，不作整宫吉凶结论。",
+    "status": "verified",
+    "kind": "heavy-deception"
+  },
+  {
+    "id": "role:岁格",
+    "version": "0.1.1",
+    "name": "岁格",
+    "terms": [
+      "奇门:岁格"
+    ],
+    "source": "stem-role-selected",
+    "condition": "所选上下盘及原始四柱身份条件，见逐项依据",
+    "exclusions": "隐甲身份换算待核；不作整盘吉凶结论",
+    "status": "verified",
+    "kind": "stem-role"
+  },
+  {
+    "id": "role:月格",
+    "version": "0.1.1",
+    "name": "月格",
+    "terms": [
+      "奇门:月格"
+    ],
+    "source": "stem-role-selected",
+    "condition": "所选上下盘及原始四柱身份条件，见逐项依据",
+    "exclusions": "隐甲身份换算待核；不作整盘吉凶结论",
+    "status": "verified",
+    "kind": "stem-role"
+  },
+  {
+    "id": "role:日格",
+    "version": "0.1.1",
+    "name": "日格",
+    "terms": [
+      "奇门:日格"
+    ],
+    "source": "stem-role-selected",
+    "condition": "所选上下盘及原始四柱身份条件，见逐项依据",
+    "exclusions": "隐甲身份换算待核；不作整盘吉凶结论",
+    "status": "verified",
+    "kind": "stem-role"
+  },
+  {
+    "id": "role:时格",
+    "version": "0.1.1",
+    "name": "时格",
+    "terms": [
+      "奇门:时格"
+    ],
+    "source": "stem-role-selected",
+    "condition": "所选上下盘及原始四柱身份条件，见逐项依据",
+    "exclusions": "隐甲身份换算待核；不作整盘吉凶结论",
+    "status": "verified",
+    "kind": "stem-role"
+  },
+  {
+    "id": "role:伏干",
+    "version": "0.1.1",
+    "name": "伏干",
+    "terms": [
+      "奇门:伏干"
+    ],
+    "source": "stem-role-selected",
+    "condition": "所选上下盘及原始四柱身份条件，见逐项依据",
+    "exclusions": "隐甲身份换算待核；不作整盘吉凶结论",
+    "status": "verified",
+    "kind": "stem-role"
+  },
+  {
+    "id": "role:飞干",
+    "version": "0.1.1",
+    "name": "飞干",
+    "terms": [
+      "奇门:飞干"
+    ],
+    "source": "stem-role-selected",
+    "condition": "所选上下盘及原始四柱身份条件，见逐项依据",
+    "exclusions": "隐甲身份换算待核；不作整盘吉凶结论",
+    "status": "verified",
+    "kind": "stem-role"
+  },
+  {
+    "id": "role:庚加三奇",
+    "version": "0.1.1",
+    "name": "庚加三奇",
+    "terms": [
+      "奇门:庚加三奇"
+    ],
+    "source": "stem-role-selected",
+    "condition": "所选上下盘及原始四柱身份条件，见逐项依据",
+    "exclusions": "隐甲身份换算待核；不作整盘吉凶结论",
+    "status": "verified",
+    "kind": "stem-role"
+  },
+  {
+    "id": "role:勃格",
+    "version": "0.1.1",
+    "name": "勃格",
+    "terms": [
+      "奇门:勃格"
+    ],
+    "source": "stem-role-selected",
+    "condition": "天丙加地盘年月日时原干之一",
+    "exclusions": "身份甲换算待核，异本与符悖分开",
+    "status": "verified",
+    "kind": "stem-role"
+  },
+  {
+    "id": "pair:飞鸟跌穴",
+    "version": "0.1.1",
+    "name": "飞鸟跌穴",
+    "terms": [
+      "奇门:飞鸟跌穴"
+    ],
+    "source": "dragon-bird-selected",
+    "condition": "天盘丙加同宫地盘戊；采用甲子遁戊的限定干对口径",
+    "exclusions": "主干判；寄干不替代；不将所有六仪扩展作甲，不作整盘吉凶结论",
+    "status": "verified",
+    "kind": "pair",
+    "top": "丙",
+    "bottom": "戊"
+  },
+  {
+    "id": "pair:青龙返首",
+    "version": "0.1.1",
+    "name": "青龙返首",
+    "terms": [
+      "奇门:青龙返首"
+    ],
+    "source": "dragon-bird-selected",
+    "condition": "天盘戊加同宫地盘丙；采用甲子遁戊的限定干对口径",
+    "exclusions": "主干判；寄干不替代；不将所有六仪扩展作甲，不作整盘吉凶结论",
+    "status": "verified",
+    "kind": "pair",
+    "top": "戊",
+    "bottom": "丙"
+  },
+  {
+    "id": "rule:天盘癸天网",
+    "version": "0.1.1",
+    "name": "天盘癸天网",
+    "terms": [
+      "奇门:天网",
+      "奇门:癸"
+    ],
+    "source": "gui-net-selected",
+    "condition": "所选演义口径：外宫天盘主干癸所在宫，寄干另参考",
+    "exclusions": "不混直符旬首加地癸等其他天网判式，不给风险分数和现实行动指令",
+    "status": "verified",
+    "kind": "heaven-gui-net"
+  },
+  {
+    "id": "rule:玉女守门",
+    "version": "0.1.1",
+    "name": "玉女守门",
+    "terms": [
+      "奇门:玉女守门"
+    ],
+    "source": "zodiac-jade-selected",
+    "condition": "本旬值使门实际落到同宫地盘丁，采用法窍直使加地丁口径",
+    "exclusions": "地丁中五寄宫映射待核；天丁、丁时、任意吉门不替代，其他限制并列",
+    "status": "verified",
+    "kind": "jade-door"
+  },
+  {
+    "id": "rule:天假",
+    "version": "0.3.0",
+    "name": "天假",
+    "terms": [
+      "奇门:五假",
+      "奇门:天假"
+    ],
+    "source": "yu-five-fakes-md",
+    "condition": "景门合天盘三奇加九天，或景门加九天。",
+    "exclusions": "采用MD印117—119页五假；不混三诈前附记的同名关系说；神假惊门合天盘直符取本盘值符星，不以八神值符替代。",
+    "status": "verified",
+    "kind": "five-fake"
+  },
+  {
+    "id": "rule:地假",
+    "version": "0.3.0",
+    "name": "地假",
+    "terms": [
+      "奇门:五假",
+      "奇门:地假"
+    ],
+    "source": "yu-five-fakes-md",
+    "condition": "杜门合天盘丁己癸加九地、太阴或六合，或杜门加九地。",
+    "exclusions": "采用MD印117—119页五假；不混三诈前附记的同名关系说；神假惊门合天盘直符取本盘值符星，不以八神值符替代。",
+    "status": "verified",
+    "kind": "five-fake"
+  },
+  {
+    "id": "rule:人假",
+    "version": "0.3.0",
+    "name": "人假",
+    "terms": [
+      "奇门:五假",
+      "奇门:人假"
+    ],
+    "source": "yu-five-fakes-md",
+    "condition": "惊门合天盘壬加九天，或伤门加六合。",
+    "exclusions": "采用MD印117—119页五假；不混三诈前附记的同名关系说；神假惊门合天盘直符取本盘值符星，不以八神值符替代。",
+    "status": "verified",
+    "kind": "five-fake"
+  },
+  {
+    "id": "rule:神假",
+    "version": "0.3.0",
+    "name": "神假",
+    "terms": [
+      "奇门:五假",
+      "奇门:神假"
+    ],
+    "source": "yu-five-fakes-md",
+    "condition": "伤门合天盘丁己癸加九地、太阴或六合，或惊门合天盘值符星。",
+    "exclusions": "采用MD印117—119页五假；不混三诈前附记的同名关系说；神假惊门合天盘直符取本盘值符星，不以八神值符替代。",
+    "status": "verified",
+    "kind": "five-fake"
+  },
+  {
+    "id": "rule:鬼假",
+    "version": "0.3.0",
+    "name": "鬼假",
+    "terms": [
+      "奇门:五假",
+      "奇门:鬼假"
+    ],
+    "source": "yu-five-fakes-md",
+    "condition": "死门合天盘丁己癸加九地、太阴或六合，或死门加太阴。",
+    "exclusions": "采用MD印117—119页五假；不混三诈前附记的同名关系说；神假惊门合天盘直符取本盘值符星，不以八神值符替代。",
+    "status": "verified",
+    "kind": "five-fake"
+  }
+]

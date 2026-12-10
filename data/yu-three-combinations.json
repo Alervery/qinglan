@@ -1,0 +1,26 @@
+{
+  "author": "余胜唐",
+  "earthHeaven": {},
+  "starDoor": {},
+  "sources": {
+    "earthHeaven": "公开版未附现代书籍的整表，当前资料缺失",
+    "starDoor": "公开版未附现代书籍的整表，当前资料缺失",
+    "palaceDeity": "公开版未附现代书籍的整表，当前资料缺失",
+    "combined": "公开版未附现代书籍的整表，当前资料缺失",
+    "weights": "公开版未附现代书籍的整表，当前资料缺失"
+  },
+  "weights": {
+    "door": 40,
+    "heaven": 20,
+    "earth": 10,
+    "deity": 10,
+    "star": 10,
+    "formation": 10
+  },
+  "adjustments": {
+    "tianfu": 20,
+    "fiveNotMeet": -20,
+    "fiveYellow": -40,
+    "oppositeFiveYellow": -20
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": "public-demo-0.3.0",
+  "entries": [
+    {
+      "id": "PUBLIC-GUIDE-0",
+      "bookId": "N",
+      "bookTitle": "青岚公开演示说明",
+      "author": "Alervery contributors",
+      "pdfPage": 0,
+      "pdfUnit": "project-note",
+      "title": "固定与动态",
+      "printedPages": [],
+      "mdLineStart": 0,
+      "mdLineEnd": 0,
+      "body": "先看固定九宫与方位，再看本局星、门、干的动态落点。不要因为动态成员换宫就改写固定宫位的属性。",
+      "transcriptionNotice": "项目自写使用说明，不是书籍转录或已核扫描页。"
+    },
+    {
+      "id": "PUBLIC-GUIDE-1",
+      "bookId": "N",
+      "bookTitle": "青岚公开演示说明",
+      "author": "Alervery contributors",
+      "pdfPage": 0,
+      "pdfUnit": "project-note",
+      "title": "时间与地点",
+      "printedPages": [],
+      "mdLineStart": 0,
+      "mdLineEnd": 0,
+      "body": "起局时间、出生时间和当前地点是不同输入。请填写自己的资料；演示不预置任何人的出生记录或历史问题。",
+      "transcriptionNotice": "项目自写使用说明，不是书籍转录或已核扫描页。"
+    },
+    {
+      "id": "PUBLIC-GUIDE-2",
+      "bookId": "N",
+      "bookTitle": "青岚公开演示说明",
+      "author": "Alervery contributors",
+      "pdfPage": 0,
+      "pdfUnit": "project-note",
+      "title": "使用评分与 AI",
+      "printedPages": [],
+      "mdLineStart": 0,
+      "mdLineEnd": 0,
+      "body": "机械分数是规则计算输出，不是成功概率。AI 只解释实际提供的资料；未提供的全文和条件不能假装已经核对。",
+      "transcriptionNotice": "项目自写使用说明，不是书籍转录或已核扫描页。"
+    }
+  ]
+}

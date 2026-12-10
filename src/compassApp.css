@@ -1,0 +1,161 @@
+.canvas-workspace[data-phone-reading="true"] .canvas-main{display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(150px,1fr) minmax(220px,calc(var(--qinglan-app-height,100vh) * 0.4)) auto;perspective:1200px;background:linear-gradient(#eef3ef,#fdfbf4)}
+.canvas-workspace[data-phone-reading="true"] .canvas-toolbar{grid-row:1;grid-column:1;padding:8px 14px}
+.canvas-workspace[data-phone-reading="true"] .phone-reader{grid-row:2;grid-column:1;background:#fffdf3e8;margin:8px 14px;border:1px solid #d6dfd0;border-radius:18px;box-shadow:0 8px 30px #314d3d12;padding:14px 18px}
+.canvas-workspace[data-phone-reading="true"] .infinite-stage{grid-row:3;grid-column:1;min-height:220px;max-height:none;height:100%;transform:rotateX(20deg);transform-origin:center bottom;border-radius:50% 50% 8px 8px;background-color:transparent}
+.canvas-workspace[data-phone-reading="true"] .phone-reader header p{display:none}
+.canvas-workspace[data-phone-reading="true"] .phone-palaces{position:static;grid-template-columns:repeat(9,minmax(44px,1fr));overflow-x:auto;padding:0;margin:8px 0}.canvas-workspace[data-phone-reading="true"] .phone-palaces button{flex-direction:column;gap:1px;font-size:13px}
+.canvas-workspace[data-phone-reading="true"] .phone-ring-readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 16px}.canvas-workspace[data-phone-reading="true"] .phone-ring-readings article{padding:8px 0}
+.canvas-workspace[data-phone-reading="true"] .canvas-shapes,.canvas-workspace[data-phone-reading="true"] .canvas-toolbar>button{display:none}
+.canvas-workspace[data-phone-reading="true"] .canvas-tools{display:none}
+.app-topline{display:flex;align-items:center;flex-wrap:wrap;gap:8px;width:100%;font-size:13px}.app-topline span{margin-left:auto}.app-topline small{width:100%;text-align:right;color:#62796a}
+.app-chat-dock{grid-row:4;grid-column:1;padding:8px 14px max(10px,env(safe-area-inset-bottom));background:#f7faf5;z-index:6}.app-chat-dock form{display:flex;gap:8px}.app-chat-dock input{min-width:0;flex:1;font-size:16px;padding:12px;border:1px solid #cbd9c6;border-radius:14px}.app-chat-dock form button{padding:10px 18px;background:#426a5b;color:white;border:0;border-radius:12px}.app-chat-dock details{max-height:calc(var(--qinglan-app-height,100vh) * 0.26);overflow:auto;font-size:14px}.app-chat-dock p{white-space:pre-wrap;line-height:1.7}.app-chat-dock summary button{float:right}
+.app-settings{position:absolute;inset:65px 12px auto auto;width:min(350px,calc(100% - 24px));padding:20px;background:#fffef8f5;border:1px solid #cbd9c6;border-radius:16px;z-index:70;box-shadow:0 10px 60px #203d3540}.app-settings button,.app-settings select{margin:5px;padding:10px}.app-settings p{font-size:13px;line-height:1.8}
+@media(max-width:700px){.canvas-workspace[data-phone-reading="true"] .canvas-main{display:grid}.canvas-workspace[data-phone-reading="true"] .infinite-stage{height:100%;flex-shrink:initial}.canvas-workspace[data-phone-reading="true"] .phone-reader{min-height:0}.app-topline span{font-size:11px}}
+.fold-info-close{display:none}
+@media(min-width:700px){
+ .canvas-workspace[data-phone-reading="true"] .canvas-main{grid-template-rows:auto minmax(0,1fr) auto}
+ .canvas-workspace[data-phone-reading="true"] .infinite-stage{grid-row:2;transform:none;border-radius:0;min-height:0}
+ .canvas-workspace[data-phone-reading="true"] .app-chat-dock{grid-row:3}
+ .canvas-workspace[data-phone-reading="true"] .phone-reader{display:none;position:absolute;z-index:7;right:12px;top:90px;bottom:90px;width:min(360px,43vw);margin:0;background:#fffef8f5;backdrop-filter:blur(12px)}
+ .canvas-workspace[data-phone-reading="true"][data-fold-info="true"] .phone-reader{display:block}
+ .canvas-workspace[data-phone-reading="true"][data-fold-info="true"] .fold-info-close{display:block;position:absolute;right:20px;top:61px;z-index:8;background:#fffef8;border:1px solid #cbd9c6;border-radius:8px;padding:7px 12px}
+}
+
+.app-topline .app-desktop-switch{font-size:12px;line-height:1.3;padding:5px 10px;background:#fffef8;border:1px solid #bdcdb7;border-radius:6px;white-space:nowrap}
+
+.canvas-workspace[data-phone-reading="true"] .canvas-main{height:var(--qinglan-app-height,calc(var(--qinglan-app-height,100vh) * 1))}
+.canvas-workspace[data-phone-reading="true"] .phone-reader header>span{display:none}
+.canvas-workspace[data-phone-reading="true"] .phone-reader h2{margin:0;font-size:23px}
+.canvas-workspace[data-phone-reading="true"] .phone-palaces{grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;overflow:visible}
+.canvas-workspace[data-phone-reading="true"] .phone-palaces button{padding:6px 1px;min-width:0;font-size:12px}
+.canvas-workspace[data-phone-reading="true"] .phone-palaces small{display:none}
+.canvas-workspace[data-phone-reading="true"] .phone-ring-readings{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px 12px}
+.app-chat-dock{position:relative;border-top:1px solid #d9e3d5}
+.app-chat-dock details.app-conversation{position:absolute;bottom:calc(100% + 5px);left:12px;right:12px;max-height:calc(var(--qinglan-app-height,100vh) * 0.52);background:#fffef8f5;border:1px solid #c8d7c1;border-radius:14px;padding:12px 15px;box-shadow:0 6px 24px #24483825;backdrop-filter:blur(10px)}
+.app-conversation summary{font-size:13px;color:#486655;cursor:pointer;min-height:24px}
+.app-user-question{padding:8px;background:#edf3e8;border-radius:8px;font-size:14px}
+.app-ai-answer{font-size:15px;line-height:1.85}
+.app-local-reading,.app-future-results{border-top:1px solid #dce4d6;padding-top:9px;margin-top:9px;font-size:13px}
+.app-local-reading button,.app-future-results button{display:block;width:100%;text-align:left;white-space:normal;padding:8px 10px;margin:7px 0;background:#edf3e9;border:1px solid #d6e0cf;border-radius:8px;font-size:14px;color:#314b3d}
+.app-local-reading small,.app-future-results small{display:block;font-size:12px;line-height:1.7;color:#627569}
+.app-chat-dock details.app-chat-options{font-size:11px;max-height:100px;color:#687c6a;margin-top:5px}
+.app-chat-options select{margin:6px;font-size:13px}
+.app-chat-dock [role="alert"]{color:#9d5145;font-size:14px}
+.canvas-page[data-app-learning="true"] .canvas-bottom-guide{position:fixed;inset:12px;z-index:95;overflow:auto;padding:22px;background:#fffef8;border:1px solid #cad8c2;border-radius:15px;box-shadow:0 8px 80px #263c3260;font-size:15px;line-height:1.8}
+.app-learning-close{position:sticky;top:0;float:right;z-index:2;padding:9px 14px;background:#f4f8ef;border:1px solid #bdcdb7;border-radius:8px}
+@media(max-width:700px){
+ .canvas-workspace[data-phone-reading="true"] .canvas-main{grid-template-rows:auto minmax(135px,.85fr) minmax(200px,1.15fr) auto;perspective:none}
+ .canvas-workspace[data-phone-reading="true"] .canvas-toolbar{padding:7px 12px;min-height:46px}
+ .app-topline{gap:6px;font-size:12px}.app-topline span{font-size:10px}.app-topline small{font-size:10px}
+ .canvas-workspace[data-phone-reading="true"] .phone-reader{padding:10px 12px;margin:5px 9px;border-radius:13px}
+ .canvas-workspace[data-phone-reading="true"] .infinite-stage{transform:none;border-radius:18px 18px 0 0;min-height:0}
+ .phone-compass-labels button{width:64px;padding:4px 1px;box-shadow:none}
+ .phone-compass-labels span{display:none}.phone-compass-labels b{font-size:14px}
+ .app-chat-dock{padding:7px 9px max(6px,env(safe-area-inset-bottom))}.app-chat-dock input{padding:10px}
+ .canvas-workspace[data-phone-reading="true"] .canvas-toolbar .canvas-tools{display:none}
+}
+@media(max-width:700px) and (max-height:500px){.canvas-workspace[data-phone-reading="true"] .canvas-main{grid-template-rows:auto minmax(70px,1fr) minmax(100px,.8fr) auto}}
+.compass-bearing{position:absolute;inset:0;transform:rotate(var(--compass-bearing,0deg));transform-origin:center}
+.compass-bearing>svg{width:100%;height:100%;display:block}
+.compass-bearing .phone-compass-labels button{transform:translate(-50%,-50%) rotate(calc(-1 * var(--compass-bearing,0deg)))}
+.compass-north{display:none;pointer-events:none}
+.compass-bearing[data-compass-active="true"] .compass-north{display:block;position:absolute;left:50%;top:94%;transform:translate(-50%,-50%) rotate(calc(-1 * var(--compass-bearing,0deg)));background:#fffdf4;padding:4px 9px;border:1px solid #b79c69;border-radius:6px;font-size:13px;color:#765a2b;z-index:5}
+.app-settings[hidden]{display:none}
+.app-topline{position:relative}.app-time-info{margin-left:auto;font-size:11px;max-width:65%;text-align:right;line-height:1.6}
+.app-time-info summary{cursor:pointer;list-style:none}.app-time-info summary small{display:block;white-space:normal}
+.app-time-info>div{position:absolute;top:calc(100% + 12px);right:0;z-index:30;max-width:85vw;width:340px;padding:16px;text-align:left;border:1px solid #bdcdb7;border-radius:12px;background:#fffef8f8;box-shadow:0 8px 40px #24483830;font-size:14px}
+.app-time-info p{line-height:1.8;margin:8px 0}
+[data-purpose-highlights] [data-purpose-role="key"]{filter:drop-shadow(0 0 3px #b48b3377)}
+.compass-calibration{padding:12px;border:1px solid #cbd9c6;border-radius:12px;background:#f3f7ee;margin:10px 0}
+.compass-calibration svg{display:block;width:120px;height:50px;margin:8px auto;color:#557e69}
+.app-settings{max-height:calc(var(--qinglan-app-height,calc(var(--qinglan-app-height,100vh) * 1)) - 85px);overflow:auto;overscroll-behavior:contain}
+.app-topline>button[aria-label="打开App设置"]{min-width:40px;min-height:36px}
+@media(min-width:700px){
+ .canvas-workspace[data-phone-reading="true"] .phone-reader .phone-palaces{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .canvas-workspace[data-phone-reading="true"] .phone-reader .phone-palaces button{white-space:nowrap;padding:7px 4px}
+}
+
+/* App chrome floats above the full viewport; no reserved header or chat rows. */
+.canvas-workspace[data-phone-reading="true"] .canvas-main{display:block;position:relative;perspective:none}
+.canvas-workspace[data-phone-reading="true"] .infinite-stage{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;margin:0;transform:none;border-radius:0}
+.canvas-workspace[data-phone-reading="true"] .canvas-toolbar{position:absolute;top:max(6px,env(safe-area-inset-top));left:6px;right:6px;width:auto;z-index:10;min-height:0;padding:0;border:0;background:transparent;pointer-events:none}
+.canvas-workspace[data-phone-reading="true"] .app-topline{gap:4px;pointer-events:none}
+.canvas-workspace[data-phone-reading="true"] .app-topline>*{pointer-events:auto}
+.canvas-workspace[data-phone-reading="true"] .app-topline>button,.canvas-workspace[data-phone-reading="true"] .app-topline>strong,.canvas-workspace[data-phone-reading="true"] .app-time-info{background:#fffef8b8;border:1px solid #ccd9c28c;border-radius:9px;backdrop-filter:blur(8px)}
+.canvas-workspace[data-phone-reading="true"] .app-topline>strong{padding:5px 8px;font-size:12px}
+.canvas-workspace[data-phone-reading="true"] .app-time-info{padding:5px 8px;font-size:12px;max-width:55%}
+.canvas-workspace[data-phone-reading="true"] .app-time-info small{font-size:11px}
+.canvas-workspace[data-phone-reading="true"] .phone-reader{display:none;position:absolute;z-index:8;top:60px;left:10px;right:10px;bottom:auto;width:auto;height:min(calc(var(--qinglan-app-height,100vh) * 0.42),360px);max-height:calc(var(--qinglan-app-height,calc(var(--qinglan-app-height,100vh) * 1)) - 130px);margin:0;background:#fffef8e8;backdrop-filter:blur(12px)}
+.canvas-workspace[data-phone-reading="true"][data-fold-info="true"] .phone-reader{display:block}
+.canvas-workspace[data-phone-reading="true"][data-fold-info="true"] .fold-info-close{display:block;position:absolute;right:12px;top:35px;z-index:11;padding:5px 10px;background:#fffef8cf;border:1px solid #bdcdb7;border-radius:8px;font-size:12px}
+.canvas-workspace[data-phone-reading="true"] .app-chat-dock{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));right:9px;left:auto;width:min(480px,calc(100% - 18px));z-index:12;border:1px solid #cbd9c6a0;border-radius:15px;padding:6px;background:#fffef8c7;backdrop-filter:blur(10px);box-shadow:0 2px 12px #314d3d12}
+.app-chat-launch{display:none}
+.app-chat-collapse{position:absolute;right:2px;top:-29px;min-width:32px;min-height:28px;border:1px solid #cbd9c6;background:#fffef8c7;border-radius:8px}
+.canvas-workspace[data-phone-reading="true"] .app-chat-dock[data-chat-open="false"]{width:auto;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.app-chat-dock[data-chat-open="false"]>form,.app-chat-dock[data-chat-open="false"]>details,.app-chat-dock[data-chat-open="false"]>.app-chat-collapse{display:none}
+.app-chat-dock[data-chat-open="false"]>.app-chat-launch{display:block;min-height:42px;padding:8px 13px;background:#fffef8c7;border:1px solid #bdcdb7;border-radius:13px;color:#355d56;font-size:14px;backdrop-filter:blur(8px)}
+.canvas-workspace[data-phone-reading="true"] .app-chat-dock input{background:#fffef8bd;padding:8px 10px;font-size:16px}
+.app-label-toggle{display:flex;align-items:center;gap:8px;margin:10px 5px;font-size:15px}
+.app-label-toggle input{width:18px;height:18px;accent-color:#426a5b}
+@media(min-width:700px){
+ .canvas-workspace[data-phone-reading="true"] .phone-reader{left:auto;right:12px;top:65px;bottom:65px;width:min(360px,43vw);height:auto;max-height:none}
+}
+
+/* Portrait phones separate direction finding from reading dense ring content.
+   Preserve chart proportions; reading the detail panel requires no zoom. */
+@media(max-width:700px) and (orientation:portrait){
+ .canvas-workspace[data-phone-reading="true"] .infinite-stage{top:auto;bottom:86px;height:40%;overflow:hidden;border:0;border-radius:20px;background-color:transparent}
+ .canvas-workspace[data-phone-reading="true"] .compass-bearing{transform:rotate(var(--compass-bearing,0deg));transform-origin:center}
+ .canvas-workspace[data-phone-reading="true"] .phone-reader,
+ .canvas-workspace[data-phone-reading="true"][data-fold-info="true"] .phone-reader{display:block;top:82px;bottom:calc(40% + 94px);left:8px;right:8px;width:auto;height:auto;max-height:none;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 14px;border-radius:16px;border:1px solid #c4d0bf;box-shadow:0 4px 20px #1c2c4614}
+ .canvas-workspace[data-phone-reading="true"] .phone-reader header>span{font-size:11px}
+ .canvas-workspace[data-phone-reading="true"] .phone-reader header h2{font-size:23px;margin:5px 0 10px}
+ .canvas-workspace[data-phone-reading="true"] .phone-reader header p{display:none}
+ .canvas-workspace[data-phone-reading="true"] .phone-palaces{display:flex;gap:5px;overflow-x:auto;flex-wrap:nowrap;padding:4px 0 8px;margin:0 0 8px}
+ .canvas-workspace[data-phone-reading="true"] .phone-palaces button{flex:0 0 52px;min-height:44px;padding:6px 3px;font-size:14px;white-space:nowrap}
+ .canvas-workspace[data-phone-reading="true"] .phone-ring-readings{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+ .canvas-workspace[data-phone-reading="true"] .phone-main-names button{font-size:19px;min-height:36px}
+ .canvas-workspace[data-phone-reading="true"] .phone-annotations button{font-size:14px;min-height:32px}
+ .canvas-workspace[data-phone-reading="true"] .phone-compass-labels{width:min(calc(var(--measured-cqw,1vw) * 100),calc(var(--measured-cqh,1vh) * 100));top:50%}
+ .canvas-workspace[data-phone-reading="true"] .phone-compass-labels button{width:52px;min-height:34px;padding:4px 1px}
+ .canvas-workspace[data-phone-reading="true"] .fold-info-close{display:none!important}
+ .canvas-workspace[data-phone-reading="true"] .app-time-info{font-size:11px;max-width:54%}
+ .canvas-workspace[data-phone-reading="true"] .app-time-info small{font-size:10px}
+ .canvas-workspace[data-phone-reading="true"] .app-chat-dock{bottom:max(6px,env(safe-area-inset-bottom))}
+ .canvas-page[data-canvas-theme="celestial"][data-canvas-view="mobile"] .infinite-stage,
+ .canvas-page[data-canvas-theme="celestial"][data-canvas-view="mobile"][data-mobile-celestial-scene="reference02"] .infinite-stage{background-size:contain}
+}
+@media(max-width:700px) and (orientation:portrait) and (max-height:650px){
+ .canvas-workspace[data-phone-reading="true"] .infinite-stage{height:34%;bottom:82px}
+ .canvas-workspace[data-phone-reading="true"] .phone-reader,
+ .canvas-workspace[data-phone-reading="true"][data-fold-info="true"] .phone-reader{bottom:calc(34% + 88px)}
+}
+@media(max-width:700px){
+ html[data-qinglan-typing="true"] .canvas-workspace[data-phone-reading="true"] .infinite-stage{visibility:hidden;pointer-events:none}
+ html[data-qinglan-typing="true"] .canvas-workspace[data-phone-reading="true"] .phone-reader{display:block;top:76px;bottom:92px;height:auto;max-height:none;min-height:0;overflow:auto}
+ html[data-qinglan-typing="true"] .canvas-workspace[data-phone-reading="true"] .phone-reader header{padding:0}
+ html[data-qinglan-typing="true"] .canvas-workspace[data-phone-reading="true"] .phone-palaces,
+ html[data-qinglan-typing="true"] .canvas-workspace[data-phone-reading="true"] .phone-reader header>span{display:none}
+ html[data-qinglan-typing="true"] .canvas-workspace[data-phone-reading="true"] .phone-reader header h2{font-size:18px;margin:0 0 6px}
+}
+
+/* Desktop uses the same assistant in normal flow, below the chart. */
+.app-chat-title{display:none}
+.canvas-workspace[data-phone-reading="false"] .app-chat-dock{position:relative;grid-row:auto;grid-column:auto;margin:14px;padding:16px;border:1px solid #d6dfd0;border-radius:14px;background:#fffef8;z-index:6}
+.canvas-workspace[data-phone-reading="false"] .app-chat-title{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;padding-right:38px;color:#355d56}
+.canvas-workspace[data-phone-reading="false"] .app-chat-title span{font-size:12px;color:#687c6a}
+.canvas-workspace[data-phone-reading="false"] .app-chat-collapse{top:10px;right:12px}
+.canvas-workspace[data-phone-reading="false"] .app-chat-dock details.app-conversation{position:static;max-height:420px;margin:0 0 14px;box-shadow:none;backdrop-filter:none}
+.canvas-workspace[data-phone-reading="false"] .app-chat-dock[data-chat-open="false"]{padding:10px 14px}
+.canvas-workspace[data-phone-reading="false"] .app-chat-dock[data-chat-open="false"] .app-chat-title{display:none}
+
+/* Cache the complete chart surface during sensor turns. No ambient animation. */
+.compass-bearing[data-compass-active="true"]{will-change:transform}
+
+/* Live blur behind a turning chart costs a GPU pass per overlay. Restore it on settle. */
+
+
+.canvas-viewport{position:absolute;inset:0}.canvas-viewport>svg{width:100%;height:100%;display:block}
+.canvas-viewport[data-compass-texture=true]>svg{content-visibility:hidden}
+.canvas-workspace[data-upright-active=true] .canvas-viewport>svg{content-visibility:hidden}
+.canvas-viewport[data-compass-texture="true"]>svg{opacity:0;pointer-events:none}

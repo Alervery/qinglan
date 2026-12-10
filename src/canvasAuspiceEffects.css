@@ -1,0 +1,33 @@
+.auspice-controls{position:absolute;right:10px;top:30%;z-index:8;display:flex;flex-direction:column;gap:6px;align-items:flex-end;--auspice-ink:#435b65}
+.auspice-controls>button,.auspice-controls>details>summary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:31px;padding:6px 10px;font-size:11px;line-height:1.3;letter-spacing:.04em;background:linear-gradient(145deg,#fffff9f0,#edf2eef0);border:1px solid #a8b7ad99;border-radius:7px;color:var(--auspice-ink);box-shadow:0 3px 12px #152e2920,inset 0 1px 0 #ffffffd9;backdrop-filter:blur(7px);cursor:pointer}
+.auspice-controls>button:hover{border-color:#819b96;box-shadow:0 3px 14px #152e2930,inset 0 1px 0 #fff}
+.auspice-controls>button:focus-visible,.auspice-controls>details>summary:focus-visible{outline:2px solid #b99a56;outline-offset:3px}
+.auspice-controls>button:disabled{opacity:.48;cursor:default}
+.auspice-controls>button[aria-label="吉位蓝光"][aria-pressed=true]{color:#285e7e;background:linear-gradient(145deg,#f3fcff,#d8eaf4);border-color:#7daec5;box-shadow:0 2px 14px #60b5e42b,inset 0 1px 0 #fff}
+.auspice-controls>button.purpose-gold-toggle{color:#806537;border-color:#c3ad7e;background:linear-gradient(145deg,#fffdf5f5,#f4ecdbed)}
+.auspice-controls>button.purpose-gold-toggle[aria-pressed=true]{color:#715021;border-color:#bd9441;background:linear-gradient(145deg,#fff9df,#e9d7a8);box-shadow:0 2px 18px #ddb25340,inset 0 1px 0 #fffce8}
+.auspice-controls>button[aria-label="避凶红光"][aria-pressed=true]{color:#944b4e;background:linear-gradient(145deg,#fff7f1,#f3dfda);border-color:#c18c8b;box-shadow:0 2px 14px #d6787529,inset 0 1px 0 #fff}
+.auspice-orbit,.auspice-shield,.auspice-star{position:relative;display:inline-block;width:9px;height:9px;flex:none;border:1px solid currentColor}
+.auspice-orbit{border-radius:50%;box-shadow:inset 0 0 0 2px #f9ffff80}
+.auspice-star{border:0;width:11px;height:11px;background:currentColor;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 63%,50% 100%,37% 63%,0 50%,37% 36%)}
+.auspice-shield{transform:rotate(45deg);border-radius:2px}
+.auspice-controls>details{position:relative}.auspice-controls>details>summary{list-style:none;min-height:26px;padding:4px 9px;font-size:11px}
+.auspice-help{position:absolute;right:calc(100% + 8px);top:-140px;width:min(275px,67vw);max-height:55dvh;overflow:auto;margin:0;background:#fffdf6f7;border:1px solid #c8bea6;border-radius:10px;padding:14px 15px;font-size:11px;line-height:1.8;color:#596451;box-shadow:0 8px 30px #1d30272c;backdrop-filter:blur(9px)}
+.auspice-help b{font-size:11px;letter-spacing:.08em;color:#6e6144}.auspice-help p{margin:4px 0 11px}.auspice-help small{font-size:10px;color:#877857}
+.canvas-time-event{padding:4px 7px;border:1px solid #c4b69d;border-radius:6px;background:#fffaf0ed;color:#766343;font-size:10px;white-space:nowrap}
+[data-auspice-ink="good"]{filter:none}
+[data-auspice-ink="gold"]{filter:none}
+[data-auspice-ink="bad"]{filter:none}
+[data-ui="auspice-effects"],[data-ui="auspice-effects"] *,[data-ui="auspice-cell-inlay"],[data-ui="auspice-cell-inlay"] *{transition:none!important;pointer-events:none}
+/* Decorative paint loops use SVG animation, avoiding CSS layer promotion. */
+.auspice-gold-stripes,.auspice-solar-rays{animation:none!important;transform-origin:0 0}
+@media(max-width:600px){.auspice-controls{right:6px;top:20%;gap:5px}.auspice-controls>button{min-height:28px;padding:5px 8px;font-size:10px}.auspice-help{top:-90px;width:min(250px,67vw);max-height:52dvh}}
+
+/* A light translucent wash keeps each five-element color visible. */
+.fortune-direction-glow{opacity:.23;pointer-events:none}
+.auspice-controls>button[aria-label="最佳方位高亮"][aria-pressed=true]{color:#796335;background:#fff9e8ef;border-color:#d1bc83}
+[data-fortune-motion="off"]{opacity:.23}
+.fortune-direction-outline{opacity:.36;pointer-events:none}
+.fortune-direction-outline[data-fortune-motion="off"]{opacity:.36}
+
+/* Actual adverse directions mirror the recommendation overlay. */

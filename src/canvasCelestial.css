@@ -1,0 +1,56 @@
+/* Only the optional canvas theme; chart controls and other pages stay scoped. */
+.canvas-page[data-canvas-theme="celestial"] {
+  --celestial-ink:#283b56;
+  --celestial-gold:#bea16b;
+}
+.canvas-page[data-canvas-theme="celestial"] .canvas-workspace {
+  border-color:#bea16b;border-radius:14px;box-shadow:0 12px 36px #1c2c4617;
+}
+.canvas-page[data-canvas-theme="celestial"] .infinite-stage {
+  isolation:isolate;background-color:#1c2c46;
+  background-image:url('/assets/celestial-study-v1.svg');
+  background-size:cover;background-position:center;
+}
+.canvas-page[data-canvas-theme="celestial"] .infinite-stage>svg {position:relative;z-index:1}
+.canvas-page[data-canvas-theme="celestial"] .infinite-stage::after {
+  content:'';position:absolute;inset:9px;border:1px solid #e8d8af80;
+  border-radius:5px;pointer-events:none;z-index:2;
+}
+.canvas-page[data-canvas-theme="celestial"] :is(.canvas-toolbar,.canvas-inspector,.canvas-hint) {
+  background:#f7f3e8;border-color:#d5c6a9;color:#596879;
+}
+.canvas-page[data-canvas-theme="celestial"] :is(.canvas-toolbar button,.canvas-inspector h2,.canvas-inspector h3) {color:#283b56}
+.canvas-page[data-canvas-theme="celestial"] :is(.canvas-layer,.canvas-editor input,.canvas-editor textarea) {background:#fffdf6;border-color:#ded3bf;color:#283b56}
+.canvas-page[data-canvas-theme="celestial"] :is(.canvas-toolbar .chosen,.canvas-inspector .chosen) {background:#e5eaf0;color:#355d86}
+.canvas-page[data-canvas-theme="celestial"] :is(.canvas-watermark,.canvas-position) {color:#f1e4c9;text-shadow:0 1px 3px #1c2c46}
+.canvas-page[data-canvas-theme="celestial"] :is(.canvas-zoom,.canvas-overview-note) {background:#f7f3e8f5;border-color:#bea16b;color:#283b56}
+.canvas-page[data-canvas-theme="celestial"] .canvas-zoom :is(button,span) {color:#355d86}
+@media(max-width:780px) {
+  .canvas-page[data-canvas-theme="celestial"] .infinite-stage {background-position:center;background-size:auto 100%}
+  .canvas-page[data-canvas-theme="celestial"] .canvas-tools {width:100%;flex-wrap:wrap;justify-content:flex-end}
+  .canvas-page[data-canvas-theme="celestial"] .canvas-tools>span {display:none}
+  .canvas-page[data-canvas-theme="celestial"] .canvas-toolbar button {white-space:nowrap}
+  .canvas-page[data-canvas-theme="celestial"] .canvas-text-search {min-width:0;flex-basis:100%;margin:4px 0}
+  .canvas-page[data-canvas-theme="celestial"] .canvas-text-search input {width:100%;min-width:0}
+  .canvas-page[data-canvas-theme="celestial"] .canvas-overview-note {font-size:10px;max-width:95%;white-space:normal}
+}
+
+/* Square corner compositions belong to the phone entry only.
+   Contain preserves every edge; the live SVG uses the same scene rectangle. */
+.canvas-page[data-canvas-theme="celestial"][data-canvas-view="mobile"] .infinite-stage{
+ background-image:url('/assets/celestial-mobile-reference-01-v3.svg?rev=20261017-ready1');
+ background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#1c2c46;
+}
+.canvas-page[data-canvas-theme="celestial"][data-canvas-view="mobile"][data-mobile-celestial-scene="reference02"] .infinite-stage{
+ background-image:url('/assets/celestial-mobile-reference-02-v3.svg?rev=20261017-ready1');
+ /* Move the portrait farther into the corner, beyond the live gold frame. */
+ background-size:min(112vw,calc(var(--qinglan-app-height,calc(var(--qinglan-app-height,100vh) * 1)) * 1.12)) auto;
+}
+.canvas-page[data-canvas-theme="celestial"][data-canvas-view="mobile"] .phone-compass-labels{
+ width:min(calc(var(--measured-cqw,1vw) * 100),calc(var(--measured-cqh,1vh) * 100));top:50%;
+}
+.canvas-page[data-canvas-theme="celestial"][data-canvas-view="mobile"][data-mobile-celestial-scene="reference02"] .phone-compass-labels{top:50%}
+.app-mobile-scene{display:block;font-size:13px;color:#596879;margin:8px 5px}
+.app-mobile-scene select{display:block;max-width:100%;margin:6px 0}
+
+.canvas-page[data-canvas-theme="celestial"][data-canvas-view="mobile"] .infinite-stage::after{display:none}

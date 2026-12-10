@@ -1,0 +1,1 @@
+export {CompassAppDock} from './CompassAiDock';

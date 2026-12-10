@@ -1,0 +1,21 @@
+{
+  "qfdk": {
+    "repository": "https://github.com/qfdk/qimen",
+    "commit": "1d0d1c5b39755e67525a11e68bab9b73baae1937",
+    "files": {
+      "jieduan.js": "26a68b4753758668b18bb9c21bf8aff343a58e9b932d9fa2c20bf706c20a002c",
+      "constants.js": "ee2353fb2914f11c2d6bf8998e3345e483c689917be6a6a2c36f487ffca52950"
+    }
+  },
+  "ocean": {
+    "repository": "https://github.com/oceanjustinlin/qimen",
+    "commit": "366899f7f27d5d2ef697aa4c8fb25abf28a138c9",
+    "files": {
+      "qimenScoringEngine.js": "e9865057ebfbb9b01c60e7c6c573a746e258f4b15a5b33ade10ad62a2b39245e",
+      "qimenClassicalRules.js": "4f17ed2b80148a632d8330e3ea9ce3b66c4188f8957edcf3263c2b11f08b8873",
+      "qimenPolarityRules.js": "0b7ab5065c5fa420a2ee62fa557d3f731acd5bd5992807502f5340734d6afd5a",
+      "qimenYongshenRules.js": "cb9e289056867091abbdaa8fa80d08d4ad5d84ba44cb6bf7b5887a951d38fa5d",
+      "qimenProsperity.js": "c65a2f55e7a725d6b34c36096cb2da21a6bb7d20bb995ec21030a86e5bfdc1a3"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": "public-demo-1",
+  "sources": {
+    "demo": {
+      "url": "https://github.com/Alervery/qinglan",
+      "note": "自写演示的城市近似代表点，不是个人地点或测绘精度坐标"
+    }
+  },
+  "provinces": [
+    {
+      "code": "110000",
+      "name": "北京市",
+      "cities": [
+        {
+          "code": "11-demo",
+          "name": "北京市",
+          "longitude": 116.4,
+          "latitude": 39.9,
+          "source": "demo",
+          "districts": []
+        }
+      ]
+    },
+    {
+      "code": "310000",
+      "name": "上海市",
+      "cities": [
+        {
+          "code": "31-demo",
+          "name": "上海市",
+          "longitude": 121.47,
+          "latitude": 31.23,
+          "source": "demo",
+          "districts": []
+        }
+      ]
+    },
+    {
+      "code": "440000",
+      "name": "广东省",
+      "cities": [
+        {
+          "code": "44-demo",
+          "name": "广州市",
+          "longitude": 113.26,
+          "latitude": 23.13,
+          "source": "demo",
+          "districts": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+html[data-desktop-widget="true"],html[data-desktop-widget="true"] body,html[data-desktop-widget="true"] #root{margin:0;width:100%;height:100%;min-width:0;background:transparent!important;overflow:hidden}
+.desktop-widget-shell{position:relative;width:100vw;height:100dvh;font-family:'Microsoft YaHei',sans-serif;user-select:none}
+.desk-projection-bearing{position:absolute;inset:7px;opacity:var(--projection-opacity,1);transform-origin:center;pointer-events:none}
+.desk-projection-image,.desk-projection-image>svg{display:block;width:100%;height:100%;pointer-events:none}
+.desk-projection-image:not(:has([data-ui="compass-facing"]:not([style*="visibility: hidden"]))){clip-path:inset(100%)}
+.desk-widget-bar{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:3px;white-space:nowrap;padding:5px 8px;border:1px solid #a69a7877;border-radius:9px;background:#f5f4e9;box-shadow:0 3px 14px #182b2524;color:#38503f;font-size:11px;opacity:0;pointer-events:none;-webkit-app-region:no-drag}
+.desktop-widget-shell[data-locked="false"][data-menu-visible="true"] .desk-widget-bar{opacity:1;pointer-events:auto}
+.desktop-widget-shell[data-locked="true"] .desk-widget-bar{visibility:hidden}
+.desk-widget-bar button{padding:5px 6px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;cursor:pointer;-webkit-app-region:no-drag}
+.desk-widget-bar button:hover{background:#dde5d4}
+.desk-widget-grip{padding:6px 10px;font-family:'KaiTi','SimSun',serif;font-size:16px;letter-spacing:2px;cursor:move;touch-action:none;-webkit-app-region:no-drag}
+.desk-opacity-label{margin-left:7px;color:#7d7b65}
+.desk-widget-bar output{min-width:30px;text-align:center;font-size:10px}
+.desk-projection-waiting{position:absolute;top:45%;left:50%;transform:translateX(-50%);font-size:12px;color:#5a6d5a;background:#f7f6edf0;padding:12px;border-radius:7px;pointer-events:none}
+.desktop-projection-controls{position:relative;display:flex;align-items:center;gap:7px;font-size:11px}
+.desktop-projection-controls>details>summary{cursor:pointer;color:#6b7f65;list-style:none;padding:7px;border:1px solid #d9dfce;border-radius:5px}
+.desktop-projection-settings{position:absolute;z-index:70;right:0;top:40px;width:340px;padding:16px;background:#fffef7;border:1px solid #c8d1bd;border-radius:10px;box-shadow:0 8px 28px #233f3025;color:#40573f;box-sizing:border-box}
+.desktop-projection-settings label{display:inline-flex;align-items:center;gap:7px}
+.desktop-projection-settings input{width:76px;padding:6px;border:1px solid #c4cdb8;border-radius:4px;background:#fff}
+.desktop-projection-settings p{display:block!important;font-size:11px;line-height:1.8;color:#7d8873;margin:10px 0}
+.desktop-projection-controls>span[role="status"]{position:absolute;right:0;top:42px;z-index:60;background:#f6f8ed;border:1px solid #ccd5bc;border-radius:6px;padding:10px;width:280px;font-size:12px}
+
+.desktop-widget-shell[data-locked="false"]{touch-action:none}
+
+.desk-window-buttons{display:flex;align-items:center;margin-left:7px;border-left:1px solid #b8bea9;padding-left:5px;gap:1px}
+.desk-window-buttons button{min-width:29px;height:26px;padding:0;font-size:19px;line-height:1}
+.desk-window-buttons .desk-window-close:hover{background:#c7463b;color:white}
+
+.desk-drag-surface{position:absolute;inset:0;z-index:10;cursor:move;background:rgba(0,0,0,.004);app-region:no-drag;-webkit-app-region:no-drag}
+.desk-widget-bar,.desk-widget-bar button,.desk-window-buttons{-webkit-app-region:no-drag!important}
+.desk-hover-outline{position:absolute;inset:0;z-index:60;box-sizing:border-box;border:1px solid rgba(219,185,104,.95);outline:1px solid rgba(29,57,47,.7);outline-offset:-4px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.62);opacity:0;pointer-events:none;transition:opacity .08s linear}
+.desktop-widget-shell[data-hovered="true"] .desk-hover-outline{opacity:1}
+
+/* Keep every menu control reachable when the projection is very small. */
+.desk-widget-bar{width:max-content;max-width:calc(100vw - 12px);max-height:calc(100dvh - 12px);box-sizing:border-box;flex-wrap:wrap;justify-content:center;overflow:auto}
+
+/* Compact projection menu: icons and one percentage, without a product title. */
+.desk-widget-bar{top:3px;gap:1px;padding:2px 3px;border-radius:5px;font-size:10px;line-height:1}
+.desk-widget-bar button{padding:0 2px;min-width:17px;height:20px;border-radius:3px;font-size:12px;line-height:20px;flex-shrink:0}
+.desk-widget-bar .desk-lock-button{font-size:10px;min-width:18px}
+.desk-widget-bar output{font-size:10px;min-width:23px;line-height:20px;text-align:center}
+.desk-opacity-controls,.desk-size-controls{display:flex;align-items:center;gap:0;flex-shrink:0}
+.desk-size-controls{border-left:1px solid #c6cabd;padding-left:2px;margin-left:2px}
+.desk-window-buttons{gap:0;margin-left:2px;padding-left:2px}
+.desk-window-buttons button{min-width:19px;height:20px;font-size:15px;line-height:20px}
+
+/* Moving and resizing are limited to the central palace. */
+.desk-center-controls{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;pointer-events:none}
+.desk-center-controls::after{content:'';position:absolute;inset:0;border:1px solid #dfbb70;box-shadow:0 0 0 1px #183e35,inset 0 0 0 1px #fff9;box-sizing:border-box;pointer-events:none;opacity:0}
+.desktop-widget-shell[data-hovered="true"] .desk-center-controls::after{opacity:1}
+.desk-resize-handle{position:absolute;width:min(10px,35%);height:min(10px,35%);z-index:30;pointer-events:auto;opacity:0;background:rgba(0,0,0,.004);border:0;box-sizing:border-box;touch-action:none}
+.desktop-widget-shell[data-hovered="true"] .desk-resize-handle{opacity:1}
+.desk-resize-nw{left:0;top:0;transform:translate(-50%,-50%);cursor:nwse-resize}.desk-resize-ne{right:0;top:0;transform:translate(50%,-50%);cursor:nesw-resize}
+.desk-resize-sw{left:0;bottom:0;transform:translate(-50%,50%);cursor:nesw-resize}.desk-resize-se{right:0;bottom:0;transform:translate(50%,50%);cursor:nwse-resize}
+.desk-widget-bar{top:50%;transform:translate(-50%,-100%);margin-top:-4px}
+
+.desk-widget-bar{top:calc(50% - var(--center-size,12vmin)/2 - 6px);margin-top:0}
+
+.desk-center-controls .desk-drag-surface{inset:0;pointer-events:auto}
+.desk-background-source{position:fixed;left:-2400px;top:0;width:1400px;height:1000px;pointer-events:none}

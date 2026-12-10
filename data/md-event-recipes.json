@@ -1,0 +1,1278 @@
+[
+  {
+    "id": "yu-nine:神遁",
+    "name": "神遁",
+    "displayName": "神遁〔余书〕",
+    "family": "神遁",
+    "source": "yu-nine-escapes-md",
+    "location": "跨页060印119页",
+    "branches": [
+      {
+        "id": "yu-nine:神遁:1",
+        "label": "生门天丙九天",
+        "door": [
+          "生门"
+        ],
+        "heaven": [
+          "丙"
+        ],
+        "deity": [
+          "九天"
+        ]
+      },
+      {
+        "id": "yu-nine:神遁:2",
+        "label": "生门天丙、天心或天禽、九天",
+        "door": [
+          "生门"
+        ],
+        "heaven": [
+          "丙"
+        ],
+        "star": [
+          "天心",
+          "天禽"
+        ],
+        "deity": [
+          "九天"
+        ]
+      },
+      {
+        "id": "yu-nine:神遁:3",
+        "label": "休门天乙九天",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "deity": [
+          "九天"
+        ]
+      },
+      {
+        "id": "yu-nine:神遁:4",
+        "label": "开门天乙、天心或天禽、九天、乾宫",
+        "door": [
+          "开门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "star": [
+          "天心",
+          "天禽"
+        ],
+        "deity": [
+          "九天"
+        ],
+        "palace": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yu-nine:鬼遁",
+    "name": "鬼遁",
+    "displayName": "鬼遁〔余书〕",
+    "family": "鬼遁",
+    "source": "yu-nine-escapes-md",
+    "location": "跨页061印120页",
+    "branches": [
+      {
+        "id": "yu-nine:鬼遁:1",
+        "label": "杜门天乙九地",
+        "door": [
+          "杜门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "deity": [
+          "九地"
+        ]
+      },
+      {
+        "id": "yu-nine:鬼遁:2",
+        "label": "开门天乙九地",
+        "door": [
+          "开门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "deity": [
+          "九地"
+        ]
+      },
+      {
+        "id": "yu-nine:鬼遁:3",
+        "label": "休门天丁九地",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "丁"
+        ],
+        "deity": [
+          "九地"
+        ]
+      },
+      {
+        "id": "yu-nine:鬼遁:4",
+        "label": "开门天丁九地",
+        "door": [
+          "开门"
+        ],
+        "heaven": [
+          "丁"
+        ],
+        "deity": [
+          "九地"
+        ]
+      },
+      {
+        "id": "yu-nine:鬼遁:5",
+        "label": "生门天丁九地艮宫",
+        "door": [
+          "生门"
+        ],
+        "heaven": [
+          "丁"
+        ],
+        "deity": [
+          "九地"
+        ],
+        "palace": [
+          8
+        ]
+      },
+      {
+        "id": "yu-nine:鬼遁:6",
+        "label": "休门天辛地丁、天辅、艮宫",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "辛"
+        ],
+        "earth": [
+          "丁"
+        ],
+        "star": [
+          "天辅"
+        ],
+        "palace": [
+          8
+        ]
+      },
+      {
+        "id": "yu-nine:鬼遁:7",
+        "label": "生门天乙九地",
+        "door": [
+          "生门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "deity": [
+          "九地"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yu-nine:天遁",
+    "name": "天遁",
+    "displayName": "天遁〔余书〕",
+    "family": "天遁",
+    "source": "yu-nine-escapes-md",
+    "location": "跨页061印120—121页，原编号3有两条",
+    "branches": [
+      {
+        "id": "yu-nine:天遁:1",
+        "label": "生门天丙地丁",
+        "door": [
+          "生门"
+        ],
+        "heaven": [
+          "丙"
+        ],
+        "earth": [
+          "丁"
+        ]
+      },
+      {
+        "id": "yu-nine:天遁:2",
+        "label": "生门天丙地戊",
+        "door": [
+          "生门"
+        ],
+        "heaven": [
+          "丙"
+        ],
+        "earth": [
+          "戊"
+        ]
+      },
+      {
+        "id": "yu-nine:天遁:3",
+        "label": "三吉门天丙地丁",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "丙"
+        ],
+        "earth": [
+          "丁"
+        ]
+      },
+      {
+        "id": "yu-nine:天遁:4",
+        "label": "三吉门天丙地丁、九地或太阴",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "丙"
+        ],
+        "earth": [
+          "丁"
+        ],
+        "deity": [
+          "九地",
+          "太阴"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yu-nine:地遁",
+    "name": "地遁",
+    "displayName": "地遁〔余书〕",
+    "family": "地遁",
+    "source": "yu-nine-escapes-md",
+    "location": "跨页061印121页",
+    "branches": [
+      {
+        "id": "yu-nine:地遁:1",
+        "label": "开门天乙地己",
+        "door": [
+          "开门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "earth": [
+          "己"
+        ]
+      },
+      {
+        "id": "yu-nine:地遁:2",
+        "label": "三吉门天乙地己、九地太阴六合之一",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "earth": [
+          "己"
+        ],
+        "deity": [
+          "九地",
+          "太阴",
+          "六合"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yu-nine:人遁",
+    "name": "人遁",
+    "displayName": "人遁〔余书〕",
+    "family": "人遁",
+    "source": "yu-nine-escapes-md",
+    "location": "跨页061印121页",
+    "branches": [
+      {
+        "id": "yu-nine:人遁:1",
+        "label": "休门天丁太阴",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "丁"
+        ],
+        "deity": [
+          "太阴"
+        ]
+      },
+      {
+        "id": "yu-nine:人遁:2",
+        "label": "休门天乙地乙太阴",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "earth": [
+          "乙"
+        ],
+        "deity": [
+          "太阴"
+        ]
+      },
+      {
+        "id": "yu-nine:人遁:3",
+        "label": "三吉门天盘三奇六合",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "乙",
+          "丙",
+          "丁"
+        ],
+        "deity": [
+          "六合"
+        ]
+      },
+      {
+        "id": "yu-nine:人遁:4",
+        "label": "生门天盘三奇太阴",
+        "door": [
+          "生门"
+        ],
+        "heaven": [
+          "乙",
+          "丙",
+          "丁"
+        ],
+        "deity": [
+          "太阴"
+        ]
+      },
+      {
+        "id": "yu-nine:人遁:5",
+        "label": "生门天乙九地",
+        "door": [
+          "生门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "deity": [
+          "九地"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yu-nine:龙遁",
+    "name": "龙遁",
+    "displayName": "龙遁〔余书〕",
+    "family": "龙遁",
+    "source": "yu-nine-escapes-md",
+    "location": "跨页062印122页",
+    "branches": [
+      {
+        "id": "yu-nine:龙遁:1",
+        "label": "三吉门天乙坎宫",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "palace": [
+          1
+        ]
+      },
+      {
+        "id": "yu-nine:龙遁:2",
+        "label": "休门天乙坎宫",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "palace": [
+          1
+        ]
+      },
+      {
+        "id": "yu-nine:龙遁:3",
+        "label": "休门天乙乾宫",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "palace": [
+          6
+        ]
+      },
+      {
+        "id": "yu-nine:龙遁:4",
+        "label": "休门天乙坤宫",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "palace": [
+          2
+        ]
+      },
+      {
+        "id": "yu-nine:龙遁:5",
+        "label": "休门天乙地癸坎宫",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "earth": [
+          "癸"
+        ],
+        "palace": [
+          1
+        ]
+      },
+      {
+        "id": "yu-nine:龙遁:6",
+        "label": "休门天丁九地坎宫",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "丁"
+        ],
+        "deity": [
+          "九地"
+        ],
+        "palace": [
+          1
+        ]
+      },
+      {
+        "id": "yu-nine:龙遁:7",
+        "label": "三吉门天盘符首、天心、坎宫",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "@xun"
+        ],
+        "star": [
+          "天心"
+        ],
+        "palace": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yu-nine:虎遁",
+    "name": "虎遁",
+    "displayName": "虎遁〔余书〕",
+    "family": "虎遁",
+    "source": "yu-nine-escapes-md",
+    "location": "跨页062印122—123页",
+    "branches": [
+      {
+        "id": "yu-nine:虎遁:1",
+        "label": "休门天乙地辛艮宫",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "earth": [
+          "辛"
+        ],
+        "palace": [
+          8
+        ]
+      },
+      {
+        "id": "yu-nine:虎遁:2",
+        "label": "生门天乙地辛艮宫",
+        "door": [
+          "生门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "earth": [
+          "辛"
+        ],
+        "palace": [
+          8
+        ]
+      },
+      {
+        "id": "yu-nine:虎遁:3",
+        "label": "生门天辛艮宫",
+        "door": [
+          "生门"
+        ],
+        "heaven": [
+          "辛"
+        ],
+        "palace": [
+          8
+        ]
+      },
+      {
+        "id": "yu-nine:虎遁:4",
+        "label": "休门天乙艮宫",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "palace": [
+          8
+        ]
+      },
+      {
+        "id": "yu-nine:虎遁:5",
+        "label": "开门天庚艮宫",
+        "door": [
+          "开门"
+        ],
+        "heaven": [
+          "庚"
+        ],
+        "palace": [
+          8
+        ]
+      },
+      {
+        "id": "yu-nine:虎遁:6",
+        "label": "生门天辛地乙艮宫",
+        "door": [
+          "生门"
+        ],
+        "heaven": [
+          "辛"
+        ],
+        "earth": [
+          "乙"
+        ],
+        "palace": [
+          8
+        ]
+      },
+      {
+        "id": "yu-nine:虎遁:7",
+        "label": "休门天乙地辛坎宫",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "earth": [
+          "辛"
+        ],
+        "palace": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yu-nine:风遁",
+    "name": "风遁",
+    "displayName": "风遁〔余书〕",
+    "family": "风遁",
+    "source": "yu-nine-escapes-md",
+    "location": "跨页062印123页",
+    "branches": [
+      {
+        "id": "yu-nine:风遁:1",
+        "label": "三吉门天乙巽宫",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "palace": [
+          4
+        ]
+      },
+      {
+        "id": "yu-nine:风遁:2",
+        "label": "三吉门天乙地辛巽宫",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "earth": [
+          "辛"
+        ],
+        "palace": [
+          4
+        ]
+      },
+      {
+        "id": "yu-nine:风遁:3",
+        "label": "开门天丙巽宫",
+        "door": [
+          "开门"
+        ],
+        "heaven": [
+          "丙"
+        ],
+        "palace": [
+          4
+        ]
+      },
+      {
+        "id": "yu-nine:风遁:4",
+        "label": "三吉门天丁地己",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "丁"
+        ],
+        "earth": [
+          "己"
+        ]
+      },
+      {
+        "id": "yu-nine:风遁:5",
+        "label": "生门天乙巽宫",
+        "door": [
+          "生门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "palace": [
+          4
+        ]
+      },
+      {
+        "id": "yu-nine:风遁:6",
+        "label": "三吉门天辛地乙",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "辛"
+        ],
+        "earth": [
+          "乙"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yu-nine:云遁",
+    "name": "云遁",
+    "displayName": "云遁〔余书〕",
+    "family": "云遁",
+    "source": "yu-nine-escapes-md",
+    "location": "跨页063印124页",
+    "branches": [
+      {
+        "id": "yu-nine:云遁:1",
+        "label": "三吉门天乙坤宫",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "palace": [
+          2
+        ]
+      },
+      {
+        "id": "yu-nine:云遁:2",
+        "label": "三吉门天乙地辛坤宫",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "earth": [
+          "辛"
+        ],
+        "palace": [
+          2
+        ]
+      },
+      {
+        "id": "yu-nine:云遁:3",
+        "label": "开门天乙坤宫",
+        "door": [
+          "开门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "palace": [
+          2
+        ]
+      },
+      {
+        "id": "yu-nine:云遁:4",
+        "label": "休门天乙坤宫",
+        "door": [
+          "休门"
+        ],
+        "heaven": [
+          "乙"
+        ],
+        "palace": [
+          2
+        ]
+      },
+      {
+        "id": "yu-nine:云遁:5",
+        "label": "三吉门天辛地乙",
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "heaven": [
+          "辛"
+        ],
+        "earth": [
+          "乙"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notes-xun:伏逆",
+    "name": "伏逆",
+    "displayName": "伏逆〔旬首配法〕",
+    "family": "伏逆",
+    "source": "notes-xun-pairs-md",
+    "location": "笔记N-I128、132—136",
+    "branches": [
+      {
+        "id": "notes-xun:伏逆:1",
+        "label": "同宫天盘丙加地盘@xun",
+        "heaven": [
+          "丙"
+        ],
+        "earth": [
+          "@xun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notes-xun:飞悖",
+    "name": "飞悖",
+    "displayName": "飞悖〔旬首配法〕",
+    "family": "飞悖",
+    "source": "notes-xun-pairs-md",
+    "location": "笔记N-I128、135—136",
+    "branches": [
+      {
+        "id": "notes-xun:飞悖:1",
+        "label": "同宫天盘@xun加地盘丙",
+        "heaven": [
+          "@xun"
+        ],
+        "earth": [
+          "丙"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notes-xun:天乙伏宫",
+    "name": "天乙伏宫",
+    "displayName": "天乙伏宫〔旬首配法〕",
+    "family": "天乙伏宫",
+    "source": "notes-xun-pairs-md",
+    "location": "笔记N-I139—140",
+    "branches": [
+      {
+        "id": "notes-xun:天乙伏宫:1",
+        "label": "同宫天盘庚加地盘@xun",
+        "heaven": [
+          "庚"
+        ],
+        "earth": [
+          "@xun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notes-xun:天乙飞宫",
+    "name": "天乙飞宫",
+    "displayName": "天乙飞宫〔旬首配法〕",
+    "family": "天乙飞宫",
+    "source": "notes-xun-pairs-md",
+    "location": "笔记N-I140—141",
+    "branches": [
+      {
+        "id": "notes-xun:天乙飞宫:1",
+        "label": "同宫天盘@xun加地盘庚",
+        "heaven": [
+          "@xun"
+        ],
+        "earth": [
+          "庚"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notes-xun:青龙返首",
+    "name": "青龙返首",
+    "displayName": "青龙返首〔旬首配法〕",
+    "family": "青龙返首",
+    "source": "notes-xun-pairs-md",
+    "location": "笔记N-I171、174—177",
+    "branches": [
+      {
+        "id": "notes-xun:青龙返首:1",
+        "label": "同宫天盘@xun加地盘丙",
+        "heaven": [
+          "@xun"
+        ],
+        "earth": [
+          "丙"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notes-xun:飞鸟跌穴",
+    "name": "飞鸟跌穴",
+    "displayName": "飞鸟跌穴〔旬首配法〕",
+    "family": "飞鸟跌穴",
+    "source": "notes-xun-pairs-md",
+    "location": "笔记N-I171—177",
+    "branches": [
+      {
+        "id": "notes-xun:飞鸟跌穴:1",
+        "label": "同宫天盘丙加地盘@xun",
+        "heaven": [
+          "丙"
+        ],
+        "earth": [
+          "@xun"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notes-conflict:战在国",
+    "name": "战在国",
+    "displayName": "战在国〔笔记配法〕",
+    "family": "战在国",
+    "source": "notes-conflict-md",
+    "location": "笔记N-I150—151",
+    "branches": [
+      {
+        "id": "notes-conflict:战在国:1",
+        "label": "天庚加地盘旬首",
+        "heaven": [
+          "庚"
+        ],
+        "earth": [
+          "@xun"
+        ]
+      },
+      {
+        "id": "notes-conflict:战在国:2",
+        "label": "天盘旬首加地庚",
+        "heaven": [
+          "@xun"
+        ],
+        "earth": [
+          "庚"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "notes-conflict:战在野",
+    "name": "战在野",
+    "displayName": "战在野〔笔记配法〕",
+    "family": "战在野",
+    "source": "notes-conflict-md",
+    "location": "笔记N-I149、151",
+    "branches": [
+      {
+        "id": "notes-conflict:战在野:1",
+        "label": "天庚加地盘日干",
+        "heaven": [
+          "庚"
+        ],
+        "earth": [
+          "@day"
+        ]
+      },
+      {
+        "id": "notes-conflict:战在野:2",
+        "label": "天盘日干加地庚",
+        "heaven": [
+          "@day"
+        ],
+        "earth": [
+          "庚"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fei-nine:天遁",
+    "name": "天遁",
+    "displayName": "天遁〔费书〕",
+    "family": "天遁",
+    "source": "fei-nine-escapes-md",
+    "location": "费书MD PDF39—40，印30—31页",
+    "branches": [
+      {
+        "id": "fei-nine:天遁:1",
+        "label": "天丙、生门、地丁",
+        "heaven": [
+          "丙"
+        ],
+        "door": [
+          "生门"
+        ],
+        "earth": [
+          "丁"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fei-nine:地遁",
+    "name": "地遁",
+    "displayName": "地遁〔费书〕",
+    "family": "地遁",
+    "source": "fei-nine-escapes-md",
+    "location": "费书MD PDF39—40，印30—31页",
+    "branches": [
+      {
+        "id": "fei-nine:地遁:1",
+        "label": "天乙、开门、地己",
+        "heaven": [
+          "乙"
+        ],
+        "door": [
+          "开门"
+        ],
+        "earth": [
+          "己"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fei-nine:人遁",
+    "name": "人遁",
+    "displayName": "人遁〔费书〕",
+    "family": "人遁",
+    "source": "fei-nine-escapes-md",
+    "location": "费书MD PDF39—40，印30—31页",
+    "branches": [
+      {
+        "id": "fei-nine:人遁:1",
+        "label": "天丁、休门、太阴",
+        "heaven": [
+          "丁"
+        ],
+        "door": [
+          "休门"
+        ],
+        "deity": [
+          "太阴"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fei-nine:云遁",
+    "name": "云遁",
+    "displayName": "云遁〔费书〕",
+    "family": "云遁",
+    "source": "fei-nine-escapes-md",
+    "location": "费书MD PDF39—40，印30—31页",
+    "branches": [
+      {
+        "id": "fei-nine:云遁:1",
+        "label": "天乙、三吉门、地辛",
+        "heaven": [
+          "乙"
+        ],
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "earth": [
+          "辛"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fei-nine:风遁",
+    "name": "风遁",
+    "displayName": "风遁〔费书〕",
+    "family": "风遁",
+    "source": "fei-nine-escapes-md",
+    "location": "费书MD PDF39—40，印30—31页",
+    "branches": [
+      {
+        "id": "fei-nine:风遁:1",
+        "label": "天乙、三吉门、巽宫",
+        "heaven": [
+          "乙"
+        ],
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "palace": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fei-nine:龙遁",
+    "name": "龙遁",
+    "displayName": "龙遁〔费书〕",
+    "family": "龙遁",
+    "source": "fei-nine-escapes-md",
+    "location": "费书MD PDF39—40，印30—31页",
+    "branches": [
+      {
+        "id": "fei-nine:龙遁:1",
+        "label": "天乙、三吉门、坎宫",
+        "heaven": [
+          "乙"
+        ],
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "palace": [
+          1
+        ]
+      },
+      {
+        "id": "fei-nine:龙遁:2",
+        "label": "天乙、三吉门、地癸",
+        "heaven": [
+          "乙"
+        ],
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "earth": [
+          "癸"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fei-nine:虎遁",
+    "name": "虎遁",
+    "displayName": "虎遁〔费书〕",
+    "family": "虎遁",
+    "source": "fei-nine-escapes-md",
+    "location": "费书MD PDF39—40，印30—31页",
+    "branches": [
+      {
+        "id": "fei-nine:虎遁:1",
+        "label": "天乙、休门、地辛、艮宫",
+        "heaven": [
+          "乙"
+        ],
+        "door": [
+          "休门"
+        ],
+        "earth": [
+          "辛"
+        ],
+        "palace": [
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fei-nine:神遁",
+    "name": "神遁",
+    "displayName": "神遁〔费书〕",
+    "family": "神遁",
+    "source": "fei-nine-escapes-md",
+    "location": "费书MD PDF39—40，印30—31页",
+    "branches": [
+      {
+        "id": "fei-nine:神遁:1",
+        "label": "天丙、生门、九天",
+        "heaven": [
+          "丙"
+        ],
+        "door": [
+          "生门"
+        ],
+        "deity": [
+          "九天"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fei-nine:鬼遁",
+    "name": "鬼遁",
+    "displayName": "鬼遁〔费书〕",
+    "family": "鬼遁",
+    "source": "fei-nine-escapes-md",
+    "location": "费书MD PDF39—40，印30—31页",
+    "branches": [
+      {
+        "id": "fei-nine:鬼遁:1",
+        "label": "天丁、杜门、九地",
+        "heaven": [
+          "丁"
+        ],
+        "door": [
+          "杜门"
+        ],
+        "deity": [
+          "九地"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "faqiao-nine:风遁",
+    "name": "风遁",
+    "displayName": "风遁〔法窍〕",
+    "family": "风遁",
+    "source": "faqiao-escapes",
+    "location": "本地词典已登记的法窍卷六九遁配法",
+    "branches": [
+      {
+        "id": "faqiao-nine:风遁:1",
+        "label": "三吉门、天辛地己",
+        "heaven": [
+          "辛"
+        ],
+        "earth": [
+          "己"
+        ],
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "faqiao-nine:云遁",
+    "name": "云遁",
+    "displayName": "云遁〔法窍〕",
+    "family": "云遁",
+    "source": "faqiao-escapes",
+    "location": "本地词典已登记的法窍卷六九遁配法",
+    "branches": [
+      {
+        "id": "faqiao-nine:云遁:1",
+        "label": "三吉门、天乙地辛",
+        "heaven": [
+          "乙"
+        ],
+        "earth": [
+          "辛"
+        ],
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "faqiao-nine:虎遁",
+    "name": "虎遁",
+    "displayName": "虎遁〔法窍〕",
+    "family": "虎遁",
+    "source": "faqiao-escapes",
+    "location": "本地词典已登记的法窍卷六九遁配法",
+    "branches": [
+      {
+        "id": "faqiao-nine:虎遁:1",
+        "label": "三吉门、天辛艮宫",
+        "heaven": [
+          "辛"
+        ],
+        "door": [
+          "开门",
+          "休门",
+          "生门"
+        ],
+        "palace": [
+          8
+        ]
+      }
+    ]
+  }
+]

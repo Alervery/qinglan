@@ -1,0 +1,303 @@
+[
+  {
+    "key": "fan-yin",
+    "name": "反吟",
+    "kind": "opposite",
+    "condition": "值符实际落宫与原始宫对冲",
+    "difference": "只看值符位置；青岚已有星反吟、门反吟，不互相代替。",
+    "example": "值符原坎一、实际落离九，参考反吟成立。",
+    "dictionaryName": "值符星反吟"
+  },
+  {
+    "key": "fu-yin",
+    "name": "伏吟",
+    "kind": "still",
+    "condition": "值符实际落宫等于原始宫",
+    "difference": "只看值符原始宫与落宫；中五原位不偷偷换成坤二。",
+    "example": "值符原中五、实际仍落中五，参考伏吟成立。",
+    "dictionaryName": "值符星伏吟"
+  },
+  {
+    "key": "ru-mu",
+    "name": "入墓",
+    "kind": "tomb",
+    "condition": "天盘主干落参考墓宫：甲癸坤二，乙丙戊乾六，丁己庚艮八，辛壬巽四",
+    "difference": "与青岚三奇入墓表有差别，尤其乙：参考为乾六，青岚所选为坤二。只判主干，不扩大到星门或寄干。",
+    "example": "天盘乙落乾六，参考入墓成立；不能改写青岚乙临坤二的所选判式。",
+    "dictionaryName": "入墓"
+  },
+  {
+    "key": "kong-wang",
+    "name": "落空亡",
+    "kind": "void",
+    "condition": "固定宫内含有实际时旬空支",
+    "difference": "复用青岚voidBranches；仅标明命中的支，不表示整个宫或所有对象均空。",
+    "example": "时旬空辰巳，巽四记录辰、巳；若仅丑空，艮宫另一支寅不随之判空。",
+    "dictionaryName": "空亡"
+  },
+  {
+    "key": "men-po",
+    "name": "门迫",
+    "kind": "palace-controls-door",
+    "condition": "固定宫五行克本局门自身五行",
+    "difference": "atopx源码取宫克门，青岚称宫制门；不覆盖青岚门克宫的门迫。",
+    "example": "坎水宫临生门土不是宫克门；离火宫临开门金才是参考条件。",
+    "reuse": "宫制门"
+  },
+  {
+    "key": "yi-de-shi",
+    "name": "乙奇得使",
+    "kind": "combination",
+    "condition": "同宫天盘主干乙与开门",
+    "difference": "此干门组合另称三奇配门〔程序参考〕；三奇得使已按费书六组天地盘干配对独立判断。",
+    "example": "天盘乙与开门同在震三即满足参考条件；只有寄乙不算。",
+    "heaven": "乙",
+    "doors": [
+      "开门"
+    ],
+    "family": "三奇配门〔程序参考〕",
+    "dictionaryName": "三奇配门〔程序参考〕"
+  },
+  {
+    "key": "bing-de-shi",
+    "name": "丙奇得使",
+    "kind": "combination",
+    "condition": "同宫天盘主干丙与休门",
+    "difference": "此干门组合另称三奇配门〔程序参考〕；三奇得使已按费书六组天地盘干配对独立判断。",
+    "example": "天盘丙与休门同在震三即满足参考条件；只有寄丙不算。",
+    "heaven": "丙",
+    "doors": [
+      "休门"
+    ],
+    "family": "三奇配门〔程序参考〕",
+    "dictionaryName": "三奇配门〔程序参考〕"
+  },
+  {
+    "key": "ding-de-shi",
+    "name": "丁奇得使",
+    "kind": "combination",
+    "condition": "同宫天盘主干丁与生门",
+    "difference": "此干门组合另称三奇配门〔程序参考〕；三奇得使已按费书六组天地盘干配对独立判断。",
+    "example": "天盘丁与生门同在震三即满足参考条件；只有寄丁不算。",
+    "heaven": "丁",
+    "doors": [
+      "生门"
+    ],
+    "family": "三奇配门〔程序参考〕",
+    "dictionaryName": "三奇配门〔程序参考〕"
+  },
+  {
+    "key": "tian-dun",
+    "name": "天遁",
+    "kind": "combination",
+    "condition": "天盘丙、地盘丁、生门同宫",
+    "difference": "与青岚现有天遁主干判式一致，复用原事件。",
+    "example": "天丙、地丁、生门同宫成立；交换上下盘不成立。",
+    "heaven": "丙",
+    "earth": "丁",
+    "doors": [
+      "生门"
+    ],
+    "reuse": "天遁"
+  },
+  {
+    "key": "di-dun",
+    "name": "地遁",
+    "kind": "combination",
+    "condition": "天盘乙、开门、八神九地同宫",
+    "difference": "青岚所选地遁为天乙、地己、开门；参考不用地己，不能合并为同一判式。",
+    "example": "天乙、开门、九地、地壬：参考成立，青岚所选地遁不成立。",
+    "heaven": "乙",
+    "doors": [
+      "开门"
+    ],
+    "deity": "九地",
+    "dictionaryName": "鬼遁"
+  },
+  {
+    "key": "ren-dun",
+    "name": "人遁",
+    "kind": "combination",
+    "condition": "天盘丁、休门、八神太阴同宫",
+    "difference": "与青岚现有人遁一致，复用原事件。",
+    "example": "天丁、休门、八神太阴同宫成立，不拿十二天将太阴替代。",
+    "heaven": "丁",
+    "doors": [
+      "休门"
+    ],
+    "deity": "太阴",
+    "reuse": "人遁"
+  },
+  {
+    "key": "shen-dun",
+    "name": "神遁",
+    "kind": "combination",
+    "condition": "天盘丙、生门、八神九天同宫",
+    "difference": "同青岚已登记的神遁配法；本次只启用有版本标签的程序参考判定，原典校核状态不自动升级。",
+    "example": "天丙、生门、九天同在坎一成立；换九地不成立。",
+    "heaven": "丙",
+    "doors": [
+      "生门"
+    ],
+    "deity": "九天",
+    "dictionaryName": "神遁"
+  },
+  {
+    "key": "gui-dun",
+    "name": "鬼遁",
+    "kind": "combination",
+    "condition": "天盘丁、杜门、八神九地同宫",
+    "difference": "青岚所选注本登记为天乙、开门、九地，与参考不同；名字不是统一规则。",
+    "example": "天丁、杜门、九地同宫符合参考；天乙开门九地不符合这个参考。",
+    "heaven": "丁",
+    "doors": [
+      "杜门"
+    ],
+    "deity": "九地",
+    "dictionaryName": "鬼遁"
+  },
+  {
+    "key": "feng-dun",
+    "name": "风遁",
+    "kind": "combination",
+    "condition": "天盘乙、开门或杜门，落巽四",
+    "difference": "atopx检测接受开门或杜门，但摘要仅写杜门；青岚登记的注本另取三吉门、天辛、地己。",
+    "example": "天乙、开门落巽四也符合源码；换震三即不符合。",
+    "heaven": "乙",
+    "doors": [
+      "开门",
+      "杜门"
+    ],
+    "palace": 4,
+    "dictionaryName": "风遁"
+  },
+  {
+    "key": "yun-dun",
+    "name": "云遁",
+    "kind": "combination",
+    "condition": "天盘乙、开门，落乾六",
+    "difference": "青岚登记的注本为三吉门、天乙、地辛，参考另加乾六限制且不要求地辛。",
+    "example": "天乙、开门落乾六，地壬仍符合参考；换坎一不符合。",
+    "heaven": "乙",
+    "doors": [
+      "开门"
+    ],
+    "palace": 6,
+    "dictionaryName": "云遁"
+  },
+  {
+    "key": "long-dun",
+    "name": "龙遁",
+    "kind": "combination",
+    "condition": "天盘乙、休门，落坎一",
+    "difference": "同青岚已登记的龙遁配法；本次启用程序参考，不升级全部九遁原典校核。",
+    "example": "天乙、休门落坎一成立；同样组合落离九不成立。",
+    "heaven": "乙",
+    "doors": [
+      "休门"
+    ],
+    "palace": 1,
+    "dictionaryName": "龙遁"
+  },
+  {
+    "key": "hu-dun",
+    "name": "虎遁",
+    "kind": "combination",
+    "condition": "天盘乙、开门，落兑七",
+    "difference": "青岚登记的注本为三吉门、天辛、艮八，干、门和宫条件都不能合并。",
+    "example": "天乙、开门落兑七符合参考；天辛、生门落艮八属于另一注本。",
+    "heaven": "乙",
+    "doors": [
+      "开门"
+    ],
+    "palace": 7,
+    "dictionaryName": "虎遁"
+  },
+  {
+    "key": "dragon",
+    "name": "青龙返首",
+    "kind": "pair",
+    "condition": "同宫天盘主干戊加地盘丙",
+    "difference": "与青岚现有主干上下盘判式一致，复用原事件。",
+    "example": "天戊、地丙同宫成立；上下交换或只见寄干不成立。",
+    "heaven": "戊",
+    "earth": "丙",
+    "reuse": "青龙返首"
+  },
+  {
+    "key": "bird",
+    "name": "飞鸟跌穴",
+    "kind": "pair",
+    "condition": "同宫天盘主干丙加地盘戊",
+    "difference": "与青岚现有主干上下盘判式一致，复用原事件。",
+    "example": "天丙、地戊同宫成立；上下交换或只见寄干不成立。",
+    "heaven": "丙",
+    "earth": "戊",
+    "reuse": "飞鸟跌穴"
+  },
+  {
+    "key": "da-ge",
+    "name": "大格",
+    "kind": "pair",
+    "condition": "同宫天盘主干庚加地盘癸",
+    "difference": "与青岚现有主干上下盘判式一致，复用原事件。",
+    "example": "天庚、地癸同宫成立；上下交换或只见寄干不成立。",
+    "heaven": "庚",
+    "earth": "癸",
+    "reuse": "大格"
+  },
+  {
+    "key": "xiao-ge",
+    "name": "小格",
+    "kind": "pair",
+    "condition": "同宫天盘主干庚加地盘壬",
+    "difference": "青岚词典已有小格并说明上格异名；现有上格为天庚地壬，复用上格事件，不重复计数。",
+    "example": "天庚、地壬同宫成立；上下交换或只见寄干不成立。",
+    "heaven": "庚",
+    "earth": "壬",
+    "reuse": "上格"
+  },
+  {
+    "key": "xing-ge",
+    "name": "刑格",
+    "kind": "pair",
+    "condition": "同宫天盘主干庚加地盘己",
+    "difference": "与青岚现有主干上下盘判式一致，复用原事件。",
+    "example": "天庚、地己同宫成立；上下交换或只见寄干不成立。",
+    "heaven": "庚",
+    "earth": "己",
+    "reuse": "刑格"
+  },
+  {
+    "key": "bo-ge",
+    "name": "悖格",
+    "kind": "pair",
+    "condition": "同宫天盘丙加地庚，或天盘庚加地丙",
+    "difference": "对应青岚已有荧入白／白入荧两个干对，但atopx合称悖格；不同于青岚天丙加年月日时身份干的勃格。",
+    "example": "天丙地庚符合参考悖格，也符合荧入白；不据此推定身份干勃格。",
+    "pairs": [
+      [
+        "丙",
+        "庚"
+      ],
+      [
+        "庚",
+        "丙"
+      ]
+    ],
+    "family": "悖格",
+    "dictionaryName": "悖格"
+  },
+  {
+    "key": "tian-wang",
+    "name": "天网四张",
+    "kind": "pair",
+    "condition": "同宫天盘主癸加地盘癸",
+    "difference": "参考只判双癸；青岚天盘癸天网只要求天盘主癸，两个集合不能互换，也不按宫数判凶。",
+    "example": "天癸地壬只满足青岚天盘癸天网，不满足双癸参考。",
+    "heaven": "癸",
+    "earth": "癸",
+    "family": "天网",
+    "dictionaryName": "天网四张"
+  }
+]

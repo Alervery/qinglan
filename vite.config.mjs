@@ -1,0 +1,5 @@
+import {defineConfig} from 'vite';
+import {compassAiMiddleware} from './scripts/compass-ai.mjs';
+import {createLocalSettingsMiddleware} from './scripts/local-settings.mjs';
+import {createDesktopWidgetLaunchMiddleware} from './scripts/desktop-widget-launch.mjs';
+export default defineConfig({server:{host:'127.0.0.1',port:18523,strictPort:true},preview:{host:'127.0.0.1',port:18524,strictPort:true},build:{target:'chrome96',cssTarget:'chrome96'},plugins:[{name:'qinglan-desktop-widget',configureServer(server){server.middlewares.use(createDesktopWidgetLaunchMiddleware());},configurePreviewServer(server){server.middlewares.use(createDesktopWidgetLaunchMiddleware());}},{name:'qinglan-local-data',configureServer(server){server.middlewares.use(createLocalSettingsMiddleware());},configurePreviewServer(server){server.middlewares.use(createLocalSettingsMiddleware());}},{name:'qinglan-local-ai',configureServer(server){server.middlewares.use(compassAiMiddleware);},configurePreviewServer(server){server.middlewares.use(compassAiMiddleware);}}]});

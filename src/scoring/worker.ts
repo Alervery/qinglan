@@ -1,0 +1,2 @@
+import {scoreRange,type RangeRequest} from './runtime';
+self.onmessage=(event:MessageEvent<{id:number;request:RangeRequest}>)=>{const {id,request}=event.data;try{const result=scoreRange(request,(windows,fraction)=>self.postMessage({id,type:'progress',windows,fraction}));self.postMessage({id,type:'done',result});}catch(error){self.postMessage({id,type:'error',error:error instanceof Error?error.message:'评分查询失败'});}};

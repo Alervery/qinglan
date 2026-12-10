@@ -1,0 +1,19 @@
+.chart-time-controls{display:flex;flex-direction:column;gap:5px;min-width:0}
+.chart-solar-toggle{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:11px;color:#48664f;line-height:1.5;cursor:pointer;white-space:nowrap}
+.chart-solar-toggle input{margin:0;accent-color:#45664f;width:13px;height:13px}
+.chart-reference-clocks{display:flex;flex-direction:column;gap:3px;min-width:0;font-variant-numeric:tabular-nums;line-height:1.45}
+.chart-reference-clocks>span{display:flex;align-items:baseline;gap:7px;white-space:nowrap;color:#7c897d}
+.chart-reference-clocks small{font-size:10px;font-weight:400;min-width:50px}
+.chart-reference-clocks time{font-size:13px;letter-spacing:.1px}
+.chart-reference-clocks [data-selected="true"]{color:#304d3c;font-weight:600}
+.desktop-chart-time .chart-time-controls{margin:5px 0}
+.desktop-chart-time{position:relative}
+.desktop-chart-time>.return-preview-now{position:absolute;top:0;right:0;padding:2px 6px;font-size:10px;background:#eef3e6;border-color:#d5e0ca;color:#5a7853}
+.app-time-info .chart-time-controls{gap:2px;text-align:left}
+.app-time-info .chart-solar-toggle{font-size:10px}
+.app-time-info .chart-reference-clocks>span{gap:5px}
+.app-time-info .chart-reference-clocks small{font-size:9px;min-width:43px}
+.app-time-info .chart-reference-clocks time{font-size:10px}
+.app-time-info summary>.app-time-mode{display:block;margin-top:2px}
+.time-panel .chart-time-controls{min-width:245px}
+@media(max-width:700px){.chart-reference-clocks time{font-size:11px}.chart-reference-clocks small{font-size:9px;min-width:45px}.app-time-info{max-width:62%!important}.app-topline{align-items:flex-start!important}}

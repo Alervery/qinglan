@@ -1,0 +1,38 @@
+{
+  "name": "qinglan-public",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "serve": "vite preview --host 127.0.0.1",
+    "prebuild": "npm run knowledge:build",
+    "build": "tsc --noEmit && vite build",
+    "knowledge:build": "node scripts/build-knowledge.mjs",
+    "test": "vitest run --maxWorkers=1",
+    "desktop:widget": "electron desktop/main.cjs",
+    "desktop:package": "npm run build && node scripts/package-desktop-widget.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.56.0",
+    "lunar-javascript": "1.7.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "@playwright/test": "1.64.0",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "electron": "^45.2.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.4",
+    "vitest": "5.0.4"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Alervery/qinglan.git"
+  }
+}

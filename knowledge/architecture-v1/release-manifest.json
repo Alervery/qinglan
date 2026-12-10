@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "decisionVersion": "public-demo-0.3.0",
+  "version": "public-demo-0.3.0",
+  "generationCommand": "node scripts/build-knowledge.mjs",
+  "files": [
+    {
+      "path": "knowledge/architecture-v1/books.json",
+      "bytes": 106,
+      "sha256": "45de06fb36a93d4bc7892d3548d0b24d688ee60f3974660233671063fc3a5ee5"
+    },
+    {
+      "path": "knowledge/architecture-v1/evidence.json",
+      "bytes": 2676,
+      "sha256": "dbe765e128453253f8348ae9e8f1c0890c555212cc64d45250f5e72e883d4d61"
+    },
+    {
+      "path": "knowledge/architecture-v1/quotations.json",
+      "bytes": 588,
+      "sha256": "57a76d5216438b5ccddd68b1e0f9c8dbf88fd006307b04d06eb0427fb6c9bb3f"
+    },
+    {
+      "path": "knowledge/architecture-v1/methods.json",
+      "bytes": 3606,
+      "sha256": "0e83342353afa54b04e62a79120b7156eb4b6206b91f6ad8a9b9b10d25a8d3e4"
+    },
+    {
+      "path": "knowledge/architecture-v1/dictionary-compat.json",
+      "bytes": 526162,
+      "sha256": "51ee2224b697efbb70b5184c7a0a8ececc3ac0f3f95421cd985a79a2ed8a67f7"
+    },
+    {
+      "path": "knowledge/architecture-v1/identity.json",
+      "bytes": 269376,
+      "sha256": "c97d20824649040e5d6af71529ec3d10fba31e7b0a1e07b2600c849cb5931f88"
+    },
+    {
+      "path": "knowledge/architecture-v1/encyclopedia.json",
+      "bytes": 473141,
+      "sha256": "e4ab0429d3503bd3aea434d3ef5263f6c0cec0b8cb1e5deecdecfea70f61264c"
+    },
+    {
+      "path": "knowledge/architecture-v1/term-provenance.json",
+      "bytes": 98872,
+      "sha256": "6f8fb4b4592a9a0f091a6646ae00631c78e33ea62d2795adb45b9fa836ac963f"
+    },
+    {
+      "path": "knowledge/architecture-v1/technical-index.json",
+      "bytes": 42597,
+      "sha256": "c168158ff2bbddbe91647c19df383e0a2431922983fc49a464b85e7dc3a641d9"
+    },
+    {
+      "path": "knowledge/architecture-v1/index.json",
+      "bytes": 18420,
+      "sha256": "e0bd67691c29ad4611f1913b514fab0f91614f4b9abd4fc6abecab9801814656"
+    }
+  ],
+  "inputs": [],
+  "sourceReview": "自写演示；没有完整私人书库"
+}

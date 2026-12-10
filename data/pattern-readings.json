@@ -1,0 +1,4782 @@
+{
+  "version": "pattern-readings-v1",
+  "reviewDate": "2026-10-30",
+  "sourceCommit": "1d0d1c5b39755e67525a11e68bab9b73baae1937",
+  "boundary": "仅保留获许可的开源代码参考与项目自写演示，未附现代书籍摘录。",
+  "sourceHashes": {},
+  "entries": [
+    {
+      "id": "pair:乙乙",
+      "pair": "乙乙",
+      "top": "乙",
+      "bottom": "乙",
+      "canonicalId": "奇门:干伏吟",
+      "name": "日奇伏吟",
+      "aliases": [
+        "日奇伏吟",
+        "干伏吟"
+      ],
+      "condition": "同一实际宫位，天盘主干乙加地盘乙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:乙乙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "日奇伏吟",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:乙乙:Q"
+      },
+      "citationIds": [
+        "public:pair:乙乙"
+      ]
+    },
+    {
+      "id": "pair:乙丙",
+      "pair": "乙丙",
+      "top": "乙",
+      "bottom": "丙",
+      "canonicalId": "奇门:奇仪顺遂",
+      "name": "奇仪顺遂",
+      "aliases": [
+        "奇仪顺遂"
+      ],
+      "condition": "同一实际宫位，天盘主干乙加地盘丙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:乙丙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "奇仪顺遂",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:乙丙:Q"
+      },
+      "citationIds": [
+        "public:pair:乙丙"
+      ]
+    },
+    {
+      "id": "pair:乙丁",
+      "pair": "乙丁",
+      "top": "乙",
+      "bottom": "丁",
+      "canonicalId": "奇门:奇仪相佐",
+      "name": "奇仪相佐",
+      "aliases": [
+        "奇仪相佐"
+      ],
+      "condition": "同一实际宫位，天盘主干乙加地盘丁；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:乙丁",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "奇仪相佐",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:乙丁:Q"
+      },
+      "citationIds": [
+        "public:pair:乙丁"
+      ]
+    },
+    {
+      "id": "pair:乙戊",
+      "pair": "乙戊",
+      "top": "乙",
+      "bottom": "戊",
+      "canonicalId": "奇门:利阴害阳",
+      "name": "利阴害阳",
+      "aliases": [
+        "利阴害阳"
+      ],
+      "condition": "同一实际宫位，天盘主干乙加地盘戊；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:乙戊",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "利阴害阳",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:乙戊:Q"
+      },
+      "citationIds": [
+        "public:pair:乙戊"
+      ]
+    },
+    {
+      "id": "pair:乙己",
+      "pair": "乙己",
+      "top": "乙",
+      "bottom": "己",
+      "canonicalId": "奇门:日奇入墓",
+      "name": "日奇入墓",
+      "aliases": [
+        "日奇入墓",
+        "日奇入雾",
+        "日奇得使"
+      ],
+      "condition": "同一实际宫位，天盘主干乙加地盘己；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:乙己",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "日奇入墓",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:乙己:Q"
+      },
+      "citationIds": [
+        "public:pair:乙己"
+      ]
+    },
+    {
+      "id": "pair:乙庚",
+      "pair": "乙庚",
+      "top": "乙",
+      "bottom": "庚",
+      "canonicalId": "奇门:日奇被刑",
+      "name": "日奇被刑",
+      "aliases": [
+        "日奇被刑",
+        "白奇被刑"
+      ],
+      "condition": "同一实际宫位，天盘主干乙加地盘庚；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:乙庚",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "日奇被刑",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:乙庚:Q"
+      },
+      "citationIds": [
+        "public:pair:乙庚"
+      ]
+    },
+    {
+      "id": "pair:乙辛",
+      "pair": "乙辛",
+      "top": "乙",
+      "bottom": "辛",
+      "canonicalId": "奇门:青龙逃走",
+      "name": "青龙逃走",
+      "aliases": [
+        "青龙逃走"
+      ],
+      "condition": "同一实际宫位，天盘主干乙加地盘辛；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:乙辛",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "青龙逃走",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:乙辛:Q"
+      },
+      "citationIds": [
+        "public:pair:乙辛"
+      ]
+    },
+    {
+      "id": "pair:乙壬",
+      "pair": "乙壬",
+      "top": "乙",
+      "bottom": "壬",
+      "canonicalId": "奇门:日奇天罗",
+      "name": "日奇天罗",
+      "aliases": [
+        "日奇天罗",
+        "日奇入地"
+      ],
+      "condition": "同一实际宫位，天盘主干乙加地盘壬；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:乙壬",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "日奇天罗",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:乙壬:Q"
+      },
+      "citationIds": [
+        "public:pair:乙壬"
+      ]
+    },
+    {
+      "id": "pair:乙癸",
+      "pair": "乙癸",
+      "top": "乙",
+      "bottom": "癸",
+      "canonicalId": "奇门:日奇地网",
+      "name": "日奇地网",
+      "aliases": [
+        "日奇地网",
+        "华盖逢星官",
+        "华盖逢星"
+      ],
+      "condition": "同一实际宫位，天盘主干乙加地盘癸；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:乙癸",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "日奇地网",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:乙癸:Q"
+      },
+      "citationIds": [
+        "public:pair:乙癸"
+      ]
+    },
+    {
+      "id": "pair:丙乙",
+      "pair": "丙乙",
+      "top": "丙",
+      "bottom": "乙",
+      "canonicalId": "奇门:日月并行",
+      "name": "日月并行",
+      "aliases": [
+        "日月并行"
+      ],
+      "condition": "同一实际宫位，天盘主干丙加地盘乙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丙乙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "日月并行",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丙乙:Q"
+      },
+      "citationIds": [
+        "public:pair:丙乙"
+      ]
+    },
+    {
+      "id": "pair:丙丙",
+      "pair": "丙丙",
+      "top": "丙",
+      "bottom": "丙",
+      "canonicalId": "奇门:干伏吟",
+      "name": "月奇悖师",
+      "aliases": [
+        "月奇悖师",
+        "干伏吟",
+        "月奇伏吟"
+      ],
+      "condition": "同一实际宫位，天盘主干丙加地盘丙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丙丙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "月奇悖师",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丙丙:Q"
+      },
+      "citationIds": [
+        "public:pair:丙丙"
+      ]
+    },
+    {
+      "id": "pair:丙丁",
+      "pair": "丙丁",
+      "top": "丙",
+      "bottom": "丁",
+      "canonicalId": "奇门:星奇朱雀",
+      "name": "星奇朱雀",
+      "aliases": [
+        "星奇朱雀",
+        "月奇朱雀",
+        "三奇顺遂"
+      ],
+      "condition": "同一实际宫位，天盘主干丙加地盘丁；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丙丁",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "星奇朱雀",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丙丁:Q"
+      },
+      "citationIds": [
+        "public:pair:丙丁"
+      ]
+    },
+    {
+      "id": "pair:丙戊",
+      "pair": "丙戊",
+      "top": "丙",
+      "bottom": "戊",
+      "canonicalId": "奇门:飞鸟跌穴",
+      "name": "飞鸟跌穴",
+      "aliases": [
+        "飞鸟跌穴",
+        "奇逢重生"
+      ],
+      "condition": "同一实际宫位，天盘主干丙加地盘戊；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丙戊",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "飞鸟跌穴",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丙戊:Q"
+      },
+      "citationIds": [
+        "public:pair:丙戊"
+      ]
+    },
+    {
+      "id": "pair:丙己",
+      "pair": "丙己",
+      "top": "丙",
+      "bottom": "己",
+      "canonicalId": "奇门:火悖入刑",
+      "name": "火悖入刑",
+      "aliases": [
+        "火悖入刑",
+        "大悖入刑",
+        "太孛入刑"
+      ],
+      "condition": "同一实际宫位，天盘主干丙加地盘己；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丙己",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "火悖入刑",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丙己:Q"
+      },
+      "citationIds": [
+        "public:pair:丙己"
+      ]
+    },
+    {
+      "id": "pair:丙庚",
+      "pair": "丙庚",
+      "top": "丙",
+      "bottom": "庚",
+      "canonicalId": "奇门:荧入白",
+      "name": "荧入太白",
+      "aliases": [
+        "荧入太白",
+        "荧入白",
+        "火入金乡"
+      ],
+      "condition": "同一实际宫位，天盘主干丙加地盘庚；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丙庚",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "荧入太白",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丙庚:Q"
+      },
+      "citationIds": [
+        "public:pair:丙庚"
+      ]
+    },
+    {
+      "id": "pair:丙辛",
+      "pair": "丙辛",
+      "top": "丙",
+      "bottom": "辛",
+      "canonicalId": "奇门:月奇相合",
+      "name": "月奇相合",
+      "aliases": [
+        "月奇相合",
+        "谋事就成",
+        "日月相会"
+      ],
+      "condition": "同一实际宫位，天盘主干丙加地盘辛；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丙辛",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "月奇相合",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丙辛:Q"
+      },
+      "citationIds": [
+        "public:pair:丙辛"
+      ]
+    },
+    {
+      "id": "pair:丙壬",
+      "pair": "丙壬",
+      "top": "丙",
+      "bottom": "壬",
+      "canonicalId": "奇门:火入天网",
+      "name": "火入天网",
+      "aliases": [
+        "火入天网",
+        "火入天罗"
+      ],
+      "condition": "同一实际宫位，天盘主干丙加地盘壬；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丙壬",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "火入天网",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丙壬:Q"
+      },
+      "citationIds": [
+        "public:pair:丙壬"
+      ]
+    },
+    {
+      "id": "pair:丙癸",
+      "pair": "丙癸",
+      "top": "丙",
+      "bottom": "癸",
+      "canonicalId": "奇门:月奇地网",
+      "name": "月奇地网",
+      "aliases": [
+        "月奇地网",
+        "华盖悖师",
+        "华盖孛师"
+      ],
+      "condition": "同一实际宫位，天盘主干丙加地盘癸；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丙癸",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "月奇地网",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丙癸:Q"
+      },
+      "citationIds": [
+        "public:pair:丙癸"
+      ]
+    },
+    {
+      "id": "pair:丁乙",
+      "pair": "丁乙",
+      "top": "丁",
+      "bottom": "乙",
+      "canonicalId": "奇门:玉女生奇",
+      "name": "玉女生奇",
+      "aliases": [
+        "玉女生奇",
+        "人遁吉格",
+        "星奇日耀"
+      ],
+      "condition": "同一实际宫位，天盘主干丁加地盘乙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丁乙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "玉女生奇",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丁乙:Q"
+      },
+      "citationIds": [
+        "public:pair:丁乙"
+      ]
+    },
+    {
+      "id": "pair:丁丙",
+      "pair": "丁丙",
+      "top": "丁",
+      "bottom": "丙",
+      "canonicalId": "奇门:星随月转",
+      "name": "星随月转",
+      "aliases": [
+        "星随月转"
+      ],
+      "condition": "同一实际宫位，天盘主干丁加地盘丙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丁丙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "星随月转",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丁丙:Q"
+      },
+      "citationIds": [
+        "public:pair:丁丙"
+      ]
+    },
+    {
+      "id": "pair:丁丁",
+      "pair": "丁丁",
+      "top": "丁",
+      "bottom": "丁",
+      "canonicalId": "奇门:干伏吟",
+      "name": "星奇伏吟",
+      "aliases": [
+        "星奇伏吟",
+        "干伏吟",
+        "奇入太阴"
+      ],
+      "condition": "同一实际宫位，天盘主干丁加地盘丁；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丁丁",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "星奇伏吟",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丁丁:Q"
+      },
+      "citationIds": [
+        "public:pair:丁丁"
+      ]
+    },
+    {
+      "id": "pair:丁戊",
+      "pair": "丁戊",
+      "top": "丁",
+      "bottom": "戊",
+      "canonicalId": "奇门:青龙转光",
+      "name": "青龙转光",
+      "aliases": [
+        "青龙转光",
+        "星奇乘龙"
+      ],
+      "condition": "同一实际宫位，天盘主干丁加地盘戊；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丁戊",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "青龙转光",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丁戊:Q"
+      },
+      "citationIds": [
+        "public:pair:丁戊"
+      ]
+    },
+    {
+      "id": "pair:丁己",
+      "pair": "丁己",
+      "top": "丁",
+      "bottom": "己",
+      "canonicalId": "奇门:火入勾陈",
+      "name": "火入勾陈",
+      "aliases": [
+        "火入勾陈"
+      ],
+      "condition": "同一实际宫位，天盘主干丁加地盘己；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丁己",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "火入勾陈",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丁己:Q"
+      },
+      "citationIds": [
+        "public:pair:丁己"
+      ]
+    },
+    {
+      "id": "pair:丁庚",
+      "pair": "丁庚",
+      "top": "丁",
+      "bottom": "庚",
+      "canonicalId": "奇门:星奇受阻",
+      "name": "星奇受阻",
+      "aliases": [
+        "星奇受阻",
+        "文书阻隔",
+        "玉女刑杀"
+      ],
+      "condition": "同一实际宫位，天盘主干丁加地盘庚；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丁庚",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "星奇受阻",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丁庚:Q"
+      },
+      "citationIds": [
+        "public:pair:丁庚"
+      ]
+    },
+    {
+      "id": "pair:丁辛",
+      "pair": "丁辛",
+      "top": "丁",
+      "bottom": "辛",
+      "canonicalId": "奇门:朱雀入狱",
+      "name": "朱雀入狱",
+      "aliases": [
+        "朱雀入狱"
+      ],
+      "condition": "同一实际宫位，天盘主干丁加地盘辛；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丁辛",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "朱雀入狱",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丁辛:Q"
+      },
+      "citationIds": [
+        "public:pair:丁辛"
+      ]
+    },
+    {
+      "id": "pair:丁壬",
+      "pair": "丁壬",
+      "top": "丁",
+      "bottom": "壬",
+      "canonicalId": "奇门:奇仪相合",
+      "name": "奇仪相合",
+      "aliases": [
+        "奇仪相合",
+        "五神互合"
+      ],
+      "condition": "同一实际宫位，天盘主干丁加地盘壬；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丁壬",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "奇仪相合",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丁壬:Q"
+      },
+      "citationIds": [
+        "public:pair:丁壬"
+      ]
+    },
+    {
+      "id": "pair:丁癸",
+      "pair": "丁癸",
+      "top": "丁",
+      "bottom": "癸",
+      "canonicalId": "奇门:朱雀投江",
+      "name": "朱雀投江",
+      "aliases": [
+        "朱雀投江"
+      ],
+      "condition": "同一实际宫位，天盘主干丁加地盘癸；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:丁癸",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "朱雀投江",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:丁癸:Q"
+      },
+      "citationIds": [
+        "public:pair:丁癸"
+      ]
+    },
+    {
+      "id": "pair:戊乙",
+      "pair": "戊乙",
+      "top": "戊",
+      "bottom": "乙",
+      "canonicalId": "奇门:青龙合会",
+      "name": "青龙合会",
+      "aliases": [
+        "青龙合会",
+        "青龙合灵",
+        "青龙入云"
+      ],
+      "condition": "同一实际宫位，天盘主干戊加地盘乙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:戊乙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "青龙合会",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:戊乙:Q"
+      },
+      "citationIds": [
+        "public:pair:戊乙"
+      ]
+    },
+    {
+      "id": "pair:戊丙",
+      "pair": "戊丙",
+      "top": "戊",
+      "bottom": "丙",
+      "canonicalId": "奇门:青龙返首",
+      "name": "青龙返首",
+      "aliases": [
+        "青龙返首",
+        "青龙反首",
+        "青龙得明"
+      ],
+      "condition": "同一实际宫位，天盘主干戊加地盘丙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:戊丙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "青龙返首",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:戊丙:Q"
+      },
+      "citationIds": [
+        "public:pair:戊丙"
+      ]
+    },
+    {
+      "id": "pair:戊丁",
+      "pair": "戊丁",
+      "top": "戊",
+      "bottom": "丁",
+      "canonicalId": "奇门:青龙耀明",
+      "name": "青龙耀明",
+      "aliases": [
+        "青龙耀明",
+        "青龙奇星"
+      ],
+      "condition": "同一实际宫位，天盘主干戊加地盘丁；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:戊丁",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "青龙耀明",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:戊丁:Q"
+      },
+      "citationIds": [
+        "public:pair:戊丁"
+      ]
+    },
+    {
+      "id": "pair:戊戊",
+      "pair": "戊戊",
+      "top": "戊",
+      "bottom": "戊",
+      "canonicalId": "奇门:干伏吟",
+      "name": "青龙伏吟",
+      "aliases": [
+        "青龙伏吟",
+        "干伏吟",
+        "伏吟"
+      ],
+      "condition": "同一实际宫位，天盘主干戊加地盘戊；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:戊戊",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "青龙伏吟",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:戊戊:Q"
+      },
+      "citationIds": [
+        "public:pair:戊戊"
+      ]
+    },
+    {
+      "id": "pair:戊己",
+      "pair": "戊己",
+      "top": "戊",
+      "bottom": "己",
+      "canonicalId": "奇门:贵人入狱",
+      "name": "贵人入狱",
+      "aliases": [
+        "贵人入狱",
+        "天门蒙尘"
+      ],
+      "condition": "同一实际宫位，天盘主干戊加地盘己；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:戊己",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "贵人入狱",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:戊己:Q"
+      },
+      "citationIds": [
+        "public:pair:戊己"
+      ]
+    },
+    {
+      "id": "pair:戊庚",
+      "pair": "戊庚",
+      "top": "戊",
+      "bottom": "庚",
+      "canonicalId": "奇门:天乙飞宫",
+      "name": "值符飞宫",
+      "aliases": [
+        "值符飞宫",
+        "天乙飞宫",
+        "青龙持势"
+      ],
+      "condition": "同一实际宫位，天盘主干戊加地盘庚；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:戊庚",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "值符飞宫",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:戊庚:Q"
+      },
+      "citationIds": [
+        "public:pair:戊庚"
+      ]
+    },
+    {
+      "id": "pair:戊辛",
+      "pair": "戊辛",
+      "top": "戊",
+      "bottom": "辛",
+      "canonicalId": "奇门:青龙折足",
+      "name": "青龙折足",
+      "aliases": [
+        "青龙折足",
+        "青龙相侵"
+      ],
+      "condition": "同一实际宫位，天盘主干戊加地盘辛；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:戊辛",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "青龙折足",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:戊辛:Q"
+      },
+      "citationIds": [
+        "public:pair:戊辛"
+      ]
+    },
+    {
+      "id": "pair:戊壬",
+      "pair": "戊壬",
+      "top": "戊",
+      "bottom": "壬",
+      "canonicalId": "奇门:青龙天牢",
+      "name": "青龙天牢",
+      "aliases": [
+        "青龙天牢",
+        "青龙入天牢",
+        "龙入天牢"
+      ],
+      "condition": "同一实际宫位，天盘主干戊加地盘壬；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:戊壬",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "青龙天牢",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:戊壬:Q"
+      },
+      "citationIds": [
+        "public:pair:戊壬"
+      ]
+    },
+    {
+      "id": "pair:戊癸",
+      "pair": "戊癸",
+      "top": "戊",
+      "bottom": "癸",
+      "canonicalId": "奇门:青龙华盖",
+      "name": "青龙华盖",
+      "aliases": [
+        "青龙华盖",
+        "青龙相合"
+      ],
+      "condition": "同一实际宫位，天盘主干戊加地盘癸；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:戊癸",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "青龙华盖",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:戊癸:Q"
+      },
+      "citationIds": [
+        "public:pair:戊癸"
+      ]
+    },
+    {
+      "id": "pair:己乙",
+      "pair": "己乙",
+      "top": "己",
+      "bottom": "乙",
+      "canonicalId": "奇门:地户逢星",
+      "name": "地户逢星",
+      "aliases": [
+        "地户逢星",
+        "墓神不明",
+        "日入地户"
+      ],
+      "condition": "同一实际宫位，天盘主干己加地盘乙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:己乙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "地户逢星",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:己乙:Q"
+      },
+      "citationIds": [
+        "public:pair:己乙"
+      ]
+    },
+    {
+      "id": "pair:己丙",
+      "pair": "己丙",
+      "top": "己",
+      "bottom": "丙",
+      "canonicalId": "奇门:火悖地户",
+      "name": "火悖地户",
+      "aliases": [
+        "火悖地户",
+        "火地户",
+        "火孛地户"
+      ],
+      "condition": "同一实际宫位，天盘主干己加地盘丙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:己丙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "火悖地户",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:己丙:Q"
+      },
+      "citationIds": [
+        "public:pair:己丙"
+      ]
+    },
+    {
+      "id": "pair:己丁",
+      "pair": "己丁",
+      "top": "己",
+      "bottom": "丁",
+      "canonicalId": "奇门:朱雀入墓",
+      "name": "朱雀入墓",
+      "aliases": [
+        "朱雀入墓"
+      ],
+      "condition": "同一实际宫位，天盘主干己加地盘丁；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:己丁",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "朱雀入墓",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:己丁:Q"
+      },
+      "citationIds": [
+        "public:pair:己丁"
+      ]
+    },
+    {
+      "id": "pair:己戊",
+      "pair": "己戊",
+      "top": "己",
+      "bottom": "戊",
+      "canonicalId": "奇门:犬遇青龙",
+      "name": "犬遇青龙",
+      "aliases": [
+        "犬遇青龙",
+        "明堂从禄"
+      ],
+      "condition": "同一实际宫位，天盘主干己加地盘戊；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:己戊",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "犬遇青龙",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:己戊:Q"
+      },
+      "citationIds": [
+        "public:pair:己戊"
+      ]
+    },
+    {
+      "id": "pair:己己",
+      "pair": "己己",
+      "top": "己",
+      "bottom": "己",
+      "canonicalId": "奇门:干伏吟",
+      "name": "地户逢鬼",
+      "aliases": [
+        "地户逢鬼",
+        "干伏吟"
+      ],
+      "condition": "同一实际宫位，天盘主干己加地盘己；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:己己",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "地户逢鬼",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:己己:Q"
+      },
+      "citationIds": [
+        "public:pair:己己"
+      ]
+    },
+    {
+      "id": "pair:己庚",
+      "pair": "己庚",
+      "top": "己",
+      "bottom": "庚",
+      "canonicalId": "奇门:刑格反名",
+      "name": "刑格反名",
+      "aliases": [
+        "刑格反名",
+        "刑格返名"
+      ],
+      "condition": "同一实际宫位，天盘主干己加地盘庚；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:己庚",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "刑格反名",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:己庚:Q"
+      },
+      "citationIds": [
+        "public:pair:己庚"
+      ]
+    },
+    {
+      "id": "pair:己辛",
+      "pair": "己辛",
+      "top": "己",
+      "bottom": "辛",
+      "canonicalId": "奇门:游魂入墓",
+      "name": "游魂入墓",
+      "aliases": [
+        "游魂入墓"
+      ],
+      "condition": "同一实际宫位，天盘主干己加地盘辛；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:己辛",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "游魂入墓",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:己辛:Q"
+      },
+      "citationIds": [
+        "public:pair:己辛"
+      ]
+    },
+    {
+      "id": "pair:己壬",
+      "pair": "己壬",
+      "top": "己",
+      "bottom": "壬",
+      "canonicalId": "奇门:地网高张",
+      "name": "地网高张",
+      "aliases": [
+        "地网高张"
+      ],
+      "condition": "同一实际宫位，天盘主干己加地盘壬；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:己壬",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "地网高张",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:己壬:Q"
+      },
+      "citationIds": [
+        "public:pair:己壬"
+      ]
+    },
+    {
+      "id": "pair:己癸",
+      "pair": "己癸",
+      "top": "己",
+      "bottom": "癸",
+      "canonicalId": "奇门:地刑玄武",
+      "name": "地刑玄武",
+      "aliases": [
+        "地刑玄武"
+      ],
+      "condition": "同一实际宫位，天盘主干己加地盘癸；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:己癸",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "地刑玄武",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:己癸:Q"
+      },
+      "citationIds": [
+        "public:pair:己癸"
+      ]
+    },
+    {
+      "id": "pair:庚乙",
+      "pair": "庚乙",
+      "top": "庚",
+      "bottom": "乙",
+      "canonicalId": "奇门:太白逢星",
+      "name": "太白逢星",
+      "aliases": [
+        "太白逢星",
+        "太白合",
+        "太白贪合"
+      ],
+      "condition": "同一实际宫位，天盘主干庚加地盘乙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:庚乙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "太白逢星",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:庚乙:Q"
+      },
+      "citationIds": [
+        "public:pair:庚乙"
+      ]
+    },
+    {
+      "id": "pair:庚丙",
+      "pair": "庚丙",
+      "top": "庚",
+      "bottom": "丙",
+      "canonicalId": "奇门:白入荧",
+      "name": "太白入荧",
+      "aliases": [
+        "太白入荧",
+        "白入荧"
+      ],
+      "condition": "同一实际宫位，天盘主干庚加地盘丙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:庚丙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "太白入荧",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:庚丙:Q"
+      },
+      "citationIds": [
+        "public:pair:庚丙"
+      ]
+    },
+    {
+      "id": "pair:庚丁",
+      "pair": "庚丁",
+      "top": "庚",
+      "bottom": "丁",
+      "canonicalId": "奇门:金屋藏娇",
+      "name": "金屋藏娇",
+      "aliases": [
+        "金屋藏娇",
+        "亭亭之格",
+        "亭亭白妖"
+      ],
+      "condition": "同一实际宫位，天盘主干庚加地盘丁；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:庚丁",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "金屋藏娇",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:庚丁:Q"
+      },
+      "citationIds": [
+        "public:pair:庚丁"
+      ]
+    },
+    {
+      "id": "pair:庚戊",
+      "pair": "庚戊",
+      "top": "庚",
+      "bottom": "戊",
+      "canonicalId": "奇门:天乙伏宫",
+      "name": "值符伏宫",
+      "aliases": [
+        "值符伏宫",
+        "天乙伏宫",
+        "太白天乙伏宫",
+        "天狱同就",
+        "庚戊"
+      ],
+      "condition": "同一实际宫位，天盘主干庚加地盘戊；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:庚戊",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "值符伏宫",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:庚戊:Q"
+      },
+      "citationIds": [
+        "public:pair:庚戊"
+      ]
+    },
+    {
+      "id": "pair:庚己",
+      "pair": "庚己",
+      "top": "庚",
+      "bottom": "己",
+      "canonicalId": "奇门:刑格",
+      "name": "官府刑格",
+      "aliases": [
+        "官府刑格",
+        "刑格",
+        "官伏刑格"
+      ],
+      "condition": "同一实际宫位，天盘主干庚加地盘己；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:庚己",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "官府刑格",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:庚己:Q"
+      },
+      "citationIds": [
+        "public:pair:庚己"
+      ]
+    },
+    {
+      "id": "pair:庚庚",
+      "pair": "庚庚",
+      "top": "庚",
+      "bottom": "庚",
+      "canonicalId": "奇门:干伏吟",
+      "name": "太白同宫",
+      "aliases": [
+        "太白同宫",
+        "干伏吟",
+        "太白重刑"
+      ],
+      "condition": "同一实际宫位，天盘主干庚加地盘庚；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:庚庚",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "太白同宫",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:庚庚:Q"
+      },
+      "citationIds": [
+        "public:pair:庚庚"
+      ]
+    },
+    {
+      "id": "pair:庚辛",
+      "pair": "庚辛",
+      "top": "庚",
+      "bottom": "辛",
+      "canonicalId": "奇门:白虎干格",
+      "name": "白虎干格",
+      "aliases": [
+        "白虎干格"
+      ],
+      "condition": "同一实际宫位，天盘主干庚加地盘辛；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:庚辛",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "白虎干格",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:庚辛:Q"
+      },
+      "citationIds": [
+        "public:pair:庚辛"
+      ]
+    },
+    {
+      "id": "pair:庚壬",
+      "pair": "庚壬",
+      "top": "庚",
+      "bottom": "壬",
+      "canonicalId": "奇门:上格",
+      "name": "移荡之格",
+      "aliases": [
+        "移荡之格",
+        "上格",
+        "太白退位"
+      ],
+      "condition": "同一实际宫位，天盘主干庚加地盘壬；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:庚壬",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "移荡之格",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:庚壬:Q"
+      },
+      "citationIds": [
+        "public:pair:庚壬"
+      ]
+    },
+    {
+      "id": "pair:庚癸",
+      "pair": "庚癸",
+      "top": "庚",
+      "bottom": "癸",
+      "canonicalId": "奇门:大格",
+      "name": "反吟大格",
+      "aliases": [
+        "反吟大格",
+        "大格",
+        "大格反吟"
+      ],
+      "condition": "同一实际宫位，天盘主干庚加地盘癸；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:庚癸",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "反吟大格",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:庚癸:Q"
+      },
+      "citationIds": [
+        "public:pair:庚癸"
+      ]
+    },
+    {
+      "id": "pair:辛乙",
+      "pair": "辛乙",
+      "top": "辛",
+      "bottom": "乙",
+      "canonicalId": "奇门:白虎猖狂",
+      "name": "白虎猖狂",
+      "aliases": [
+        "白虎猖狂"
+      ],
+      "condition": "同一实际宫位，天盘主干辛加地盘乙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:辛乙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "白虎猖狂",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:辛乙:Q"
+      },
+      "citationIds": [
+        "public:pair:辛乙"
+      ]
+    },
+    {
+      "id": "pair:辛丙",
+      "pair": "辛丙",
+      "top": "辛",
+      "bottom": "丙",
+      "canonicalId": "奇门:干合悖师",
+      "name": "干合悖师",
+      "aliases": [
+        "干合悖师",
+        "干合孛师"
+      ],
+      "condition": "同一实际宫位，天盘主干辛加地盘丙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:辛丙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "干合悖师",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:辛丙:Q"
+      },
+      "citationIds": [
+        "public:pair:辛丙"
+      ]
+    },
+    {
+      "id": "pair:辛丁",
+      "pair": "辛丁",
+      "top": "辛",
+      "bottom": "丁",
+      "canonicalId": "奇门:狱神得奇",
+      "name": "狱神得奇",
+      "aliases": [
+        "狱神得奇"
+      ],
+      "condition": "同一实际宫位，天盘主干辛加地盘丁；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:辛丁",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "狱神得奇",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:辛丁:Q"
+      },
+      "citationIds": [
+        "public:pair:辛丁"
+      ]
+    },
+    {
+      "id": "pair:辛戊",
+      "pair": "辛戊",
+      "top": "辛",
+      "bottom": "戊",
+      "canonicalId": "奇门:困龙被伤",
+      "name": "困龙被伤",
+      "aliases": [
+        "困龙被伤",
+        "龙虎争强"
+      ],
+      "condition": "同一实际宫位，天盘主干辛加地盘戊；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:辛戊",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "困龙被伤",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:辛戊:Q"
+      },
+      "citationIds": [
+        "public:pair:辛戊"
+      ]
+    },
+    {
+      "id": "pair:辛己",
+      "pair": "辛己",
+      "top": "辛",
+      "bottom": "己",
+      "canonicalId": "奇门:入狱自刑",
+      "name": "入狱自刑",
+      "aliases": [
+        "入狱自刑"
+      ],
+      "condition": "同一实际宫位，天盘主干辛加地盘己；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:辛己",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "入狱自刑",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:辛己:Q"
+      },
+      "citationIds": [
+        "public:pair:辛己"
+      ]
+    },
+    {
+      "id": "pair:辛庚",
+      "pair": "辛庚",
+      "top": "辛",
+      "bottom": "庚",
+      "canonicalId": "奇门:白虎出力",
+      "name": "白虎出力",
+      "aliases": [
+        "白虎出力",
+        "虎逢太白"
+      ],
+      "condition": "同一实际宫位，天盘主干辛加地盘庚；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:辛庚",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "白虎出力",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:辛庚:Q"
+      },
+      "citationIds": [
+        "public:pair:辛庚"
+      ]
+    },
+    {
+      "id": "pair:辛辛",
+      "pair": "辛辛",
+      "top": "辛",
+      "bottom": "辛",
+      "canonicalId": "奇门:干伏吟",
+      "name": "伏吟天庭",
+      "aliases": [
+        "伏吟天庭",
+        "干伏吟"
+      ],
+      "condition": "同一实际宫位，天盘主干辛加地盘辛；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:辛辛",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "伏吟天庭",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:辛辛:Q"
+      },
+      "citationIds": [
+        "public:pair:辛辛"
+      ]
+    },
+    {
+      "id": "pair:辛壬",
+      "pair": "辛壬",
+      "top": "辛",
+      "bottom": "壬",
+      "canonicalId": "奇门:凶蛇入狱",
+      "name": "凶蛇入狱",
+      "aliases": [
+        "凶蛇入狱",
+        "天庭逢狱"
+      ],
+      "condition": "同一实际宫位，天盘主干辛加地盘壬；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:辛壬",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "凶蛇入狱",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:辛壬:Q"
+      },
+      "citationIds": [
+        "public:pair:辛壬"
+      ]
+    },
+    {
+      "id": "pair:辛癸",
+      "pair": "辛癸",
+      "top": "辛",
+      "bottom": "癸",
+      "canonicalId": "奇门:天牢华盖",
+      "name": "天牢华盖",
+      "aliases": [
+        "天牢华盖",
+        "虎投罗网"
+      ],
+      "condition": "同一实际宫位，天盘主干辛加地盘癸；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:辛癸",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "天牢华盖",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:辛癸:Q"
+      },
+      "citationIds": [
+        "public:pair:辛癸"
+      ]
+    },
+    {
+      "id": "pair:壬乙",
+      "pair": "壬乙",
+      "top": "壬",
+      "bottom": "乙",
+      "canonicalId": "奇门:小蛇得势",
+      "name": "小蛇得势",
+      "aliases": [
+        "小蛇得势",
+        "日入地户"
+      ],
+      "condition": "同一实际宫位，天盘主干壬加地盘乙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:壬乙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "小蛇得势",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:壬乙:Q"
+      },
+      "citationIds": [
+        "public:pair:壬乙"
+      ]
+    },
+    {
+      "id": "pair:壬丙",
+      "pair": "壬丙",
+      "top": "壬",
+      "bottom": "丙",
+      "canonicalId": "奇门:水蛇入火",
+      "name": "水蛇入火",
+      "aliases": [
+        "水蛇入火",
+        "天牢伏奇"
+      ],
+      "condition": "同一实际宫位，天盘主干壬加地盘丙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:壬丙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "水蛇入火",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:壬丙:Q"
+      },
+      "citationIds": [
+        "public:pair:壬丙"
+      ]
+    },
+    {
+      "id": "pair:壬丁",
+      "pair": "壬丁",
+      "top": "壬",
+      "bottom": "丁",
+      "canonicalId": "奇门:干合蛇刑",
+      "name": "干合蛇刑",
+      "aliases": [
+        "干合蛇刑",
+        "太阴被狱"
+      ],
+      "condition": "同一实际宫位，天盘主干壬加地盘丁；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:壬丁",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "干合蛇刑",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:壬丁:Q"
+      },
+      "citationIds": [
+        "public:pair:壬丁"
+      ]
+    },
+    {
+      "id": "pair:壬戊",
+      "pair": "壬戊",
+      "top": "壬",
+      "bottom": "戊",
+      "canonicalId": "奇门:小蛇化龙",
+      "name": "小蛇化龙",
+      "aliases": [
+        "小蛇化龙",
+        "蛇入天门"
+      ],
+      "condition": "同一实际宫位，天盘主干壬加地盘戊；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:壬戊",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "小蛇化龙",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:壬戊:Q"
+      },
+      "citationIds": [
+        "public:pair:壬戊"
+      ]
+    },
+    {
+      "id": "pair:壬己",
+      "pair": "壬己",
+      "top": "壬",
+      "bottom": "己",
+      "canonicalId": "奇门:反吟蛇刑",
+      "name": "反吟蛇刑",
+      "aliases": [
+        "反吟蛇刑",
+        "凶蛇入墓",
+        "天地刑冲"
+      ],
+      "condition": "同一实际宫位，天盘主干壬加地盘己；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:壬己",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "反吟蛇刑",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:壬己:Q"
+      },
+      "citationIds": [
+        "public:pair:壬己"
+      ]
+    },
+    {
+      "id": "pair:壬庚",
+      "pair": "壬庚",
+      "top": "壬",
+      "bottom": "庚",
+      "canonicalId": "奇门:太白擒蛇",
+      "name": "太白擒蛇",
+      "aliases": [
+        "太白擒蛇"
+      ],
+      "condition": "同一实际宫位，天盘主干壬加地盘庚；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:壬庚",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "太白擒蛇",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:壬庚:Q"
+      },
+      "citationIds": [
+        "public:pair:壬庚"
+      ]
+    },
+    {
+      "id": "pair:壬辛",
+      "pair": "壬辛",
+      "top": "壬",
+      "bottom": "辛",
+      "canonicalId": "奇门:螣蛇相缠",
+      "name": "螣蛇相缠",
+      "aliases": [
+        "螣蛇相缠",
+        "白虎犯狱"
+      ],
+      "condition": "同一实际宫位，天盘主干壬加地盘辛；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:壬辛",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "螣蛇相缠",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:壬辛:Q"
+      },
+      "citationIds": [
+        "public:pair:壬辛"
+      ]
+    },
+    {
+      "id": "pair:壬壬",
+      "pair": "壬壬",
+      "top": "壬",
+      "bottom": "壬",
+      "canonicalId": "奇门:干伏吟",
+      "name": "天狱自刑",
+      "aliases": [
+        "天狱自刑",
+        "干伏吟",
+        "蛇入地罗"
+      ],
+      "condition": "同一实际宫位，天盘主干壬加地盘壬；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:壬壬",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "天狱自刑",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:壬壬:Q"
+      },
+      "citationIds": [
+        "public:pair:壬壬"
+      ]
+    },
+    {
+      "id": "pair:壬癸",
+      "pair": "壬癸",
+      "top": "壬",
+      "bottom": "癸",
+      "canonicalId": "奇门:幼女奸淫",
+      "name": "幼女奸淫",
+      "aliases": [
+        "幼女奸淫",
+        "阴阳重地"
+      ],
+      "condition": "同一实际宫位，天盘主干壬加地盘癸；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:壬癸",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "幼女奸淫",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:壬癸:Q"
+      },
+      "citationIds": [
+        "public:pair:壬癸"
+      ]
+    },
+    {
+      "id": "pair:癸乙",
+      "pair": "癸乙",
+      "top": "癸",
+      "bottom": "乙",
+      "canonicalId": "奇门:华盖逢星",
+      "name": "华盖逢星",
+      "aliases": [
+        "华盖逢星",
+        "华盖逢日"
+      ],
+      "condition": "同一实际宫位，天盘主干癸加地盘乙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:癸乙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "华盖逢星",
+        "grade": "ping",
+        "label": "平",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:癸乙:Q"
+      },
+      "citationIds": [
+        "public:pair:癸乙"
+      ]
+    },
+    {
+      "id": "pair:癸丙",
+      "pair": "癸丙",
+      "top": "癸",
+      "bottom": "丙",
+      "canonicalId": "奇门:华盖悖师",
+      "name": "华盖悖师",
+      "aliases": [
+        "华盖悖师",
+        "华盖孛师"
+      ],
+      "condition": "同一实际宫位，天盘主干癸加地盘丙；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:癸丙",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "华盖悖师",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:癸丙:Q"
+      },
+      "citationIds": [
+        "public:pair:癸丙"
+      ]
+    },
+    {
+      "id": "pair:癸丁",
+      "pair": "癸丁",
+      "top": "癸",
+      "bottom": "丁",
+      "canonicalId": "奇门:螣蛇夭矫",
+      "name": "螣蛇夭矫",
+      "aliases": [
+        "螣蛇夭矫",
+        "螣蛇天矫"
+      ],
+      "condition": "同一实际宫位，天盘主干癸加地盘丁；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:癸丁",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "螣蛇夭矫",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:癸丁:Q"
+      },
+      "citationIds": [
+        "public:pair:癸丁"
+      ]
+    },
+    {
+      "id": "pair:癸戊",
+      "pair": "癸戊",
+      "top": "癸",
+      "bottom": "戊",
+      "canonicalId": "奇门:天乙合会",
+      "name": "天乙合会",
+      "aliases": [
+        "天乙合会",
+        "天乙会合",
+        "青龙入地"
+      ],
+      "condition": "同一实际宫位，天盘主干癸加地盘戊；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:癸戊",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "天乙合会",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:癸戊:Q"
+      },
+      "citationIds": [
+        "public:pair:癸戊"
+      ]
+    },
+    {
+      "id": "pair:癸己",
+      "pair": "癸己",
+      "top": "癸",
+      "bottom": "己",
+      "canonicalId": "奇门:华盖地户",
+      "name": "华盖地户",
+      "aliases": [
+        "华盖地户"
+      ],
+      "condition": "同一实际宫位，天盘主干癸加地盘己；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:癸己",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "华盖地户",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:癸己:Q"
+      },
+      "citationIds": [
+        "public:pair:癸己"
+      ]
+    },
+    {
+      "id": "pair:癸庚",
+      "pair": "癸庚",
+      "top": "癸",
+      "bottom": "庚",
+      "canonicalId": "奇门:太白入网",
+      "name": "太白入网",
+      "aliases": [
+        "太白入网"
+      ],
+      "condition": "同一实际宫位，天盘主干癸加地盘庚；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:癸庚",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "太白入网",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:癸庚:Q"
+      },
+      "citationIds": [
+        "public:pair:癸庚"
+      ]
+    },
+    {
+      "id": "pair:癸辛",
+      "pair": "癸辛",
+      "top": "癸",
+      "bottom": "辛",
+      "canonicalId": "奇门:网盖天牢",
+      "name": "网盖天牢",
+      "aliases": [
+        "网盖天牢"
+      ],
+      "condition": "同一实际宫位，天盘主干癸加地盘辛；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:癸辛",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "网盖天牢",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:癸辛:Q"
+      },
+      "citationIds": [
+        "public:pair:癸辛"
+      ]
+    },
+    {
+      "id": "pair:癸壬",
+      "pair": "癸壬",
+      "top": "癸",
+      "bottom": "壬",
+      "canonicalId": "奇门:复见螣蛇",
+      "name": "复见螣蛇",
+      "aliases": [
+        "复见螣蛇",
+        "天网覆狱"
+      ],
+      "condition": "同一实际宫位，天盘主干癸加地盘壬；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:癸壬",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "复见螣蛇",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:癸壬:Q"
+      },
+      "citationIds": [
+        "public:pair:癸壬"
+      ]
+    },
+    {
+      "id": "pair:癸癸",
+      "pair": "癸癸",
+      "top": "癸",
+      "bottom": "癸",
+      "canonicalId": "奇门:天网四张",
+      "name": "天网四张",
+      "aliases": [
+        "天网四张"
+      ],
+      "condition": "同一实际宫位，天盘主干癸加地盘癸；寄干另列。",
+      "readings": [
+        {
+          "sourceId": "public:pair:癸癸",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "天网四张",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局:癸癸:Q"
+      },
+      "citationIds": [
+        "public:pair:癸癸"
+      ]
+    }
+  ],
+  "structures": [
+    {
+      "id": "structure:六仪击刑",
+      "canonicalId": "奇门:六仪击刑",
+      "name": "六仪击刑",
+      "aliases": [
+        "六仪击刑"
+      ],
+      "condition": "先按下列作者分别查看具体条件、用途和例子。",
+      "readings": [
+        {
+          "sourceId": "public:structure:六仪击刑",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "六仪击刑",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局结构:Q:六仪击刑"
+      },
+      "citationIds": [
+        "public:structure:六仪击刑"
+      ]
+    },
+    {
+      "id": "structure:三奇得使",
+      "canonicalId": "奇门:三奇得使",
+      "name": "三奇得使",
+      "aliases": [
+        "三奇得使"
+      ],
+      "condition": "先按下列作者分别查看具体条件、用途和例子。",
+      "readings": [
+        {
+          "sourceId": "public:structure:三奇得使",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "三奇得使",
+        "grade": "ji",
+        "label": "吉",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局结构:Q:三奇得使"
+      },
+      "citationIds": [
+        "public:structure:三奇得使"
+      ]
+    },
+    {
+      "id": "structure:奇仪入墓",
+      "canonicalId": "奇门:三奇入墓",
+      "name": "奇仪入墓",
+      "aliases": [
+        "奇仪入墓"
+      ],
+      "condition": "先按下列作者分别查看具体条件、用途和例子。",
+      "readings": [
+        {
+          "sourceId": "public:structure:奇仪入墓",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "奇仪入墓",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局结构:Q:奇仪入墓"
+      },
+      "citationIds": [
+        "public:structure:奇仪入墓"
+      ]
+    },
+    {
+      "id": "structure:五不遇时",
+      "canonicalId": "奇门:五不遇时",
+      "name": "五不遇时",
+      "aliases": [
+        "五不遇时"
+      ],
+      "condition": "先按下列作者分别查看具体条件、用途和例子。",
+      "readings": [
+        {
+          "sourceId": "public:structure:五不遇时",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "五不遇时",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局结构:Q:五不遇时"
+      },
+      "citationIds": [
+        "public:structure:五不遇时"
+      ]
+    },
+    {
+      "id": "structure:九星伏吟",
+      "canonicalId": "奇门:星伏吟",
+      "name": "九星伏吟",
+      "aliases": [
+        "九星伏吟"
+      ],
+      "condition": "先按下列作者分别查看具体条件、用途和例子。",
+      "readings": [
+        {
+          "sourceId": "public:structure:九星伏吟",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "九星伏吟",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局结构:Q:九星伏吟"
+      },
+      "citationIds": [
+        "public:structure:九星伏吟"
+      ]
+    },
+    {
+      "id": "structure:九星反吟",
+      "canonicalId": "奇门:星反吟",
+      "name": "九星反吟",
+      "aliases": [
+        "九星反吟"
+      ],
+      "condition": "先按下列作者分别查看具体条件、用途和例子。",
+      "readings": [
+        {
+          "sourceId": "public:structure:九星反吟",
+          "text": "此项保留实际结构条件；公开版不包含私人书库中的作者解读。",
+          "claims": []
+        }
+      ],
+      "difference": "公开版未提供现代书籍的作者对照。",
+      "noteIds": [],
+      "noteScope": "",
+      "noteSummary": "",
+      "mechanical": {
+        "name": "九星反吟",
+        "grade": "xiong",
+        "label": "凶",
+        "text": "公开演示中的程序分类，非成功概率。",
+        "sourceId": "格局结构:Q:九星反吟"
+      },
+      "citationIds": [
+        "public:structure:九星反吟"
+      ]
+    }
+  ],
+  "citations": {
+    "格局:乙乙:Q": {
+      "id": "格局:乙乙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第99行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "宜静宜守，不利谒贵",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L99"
+    },
+    "格局:乙丙:Q": {
+      "id": "格局:乙丙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第100行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "升迁吉利，唯防离别",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L100"
+    },
+    "格局:乙丁:Q": {
+      "id": "格局:乙丁:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第101行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "文书事吉，利于合作",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L101"
+    },
+    "格局:乙戊:Q": {
+      "id": "格局:乙戊:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第102行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "破财伤人，不利公开",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L102"
+    },
+    "格局:乙己:Q": {
+      "id": "格局:乙己:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第103行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "被土暗昧，门凶事凶",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L103"
+    },
+    "格局:乙庚:Q": {
+      "id": "格局:乙庚:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第104行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "争讼财产，夫妻怀私",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L104"
+    },
+    "格局:乙辛:Q": {
+      "id": "格局:乙辛:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第105行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "奴仆拐带，女人弃婚",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L105"
+    },
+    "格局:乙壬:Q": {
+      "id": "格局:乙壬:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第106行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "尊卑悖乱，官灾是非",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L106"
+    },
+    "格局:乙癸:Q": {
+      "id": "格局:乙癸:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第107行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "遁迹隐形，躲灾避难",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L107"
+    },
+    "格局:丙乙:Q": {
+      "id": "格局:丙乙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第110行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "阴阳得位，谋为皆吉",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L110"
+    },
+    "格局:丙丙:Q": {
+      "id": "格局:丙丙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第111行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "文书逼迫，破耗遗失",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L111"
+    },
+    "格局:丙丁:Q": {
+      "id": "格局:丙丁:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第112行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "文书吉利，宜静守",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L112"
+    },
+    "格局:丙戊:Q": {
+      "id": "格局:丙戊:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第113行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "木火相生，百事洞彻",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L113"
+    },
+    "格局:丙己:Q": {
+      "id": "格局:丙己:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第114行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "囚人刑杖，吉凶看门",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L114"
+    },
+    "格局:丙庚:Q": {
+      "id": "格局:丙庚:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第115行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "门户破财，盗耗遗失",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L115"
+    },
+    "格局:丙辛:Q": {
+      "id": "格局:丙辛:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第116行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "凶象被合，谋事成就",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L116"
+    },
+    "格局:丙壬:Q": {
+      "id": "格局:丙壬:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第117行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "为客不利，是非颇多",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L117"
+    },
+    "格局:丙癸:Q": {
+      "id": "格局:丙癸:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第118行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "暗昧不明，阴人害事",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L118"
+    },
+    "格局:丁乙:Q": {
+      "id": "格局:丁乙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第121行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "加官进禄，婚姻财喜",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L121"
+    },
+    "格局:丁丙:Q": {
+      "id": "格局:丁丙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第122行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "小人得志，贵人高升",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L122"
+    },
+    "格局:丁丁:Q": {
+      "id": "格局:丁丁:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第123行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "文书即至，万事如意",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L123"
+    },
+    "格局:丁戊:Q": {
+      "id": "格局:丁戊:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第124行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "官人升迁，利婚求学",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L124"
+    },
+    "格局:丁己:Q": {
+      "id": "格局:丁己:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第125行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "奸私仇冤，事因女人",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L125"
+    },
+    "格局:丁庚:Q": {
+      "id": "格局:丁庚:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第126行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "文书阻隔，行人必归",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L126"
+    },
+    "格局:丁辛:Q": {
+      "id": "格局:丁辛:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第127行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "罪人释囚，牢狱之灾",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L127"
+    },
+    "格局:丁壬:Q": {
+      "id": "格局:丁壬:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第128行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "凡事能成，贵人辅助",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L128"
+    },
+    "格局:丁癸:Q": {
+      "id": "格局:丁癸:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第129行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "文书口舌，官府词讼",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L129"
+    },
+    "格局:戊乙:Q": {
+      "id": "格局:戊乙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第132行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "有贵人助，吉凶看门",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L132"
+    },
+    "格局:戊丙:Q": {
+      "id": "格局:戊丙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第133行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "大吉大利，唯无吉门则吉事成凶",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L133"
+    },
+    "格局:戊丁:Q": {
+      "id": "格局:戊丁:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第134行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "谒贵求名皆遂",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L134"
+    },
+    "格局:戊戊:Q": {
+      "id": "格局:戊戊:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第135行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "凡事闭塞，静守为吉",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L135"
+    },
+    "格局:戊己:Q": {
+      "id": "格局:戊己:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第136行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "公私不利，方有转机",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L136"
+    },
+    "格局:戊庚:Q": {
+      "id": "格局:戊庚:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第137行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "吉事不吉，移换逃迁",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L137"
+    },
+    "格局:戊辛:Q": {
+      "id": "格局:戊辛:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第138行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "吉门可谋，否则足疾折伤",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L138"
+    },
+    "格局:戊壬:Q": {
+      "id": "格局:戊壬:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第139行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "诸事不利，测病主凶",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L139"
+    },
+    "格局:戊癸:Q": {
+      "id": "格局:戊癸:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第140行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "为利而合，吉凶看门",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L140"
+    },
+    "格局:己乙:Q": {
+      "id": "格局:己乙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第143行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "墓神不明，前途渺茫",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L143"
+    },
+    "格局:己丙:Q": {
+      "id": "格局:己丙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第144行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "男被冤害，感情出轨",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L144"
+    },
+    "格局:己丁:Q": {
+      "id": "格局:己丁:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第145行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "文书词讼，终可拨云见日",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L145"
+    },
+    "格局:己戊:Q": {
+      "id": "格局:己戊:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第146行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "门吉可谋，吉凶看门",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L146"
+    },
+    "格局:己己:Q": {
+      "id": "格局:己己:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第147行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "病者必死，不可谋为",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L147"
+    },
+    "格局:己庚:Q": {
+      "id": "格局:己庚:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第148行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "谋为徒劳，谨防谋害",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L148"
+    },
+    "格局:己辛:Q": {
+      "id": "格局:己辛:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第149行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "人鬼相侵，凡事谨慎",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L149"
+    },
+    "格局:己壬:Q": {
+      "id": "格局:己壬:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第150行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "奸情伤杀，事多变动",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L150"
+    },
+    "格局:己癸:Q": {
+      "id": "格局:己癸:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第151行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "疾病垂危，囚狱词讼",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L151"
+    },
+    "格局:庚乙:Q": {
+      "id": "格局:庚乙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第154行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "流连牵绊，夫妻不和",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L154"
+    },
+    "格局:庚丙:Q": {
+      "id": "格局:庚丙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第155行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "占贼必来，为主破财",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L155"
+    },
+    "格局:庚丁:Q": {
+      "id": "格局:庚丁:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第156行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "婚外有情，门吉有救",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L156"
+    },
+    "格局:庚戊:Q": {
+      "id": "格局:庚戊:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第157行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "破财伤人，百事皆凶",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L157"
+    },
+    "格局:庚己:Q": {
+      "id": "格局:庚己:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第158行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "私欲伤害，主客不利",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L158"
+    },
+    "格局:庚庚:Q": {
+      "id": "格局:庚庚:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第159行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "官灾横祸，变动争财",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L159"
+    },
+    "格局:庚辛:Q": {
+      "id": "格局:庚辛:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第160行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "远行不利，诸事灾殃",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L160"
+    },
+    "格局:庚壬:Q": {
+      "id": "格局:庚壬:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第161行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "远行迷失，多主变动",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L161"
+    },
+    "格局:庚癸:Q": {
+      "id": "格局:庚癸:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第162行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "行人不至，官司破财",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L162"
+    },
+    "格局:辛乙:Q": {
+      "id": "格局:辛乙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第165行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "家破人亡，男人弃婚",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L165"
+    },
+    "格局:辛丙:Q": {
+      "id": "格局:辛丙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第166行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "合中有乱，吉凶看门",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L166"
+    },
+    "格局:辛丁:Q": {
+      "id": "格局:辛丁:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第167行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "经商倍利，意外收获",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L167"
+    },
+    "格局:辛戊:Q": {
+      "id": "格局:辛戊:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第168行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "屈抑守分，官司破财",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L168"
+    },
+    "格局:辛己:Q": {
+      "id": "格局:辛己:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第169行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "奴仆背主，自错破财",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L169"
+    },
+    "格局:辛庚:Q": {
+      "id": "格局:辛庚:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第170行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "主客相残，退避尚可",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L170"
+    },
+    "格局:辛辛:Q": {
+      "id": "格局:辛辛:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第171行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "公废私就，自罹罪名",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L171"
+    },
+    "格局:辛壬:Q": {
+      "id": "格局:辛壬:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第172行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "两男争女，先动失理",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L172"
+    },
+    "格局:辛癸:Q": {
+      "id": "格局:辛癸:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第173行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "日月失明，动辄乖张",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L173"
+    },
+    "格局:壬乙:Q": {
+      "id": "格局:壬乙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第176行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "女子温柔，占孕生子",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L176"
+    },
+    "格局:壬丙:Q": {
+      "id": "格局:壬丙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第177行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "官灾刑禁，两败俱伤",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L177"
+    },
+    "格局:壬丁:Q": {
+      "id": "格局:壬丁:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第178行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "文书牵连，男吉女凶",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L178"
+    },
+    "格局:壬戊:Q": {
+      "id": "格局:壬戊:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第179行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "升迁得势，女产婴童",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L179"
+    },
+    "格局:壬己:Q": {
+      "id": "格局:壬己:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第180行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "官司败诉，顺守可吉",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L180"
+    },
+    "格局:壬庚:Q": {
+      "id": "格局:壬庚:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第181行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "难以发展，刑狱公平",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L181"
+    },
+    "格局:壬辛:Q": {
+      "id": "格局:壬辛:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第182行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "琐事缠绕，被人欺瞒",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L182"
+    },
+    "格局:壬壬:Q": {
+      "id": "格局:壬壬:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第183行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "求谋无成，诸事破败",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L183"
+    },
+    "格局:壬癸:Q": {
+      "id": "格局:壬癸:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第184行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "奸私隐情，测婚不正",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L184"
+    },
+    "格局:癸乙:Q": {
+      "id": "格局:癸乙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第187行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "贵人禄位，吉凶看门",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L187"
+    },
+    "格局:癸丙:Q": {
+      "id": "格局:癸丙:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第188行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "贵贱不利，反复无常",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L188"
+    },
+    "格局:癸丁:Q": {
+      "id": "格局:癸丁:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第189行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "口舌是非，火焚难逃",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L189"
+    },
+    "格局:癸戊:Q": {
+      "id": "格局:癸戊:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第190行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "婚姻财喜，合作投资吉",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L190"
+    },
+    "格局:癸己:Q": {
+      "id": "格局:癸己:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第191行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "阴阳不和，躲避为吉",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L191"
+    },
+    "格局:癸庚:Q": {
+      "id": "格局:癸庚:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第192行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "吉事成空，自罹罪责",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L192"
+    },
+    "格局:癸辛:Q": {
+      "id": "格局:癸辛:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第193行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "官司败诉，测病大凶",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L193"
+    },
+    "格局:癸壬:Q": {
+      "id": "格局:癸壬:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第194行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "嫁娶重婚，不保年华",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L194"
+    },
+    "格局:癸癸:Q": {
+      "id": "格局:癸癸:Q",
+      "kind": "code",
+      "title": "qfdk/qimen · 固定版本程序简断",
+      "author": "qfdk/qimen",
+      "location": "1d0d1c5b39755e67525a11e68bab9b73baae1937 · lib/jieduan.js 第195行",
+      "status": "程序参考，不等于两书共同结论",
+      "excerpt": "行人失伴，不可谋为",
+      "verified": false,
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L195"
+    },
+    "格局结构:Q:六仪击刑": {
+      "id": "格局结构:Q:六仪击刑",
+      "kind": "code",
+      "title": "qfdk/qimen · 结构格局",
+      "author": "qfdk/qimen",
+      "location": "lib/jieduan.js 第219行",
+      "status": "程序参考，作者差异不自动归一",
+      "verified": false,
+      "excerpt": "地盘戊震三、己坤二、庚艮八、辛离九、壬癸巽四",
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L219"
+    },
+    "格局结构:Q:三奇得使": {
+      "id": "格局结构:Q:三奇得使",
+      "kind": "code",
+      "title": "qfdk/qimen · 结构格局",
+      "author": "qfdk/qimen",
+      "location": "lib/jieduan.js 第221行",
+      "status": "程序参考，作者差异不自动归一",
+      "verified": false,
+      "excerpt": "天乙地己/辛、天丙地戊/庚、天丁地壬/癸",
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L221"
+    },
+    "格局结构:Q:奇仪入墓": {
+      "id": "格局结构:Q:奇仪入墓",
+      "kind": "code",
+      "title": "qfdk/qimen · 结构格局",
+      "author": "qfdk/qimen",
+      "location": "lib/jieduan.js 第223行",
+      "status": "程序参考，作者差异不自动归一",
+      "verified": false,
+      "excerpt": "天盘主乙坤二、丙乾六、丁乾六",
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L223"
+    },
+    "格局结构:Q:五不遇时": {
+      "id": "格局结构:Q:五不遇时",
+      "kind": "code",
+      "title": "qfdk/qimen · 结构格局",
+      "author": "qfdk/qimen",
+      "location": "lib/jieduan.js 第419行",
+      "status": "程序参考，作者差异不自动归一",
+      "verified": false,
+      "excerpt": "时干克日干且同阴阳",
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L419"
+    },
+    "格局结构:Q:九星伏吟": {
+      "id": "格局结构:Q:九星伏吟",
+      "kind": "code",
+      "title": "qfdk/qimen · 结构格局",
+      "author": "qfdk/qimen",
+      "location": "lib/jieduan.js 第428行",
+      "status": "程序参考，作者差异不自动归一",
+      "verified": false,
+      "excerpt": "外八宫星全部回各自本位",
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L428"
+    },
+    "格局结构:Q:九星反吟": {
+      "id": "格局结构:Q:九星反吟",
+      "kind": "code",
+      "title": "qfdk/qimen · 结构格局",
+      "author": "qfdk/qimen",
+      "location": "lib/jieduan.js 第428行",
+      "status": "程序参考，作者差异不自动归一",
+      "verified": false,
+      "excerpt": "外八宫星全部到各自本位对宫",
+      "url": "https://github.com/qfdk/qimen/blob/1d0d1c5b39755e67525a11e68bab9b73baae1937/lib/jieduan.js#L428"
+    },
+    "public:pair:乙乙": {
+      "id": "public:pair:乙乙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:乙丙": {
+      "id": "public:pair:乙丙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:乙丁": {
+      "id": "public:pair:乙丁",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:乙戊": {
+      "id": "public:pair:乙戊",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:乙己": {
+      "id": "public:pair:乙己",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:乙庚": {
+      "id": "public:pair:乙庚",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:乙辛": {
+      "id": "public:pair:乙辛",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:乙壬": {
+      "id": "public:pair:乙壬",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:乙癸": {
+      "id": "public:pair:乙癸",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丙乙": {
+      "id": "public:pair:丙乙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丙丙": {
+      "id": "public:pair:丙丙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丙丁": {
+      "id": "public:pair:丙丁",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丙戊": {
+      "id": "public:pair:丙戊",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丙己": {
+      "id": "public:pair:丙己",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丙庚": {
+      "id": "public:pair:丙庚",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丙辛": {
+      "id": "public:pair:丙辛",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丙壬": {
+      "id": "public:pair:丙壬",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丙癸": {
+      "id": "public:pair:丙癸",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丁乙": {
+      "id": "public:pair:丁乙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丁丙": {
+      "id": "public:pair:丁丙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丁丁": {
+      "id": "public:pair:丁丁",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丁戊": {
+      "id": "public:pair:丁戊",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丁己": {
+      "id": "public:pair:丁己",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丁庚": {
+      "id": "public:pair:丁庚",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丁辛": {
+      "id": "public:pair:丁辛",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丁壬": {
+      "id": "public:pair:丁壬",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:丁癸": {
+      "id": "public:pair:丁癸",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:戊乙": {
+      "id": "public:pair:戊乙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:戊丙": {
+      "id": "public:pair:戊丙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:戊丁": {
+      "id": "public:pair:戊丁",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:戊戊": {
+      "id": "public:pair:戊戊",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:戊己": {
+      "id": "public:pair:戊己",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:戊庚": {
+      "id": "public:pair:戊庚",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:戊辛": {
+      "id": "public:pair:戊辛",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:戊壬": {
+      "id": "public:pair:戊壬",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:戊癸": {
+      "id": "public:pair:戊癸",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:己乙": {
+      "id": "public:pair:己乙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:己丙": {
+      "id": "public:pair:己丙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:己丁": {
+      "id": "public:pair:己丁",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:己戊": {
+      "id": "public:pair:己戊",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:己己": {
+      "id": "public:pair:己己",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:己庚": {
+      "id": "public:pair:己庚",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:己辛": {
+      "id": "public:pair:己辛",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:己壬": {
+      "id": "public:pair:己壬",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:己癸": {
+      "id": "public:pair:己癸",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:庚乙": {
+      "id": "public:pair:庚乙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:庚丙": {
+      "id": "public:pair:庚丙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:庚丁": {
+      "id": "public:pair:庚丁",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:庚戊": {
+      "id": "public:pair:庚戊",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:庚己": {
+      "id": "public:pair:庚己",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:庚庚": {
+      "id": "public:pair:庚庚",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:庚辛": {
+      "id": "public:pair:庚辛",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:庚壬": {
+      "id": "public:pair:庚壬",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:庚癸": {
+      "id": "public:pair:庚癸",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:辛乙": {
+      "id": "public:pair:辛乙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:辛丙": {
+      "id": "public:pair:辛丙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:辛丁": {
+      "id": "public:pair:辛丁",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:辛戊": {
+      "id": "public:pair:辛戊",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:辛己": {
+      "id": "public:pair:辛己",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:辛庚": {
+      "id": "public:pair:辛庚",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:辛辛": {
+      "id": "public:pair:辛辛",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:辛壬": {
+      "id": "public:pair:辛壬",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:辛癸": {
+      "id": "public:pair:辛癸",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:壬乙": {
+      "id": "public:pair:壬乙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:壬丙": {
+      "id": "public:pair:壬丙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:壬丁": {
+      "id": "public:pair:壬丁",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:壬戊": {
+      "id": "public:pair:壬戊",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:壬己": {
+      "id": "public:pair:壬己",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:壬庚": {
+      "id": "public:pair:壬庚",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:壬辛": {
+      "id": "public:pair:壬辛",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:壬壬": {
+      "id": "public:pair:壬壬",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:壬癸": {
+      "id": "public:pair:壬癸",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:癸乙": {
+      "id": "public:pair:癸乙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:癸丙": {
+      "id": "public:pair:癸丙",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:癸丁": {
+      "id": "public:pair:癸丁",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:癸戊": {
+      "id": "public:pair:癸戊",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:癸己": {
+      "id": "public:pair:癸己",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:癸庚": {
+      "id": "public:pair:癸庚",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:癸辛": {
+      "id": "public:pair:癸辛",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:癸壬": {
+      "id": "public:pair:癸壬",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:pair:癸癸": {
+      "id": "public:pair:癸癸",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:structure:六仪击刑": {
+      "id": "public:structure:六仪击刑",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:structure:三奇得使": {
+      "id": "public:structure:三奇得使",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:structure:奇仪入墓": {
+      "id": "public:structure:奇仪入墓",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:structure:五不遇时": {
+      "id": "public:structure:五不遇时",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:structure:九星伏吟": {
+      "id": "public:structure:九星伏吟",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    },
+    "public:structure:九星反吟": {
+      "id": "public:structure:九星反吟",
+      "kind": "code",
+      "title": "公开版结构演示",
+      "author": "Alervery contributors",
+      "location": "本项目实际条件识别",
+      "status": "project_written",
+      "verified": false,
+      "excerpt": ""
+    }
+  }
+}

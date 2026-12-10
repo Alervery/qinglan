@@ -1,0 +1,16 @@
+node_modules/
+dist/
+release/
+android/.gradle/
+android/app/build/
+android/local.properties
+*.apk
+*.exe
+*.log
+*.keystore
+*.jks
+*.p12
+.env*
+data/ai-provider*.json
+data/settings*.json
+knowledge/private/

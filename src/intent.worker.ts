@@ -1,0 +1,2 @@
+import {profiles,searchFuture} from './intent';
+self.onmessage=(event)=>{const {id,profileId,start,horizon,policy,timeOptions}=event.data;try{const profile=profiles.find(p=>p.id===profileId);if(!profile)throw new Error('未知目的');const result=searchFuture(profile,start,horizon,policy,(scanned,fraction)=>self.postMessage({id,type:'progress',scanned,fraction}),timeOptions);self.postMessage({id,type:'done',result});}catch(e){self.postMessage({id,type:'error',error:String(e)});}};
