@@ -1,77 +1,79 @@
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 <div align="center">
-<img src="./public/assets/qinglan-icon.png" width="100" alt="青岚山岚罗盘图标" />
+<img src="./public/assets/qinglan-icon.png" width="100" alt="Qinglan mountain and compass icon" />
 
-# 青岚 · 公开版
+# Qinglan — Public Edition
 
-本地传统文化学习罗盘 · Windows PC / Android · 自备模型 API
+A local compass for studying traditional Chinese culture · Windows PC / Android · Bring your own model API
 
-[下载](https://github.com/Alervery/qinglan/releases/latest) · [构建](#从源码构建) · [来源与许可](#来源改动与许可) · [验证](docs/VERIFICATION.md)
+[Download](https://github.com/Alervery/qinglan/releases/latest) · [Build](#build-from-source) · [Sources and licenses](#sources-changes-and-licenses) · [Verification](docs/VERIFICATION.md)
 </div>
 
-青岚把多圈宫盘、时间与地点口径、名词阅读、规则对照、AI 问答和本地笔记放在一个界面。PC 是 React 工作台与 Electron 透明悬浮盘；Android 使用同一份网页核心，加上原生方向传感器、系统安全存储和模型请求桥。
+Qinglan brings multi-ring palace charts, time/location conventions, terminology, rule comparisons, AI questions, and local notes into one interface. PC combines a React workbench with an Electron transparent overlay. Android uses the same web core, plus native orientation sensors, secure storage, and a model-request bridge.
 
-**公开版独立保存资料，不携带作者账号、模型 Key、私人书库、出生记录、地点、聊天或服务器配置。** 机械分数是程序规则输出，不是成功概率。
+**The public edition stores data separately. It contains no author account, model key, private book collection, birth records, locations, chats, or server configuration.** A mechanical score is a program's rule output, not a probability of success.
 
-![PC 工作台](docs/images/desktop.jpg)
+![PC workbench](docs/images/desktop.jpg)
 
-<p align="center"><img src="docs/images/mobile.jpg" width="300" alt="手机布局的浏览器响应式预览" /></p>
+<p align="center"><img src="docs/images/mobile.jpg" width="300" alt="Responsive browser preview of the mobile layout" /></p>
 
-图为本次公开源码的实际浏览器渲染，手机图是窄屏响应式预览，不是真机帧率、方向传感器或地图服务验收。图中北京与当日时间是公开默认示例，不是个人资料。
+These are real browser renders of the public source. The phone image is a narrow-screen responsive preview, not verification of device frame rate, orientation sensors, or map services. Beijing and the current date/time shown are public defaults, not personal records.
 
-## 下载和第一次使用
+## Download and first use
 
-在 [Releases](https://github.com/Alervery/qinglan/releases/latest) 选择对应文件，用同页 `SHA256SUMS` 核对 SHA-256。
+Choose a file from [Releases](https://github.com/Alervery/qinglan/releases/latest), and check its SHA-256 against `SHA256SUMS` on the same page.
 
-| 文件 | 运行环境 | 使用方式 |
+| File | Environment | How to use |
 | --- | --- | --- |
-| `qinglan-v0.3.0-windows-x64.zip` | Windows 10/11 x64 | 完整解压后运行「青岚公开版.exe」；不要只取出 EXE |
-| `qinglan-v0.3.0-android.apk` | Android 8+，需可用 WebView | 安装后直接打开，不需要电脑或作者云在线 |
-| GitHub Source code | Node.js / JDK / Android 工具链 | 按下文自行构建；macOS/Linux 没有本次预编译安装包 |
+| `qinglan-v0.3.0-windows-x64.zip` | Windows 10/11 x64 | Extract the complete folder and run `青岚公开版.exe`; do not copy only the EXE |
+| `qinglan-v0.3.0-android.apk` | Android 8+ with a working WebView | Install and open; no computer or author cloud is needed |
+| GitHub Source code | Node.js / JDK / Android tools | Build as described below; no prebuilt macOS/Linux package is provided in this release |
 
-PC 启动后打开工作台和透明悬浮盘。托盘可找回工作台、隐藏或退出悬浮盘。悬浮盘只投影当前盘面，默认锁定并穿透鼠标；在工作台解锁后，仅中宫用于拖动与缩放，外圈继续穿透。PC 本地服务绑定 `127.0.0.1:18524`，不是公开云端。
+PC opens a workbench and transparent chart overlay. The tray menu can restore the workbench, hide the overlay, or exit. The overlay projects the current chart only. It starts locked and click-through. After unlocking in the workbench, only its central palace handles dragging and scaling; outer rings remain click-through. The PC local service binds to `127.0.0.1:18524`, not a public cloud endpoint.
 
-第一次先看「起局设置」，核对时间、换日口径和地点。公开版的地点列表只含北京、上海、广州的近似演示点，未发行原混合来源的全国数据。出生/居住资料默认留空，不需要填写也能学习排盘。已有公开版设置不会被默认模板覆盖。
+Start with **Chart setup** (`起局设置`) and check time, day-boundary conventions, and location. The public location list contains approximate demo points for Beijing, Shanghai, and Guangzhou only. The original national dataset with mixed sources is not distributed. Birth/residence fields start empty and are not required to study charts. Existing public-edition settings are not overwritten by the default template.
 
-手机顶部可进入罗盘、九宫和设置；底栏选事项、展开分析或「问青岚」。方向传感器只在设备支持时可用，浏览器预览不能代表真机罗盘表现。
+On mobile, the top navigation opens the compass, nine-palace view, and settings. The bottom bar selects a topic, expands analysis, or opens **Ask Qinglan** (`问青岚`). Orientation sensors require device support; browser previews do not verify a real device compass. Current application labels are Chinese; these translated names identify the controls.
 
-### 配置自己的 AI
+### Configure your own AI
 
-进入「问青岚 → 问事功能与设置 → 模型设置」，选择 OpenAI、DeepSeek 或自定义服务，填写自己的 API 地址、服务商提供的模型名、接口和 Key，再保存。支持的接口包括 Chat Completions、Responses 与 Anthropic Messages；思考选项随实际模型能力变化。
+Open **Ask Qinglan → Question features and settings → Model settings** (`问青岚 → 问事功能与设置 → 模型设置`). Choose OpenAI, DeepSeek, or a custom service. Enter your own API URL, provider model name, protocol, and key, then save. Supported protocols include Chat Completions, Responses, and Anthropic Messages. Reasoning options depend on the actual model.
 
-公开版未配置时显示「待配置」，**不会自动连接作者的本机代理**。Windows 使用当前账户的 DPAPI 保存 Key；Android 使用当前 App 的系统安全存储。服务商费用与权限由使用者自己的账号承担。
+Without configuration, the public edition shows **Configuration needed** (`待配置`). **It does not connect automatically to the author's local proxy.** Windows stores keys with the current account's DPAPI. Android uses the current app's secure system storage. Provider charges and permissions belong to the user's own account.
 
-只有使用 AI 时才把问题、当前盘面和选定的相关资料发给所选服务商；个人资料若被相关分析使用，也需自己决定是否填写。离线排盘、词典演示和本地笔记不需要大模型 Key。
+Questions, the current chart, and selected relevant material are sent to the chosen provider only when AI is used. Decide yourself whether to fill personal fields that may be used in relevant analysis. Offline charts, demo terminology, and local notes need no model key.
 
-## 公开功能与私人版差异
+## Public features and differences from the private edition
 
-| 模块 | 本公开版 |
+| Module | This public edition |
 | --- | --- |
-| 宫盘 | 圆形、八边形、方盘、多圈编辑、实时/教学/变化演示、保存与导出 |
-| 评分参考 | qfdk 与 ocean 两套获许可的开源参考；默认 qfdk。私人资料驱动的专项综合不作为公开可选体系 |
-| 阅读资料 | 732 个实体名称/固定属性、自写名词说明与 3 篇演示指南；没有完整现代书籍、扫描页、逐页转录或私人校注 |
-| 书籍作者对照 | 未随公开版提供；缺少资料时不制造原文，也不会因此崩溃 |
-| PC | 工作台、Windows 原生透明悬浮盘、中宫拖动/缩放、独立本地数据 |
-| Android | 本地 WebView、方向桥、AI 请求/取消/流式内容、安全存储与记事提醒 |
-| 地图 | 默认 APK 不捆绑百度/高德 SDK；只提供项目自己的可选对接源码。进入地图会说明此限制 |
-| 云服务 | 本版本机计算，没有作者服务器、邀请码或私人云预设；未发布原云端试用服务 |
+| Palace charts | Circular, octagonal, square, multi-ring editing, live/teaching/change demonstrations, save and export |
+| Scoring references | Licensed qfdk and ocean open-source references; qfdk is the default. Specialized combined scoring driven by private material is not a public selectable system |
+| Reading material | 732 entity names/fixed properties, original terminology notes, and three demo guides; no complete modern books, scans, page-by-page transcriptions, or private annotations |
+| Comparisons between book authors | Not supplied; missing material neither produces fabricated quotations nor crashes the app |
+| PC | Workbench, native Windows transparent overlay, central-palace drag/scale, independent local data |
+| Android | Local WebView, orientation bridge, AI requests/cancellation/streaming, secure storage, notes/reminders |
+| Maps | Default APK excludes Baidu/AMap SDKs. Only the project's own optional adapter source is supplied; the map entry explains the limit |
+| Cloud services | Local calculation; no author server, invitation code, or private-cloud preset. The original cloud trial service is not released |
 
-![公开演示资料库](docs/images/knowledge.jpg)
+![Public demo knowledge library](docs/images/knowledge.jpg)
 
-这不是把私人书库简单改名公开。`knowledge/public-demo/` 是新的演示资料来源，`npm run knowledge:build` 生成公开阅读产物。需要扩充资料时，请先确认版权和来源，保留作者、版本及适用条件；不要上传自己的出生、地点和问答记录。
+The private book collection has not simply been renamed for release. `knowledge/public-demo/` is the new demo source, and `npm run knowledge:build` generates public reading output. Check copyright and provenance before adding material. Retain author, version, and usage conditions. Do not upload your birth, location, or question/answer records.
 
-地图 SDK 和地图服务的许可不属于本项目 MIT 许可。已有授权的开发者可按 [地图集成说明](docs/MAPS.md) 自行构建；项目不转授商业服务、数据或 Key 权利。
+Map SDK and service licenses are separate from this project's MIT license. Developers with the required rights can follow the [English map integration guide](docs/MAPS.en.md) to build their own integration. This project grants no additional service, data, or API-key rights.
 
-## 本地存储、升级与卸载
+## Local storage, upgrades, and removal
 
-Windows 的共享资料在 `%LOCALAPPDATA%/Qinglan-Public/data`，浏览器/Electron 另有各自本地界面存储；与作者私人运行版分开。Android 应用 ID 为 `com.qinglan.publicapp`，使用独立公开发行签名，资料在本 App 私有区，不读取原私有应用的数据。
+Windows shared data is in `%LOCALAPPDATA%/Qinglan-Public/data`. Browser/Electron UI storage is separate, and all of it is isolated from the author's private runtime edition. Android uses application ID `com.qinglan.publicapp`, an independent public release signing identity, and its own private data directory. It does not read the original private app's data.
 
-升级 PC 时先从托盘退出，再替换完整解压目录；保留自己的本地数据。Android 使用本仓库同一签名的后续版本覆盖安装。需要迁移时，先自行导出，再在目标端导入；不要以卸载替代备份。公开包不含作者的签名私钥。
+To upgrade PC, exit through the tray, then replace the complete extracted program directory while retaining your local data. Upgrade Android in place with a future package signed by the same repository release identity. To migrate, export first and import on the target; uninstalling is not a backup. No signing private key is included in public packages.
 
-卸载 PC：退出程序后删除解压目录；如需彻底清理，再自行删除公开版数据与 Electron 为 `qinglan-public` 创建的本地存储。Android 在系统应用设置中卸载即可。用户自己的导出、模型设置与日志不要直接作为公开 issue 附件。
+To uninstall PC, exit and remove the extracted directory. For a full cleanup, also remove the public data and Electron storage created for `qinglan-public`. Uninstall Android through system app settings. Do not attach your exports, model settings, or logs directly to public issues.
 
-## 从源码构建
+## Build from source
 
-需要 Node.js 22+ 与 npm。依赖锁定在 `package-lock.json`。
+Requires Node.js 22+ and npm. Dependencies are locked in `package-lock.json`.
 
 ```powershell
 npm ci
@@ -80,37 +82,37 @@ npm test
 npm run dev
 ```
 
-开发页面为 `http://127.0.0.1:18523/`；`npm run serve` 在 18524 预览生产构建。PC/手机视图分别是 `?view=desktop`、`?view=mobile`。本项目没有在该地址运行作者的公共服务。
+The development page uses `http://127.0.0.1:18523/`. `npm run serve` previews the production build on port 18524. PC/mobile views use `?view=desktop` and `?view=mobile`. No author-operated public service runs at these addresses.
 
-Windows 打包：`npm run desktop:package`，输出到 `release/`，Electron 从官方来源获取；可用 `QINGLAN_ELECTRON_CACHE` 指定自己已校验的下载缓存。
+For Windows packaging, run `npm run desktop:package`; output is in `release/`. Electron is downloaded from its official source. Set `QINGLAN_ELECTRON_CACHE` to your own verified download cache if desired.
 
-Android 需要 JDK 17+、Android API 35/build-tools 35.0.0、Gradle 8.9。设置自己的 `JAVA_HOME` 与 `ANDROID_HOME`，先完成网页构建，再执行：
+Android needs JDK 17+, Android API 35/build-tools 35.0.0, and Gradle 8.9. Set your own `JAVA_HOME` and `ANDROID_HOME`. Build the web assets first, then run:
 
 ```powershell
 gradle -p android --no-daemon :app:assembleRelease :app:testReleaseUnitTest
 ```
 
-输出 `android/app/build/outputs/apk/release/app-release-unsigned.apk`。这是未签名文件；用自己的私有 keystore 和 Android 官方 `apksigner` 签名后才能安装。私钥留在仓库外，不要提交 `local.properties`、Gradle 私人配置或账号。默认构建没有地图 SDK，也不需要地图 Key。
+Output: `android/app/build/outputs/apk/release/app-release-unsigned.apk`. This is unsigned: use your private keystore and Android's official `apksigner` before installation. Keep private keys outside the repository. Do not commit `local.properties`, personal Gradle settings, or accounts. The default build contains no map SDK and needs no map key.
 
-## 常见问题与实际限制
+## Common issues and actual limits
 
-- AI 显示待配置：先填写自己的服务地址、模型和 Key；选择服务默认思考不代表服务商一定支持某个档位。
-- 资料库只有演示：这是公开发行范围，不是同步失败；本仓库不提供私人完整书籍。
-- 地图不可用：预编译 APK 有意排除第三方地图 SDK，先看 MAPS.md，不能把本项目源码许可当作地图服务许可。
-- PC 提示端口占用：确认 18524 是否被另一份公开版占用；退出重复实例，不要停止其他应用的服务。
-- 不同机型流畅度、后台/锁屏通知、方向精度和真实 AI/地图网络链路不在本次新发行完整实测范围。没有用模拟或浏览器测试冒充真机通过。
+- AI needs configuration: enter your own service URL, model, and key. Selecting provider-default reasoning does not guarantee support for a particular level.
+- The library contains demos only: this is the public distribution scope, not a sync failure. Private complete books are not supplied.
+- Maps are unavailable: prebuilt APKs deliberately exclude third-party map SDKs. Read the English map guide; the source license does not grant map-service rights.
+- PC reports a busy port: check whether another public-edition instance owns 18524. Exit duplicate instances rather than stopping other applications' services.
+- Device-specific performance, background/lock-screen notifications, direction accuracy, and real AI/map network flows are outside this release's full testing scope. Simulation and browser checks are not presented as real-device acceptance tests.
 
-## 来源、改动与许可
+## Sources, changes, and licenses
 
-青岚由 Alervery 在 AI 辅助下开发，继承/参考的库与自有功能分开说明：
+Alervery developed Qinglan with AI assistance. Inherited/reference libraries and original features are distinguished below:
 
-| 来源 | 固定基线与许可 | 继承与本项目改动 |
+| Source | Fixed baseline and license | Inherited work and project changes |
 | --- | --- | --- |
-| [qfdk/qimen](https://github.com/qfdk/qimen) | `1d0d1c5b39755e67525a11e68bab9b73baae1937`，MIT | 保留评分/常量参考，适配共用盘面与界面；未声称原评分从零原创 |
-| [oceanjustinlin/qimen](https://github.com/oceanjustinlin/qimen) | `366899f7f27d5d2ef697aa4c8fb25abf28a138c9`，MIT | 独立评分与规则参考、ES module 与盘面适配 |
-| [atopx/qimen](https://github.com/atopx/qimen) | `8eb06d007d4a5fcc5352d9054f81469e5f023f45`，MIT | 判式条件对照与自写适配，不把程序参考称为全流派共识 |
-| lunar-javascript、React、Vite、Electron、Lucide | 各自许可见 THIRD_PARTY.md | 历法计算、渲染、构建、桌面运行与图标基础 |
+| [qfdk/qimen](https://github.com/qfdk/qimen) | `1d0d1c5b39755e67525a11e68bab9b73baae1937`, MIT | Retained scoring/constants reference, adapted to the shared charts/UI; original scoring is not claimed as new work |
+| [oceanjustinlin/qimen](https://github.com/oceanjustinlin/qimen) | `366899f7f27d5d2ef697aa4c8fb25abf28a138c9`, MIT | Separate scoring/rule reference, ES module and chart adaptation |
+| [atopx/qimen](https://github.com/atopx/qimen) | `8eb06d007d4a5fcc5352d9054f81469e5f023f45`, MIT | Pattern-condition comparisons and original adapters; program references are not described as consensus across all traditions |
+| lunar-javascript, React, Vite, Electron, Lucide | Respective licenses in THIRD_PARTY.md | Calendar calculation, rendering, build tools, desktop runtime, icons |
 
-本项目主要新增多圈可编辑画布、PC/手机共用学习界面、原生方向与安全存储桥、独立 AI 资料组织、本地笔记，以及 Windows 悬浮投影与中宫交互。公开版另外完成数据隔离、演示资料重建、无账号默认、来源整理和可分发构建。代码入口见 `src/main.tsx`、`src/PalaceCanvas.tsx`、`desktop/main.cjs`、`android/app/src/main/java/`。
+Major additions are the editable multi-ring canvas, shared PC/mobile learning interface, native orientation/secure-storage bridges, AI material organization, local notes, and Windows overlay with central-palace interactions. The public edition also adds data isolation, rewritten demo material, account-free defaults, source attribution, and distributable builds. Entry points include `src/main.tsx`, `src/PalaceCanvas.tsx`, `desktop/main.cjs`, and `android/app/src/main/java/`.
 
-项目自有源码采用 [MIT](LICENSE)。上游版权与许可原文保留在 `licenses/`；不为第三方 SDK、现代图书、地图数据或商业服务授予额外许可。详见 [THIRD_PARTY](THIRD_PARTY.md)、[CHANGELOG](CHANGELOG.md) 与[发行验证](docs/VERIFICATION.md)。
+Original project source uses [MIT](LICENSE). Upstream copyright and license texts remain in `licenses/`. No extra rights to third-party SDKs, modern books, map data, or commercial services are granted. See [THIRD_PARTY](THIRD_PARTY.md), [CHANGELOG](CHANGELOG.md), and the [release verification record](docs/VERIFICATION.md).

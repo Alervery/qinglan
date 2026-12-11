@@ -1,3 +1,5 @@
+[English](MAPS.en.md) | [简体中文](MAPS.md)
+
 # 可选地图集成
 
 公开 Release 的 APK 不包含百度或高德 SDK，不提供地图服务 Key，也不请求精确/粗略定位权限。打开地图入口会说明此限制；罗盘、排盘与 AI 不依赖地图 SDK。
