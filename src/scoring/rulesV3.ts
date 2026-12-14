@@ -8,7 +8,7 @@ export const ruleOwnership:RuleOwnership[]=[
  {id:'door-pressure',owner:'door',source:'余88页；195页完整实例例外',condition:'门克实际宫；例外须整组匹配',counterEvidence:'宫克门不是门迫',targets:['door','dependent formations'],effect:'门失效及其依赖失效，不再另罚'},
  {id:'door-state',owner:'door',source:'余98、131—132页',condition:'宫制门、门伏吟或反吟及得奇条件',counterEvidence:'不连续乘多个折损',targets:['door'],effect:'最终门档'},
  {id:'stem-general',owner:'stems',source:'余143页通用干分类；155、158等页专题符首',condition:'主干、地盘干、本旬身份及适用事项',counterEvidence:'专题不适用退回通用；不能将全部六仪当甲',targets:['heaven','earth'],effect:'无适用干对时的有据通用判断'},
- {id:'stem-bound',owner:'stems',source:'余130—131页；本书实际主干刑墓表',condition:'天盘主干在真实宫位受刑墓',counterEvidence:'地盘同名干、寄干、格名中的墓字不能代替此条件',targets:['heaven'],effect:'天盘助力受制；同实体一次'},
+ {id:'stem-bound',owner:'stems',source:'余130—131页；本书实际主干刑墓表',condition:'天盘主干在真实宫位受刑墓',counterEvidence:'地盘同名干、寄干、格名中的墓字不能代替此条件',targets:['heaven'],effect:'天盘助力受制；同一天盘主干只计一次'},
  {id:'stem-position',owner:'stems',source:'余115—116页三奇升殿与得使',condition:'具体三奇与实际宫位',counterEvidence:'不覆盖已成立的不利干对；不在吉格再加分',targets:['heaven'],effect:'明确得位增强'},
  {id:'star-class-season',owner:'star',source:'余102—103页及明确推荐星的专题',condition:'既定星类、本次用途与九星月令',counterEvidence:'不能将九星月令表套十干；旺不自动当吉',targets:['star'],effect:'星的实际适配档'},
  {id:'star-repeat',owner:'star',source:'余131—132页星伏反吟及得奇条件',condition:'星的真实落宫与本位',counterEvidence:'不重复扣同一个最终星档',targets:['star'],effect:'星的实际制约'},

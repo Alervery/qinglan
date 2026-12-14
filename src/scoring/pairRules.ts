@@ -38,7 +38,7 @@ const lines=`
 戊戊|青龙伏吟|quiet|*|事情闭塞，静守可用，主动推进不取其吉|108
 戊己|天门蒙尘|severe|*|公私事务均有阻碍|108
 戊庚|青龙持势|bad|*|吉事不吉、凶事更凶，取用偏阻|108
-戊辛|青龙相侵|severe|*|财权退失；费书另有吉门生助缓解分支，不冒称余书也这样写|108
+戊辛|青龙相侵|severe|*|财权退失；费书另载遇吉门生助可缓和的分支，余书未载此说|108
 戊壬|龙入天牢|bad|*|事务难以突破|109
 戊癸|青龙相合|door|*|吉门有招财助力，凶门多有违碍|109
 己乙|日入地户|retreat|*|隐遁可用，其他事情平平|109
@@ -84,7 +84,7 @@ const lines=`
 癸己|华盖地户|retreat|*|往来音信阻碍，躲避灾难为上，不把退避助力用于催促对方|112
 癸庚|太白入网|topicBad|legal|余书讼事不利；费书以暴争讼力平的对象条件另列|112
 癸辛|网盖天牢|topicSevere|legal|官讼败诉的限制，不以格名扩成其他事项必败|112
-癸壬|天网覆狱|topicBad|relationship|明确不利嫁娶；子嗣原文不作现实断言|112
+癸壬|天网覆狱|topicBad|relationship|主不利嫁娶与婚约反复|112
 癸癸|天网四张|topicBad|travel,lost,health,legal|行人音信与病讼有阻；不与天盘任意见癸的网点标识混淆|112
 `;
 export const pairRules:PairRule[]=lines.trim().split('\n').map(line=>{const [pair,name,mode,topics,meaning,page]=line.split('|');return {pair,name,mode:mode as PairMode,topics:topics.split(','),meaning,page:Number(page),id:'pair-v21:'+pair};});

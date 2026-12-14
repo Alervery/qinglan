@@ -38,11 +38,22 @@ export function oceanInput(chart:Chart,intent:ReturnType<typeof oceanIntent>){
  intent.isFanYin=chart.palaces.filter(p=>p.id!==5).every(p=>chart.palaces.find(q=>q.id===opposite[p.id])?.star===p.currentStar);
  return chart.palaces.map(p=>{const index=ids.indexOf(p.id),stems=[p.heaven,p.residentStem].filter(Boolean);return {index,name:p.name+p.id+'宫',element:p.element,branches:p.branches,door:p.currentDoor,star:p.currentStar,god:p.deity==='螣蛇'?'腾蛇':p.deity,sky:p.heaven,earth:p.earth,ji_sky:p.residentStem||'',sky_stems:stems,is_center:p.id===5,hosts_center:!!p.residentStem,isKong:p.voidBranches.length>0||p.branches.some(b=>dayVoids.includes(b)),hasMa:p.horse||p.branches.includes(dayHorse),isZhiFu:p.deity==='值符',isZhiShi:p.currentDoor===chart.chiefDoor,isDayStem:stems.includes(visible(chart.pillars[2])),isHourStem:stems.includes(visible(chart.pillars[3])),isDoorPressured:controls[doorElements[p.currentDoor]]===p.element,isTomb:stems.some(s=>(SAN_QI_TOMB_PALACE[s!]??EXPLICIT_STEM_TOMB_PALACE[s!])===index),isPunishment:p.deity==='值符'&&index===punishment,prosperity:getNineStarProsperity(p.currentStar,chart.pillars[1])};});
 }
+const savedAnalyses=new WeakMap<Chart,Map<string,NativeAnalysis>>();
 export function analyzeOpenSource(chart:Chart,system:NativeSystem,purpose:PurposeId,variant:PurposeVariant,actor:ScoreFacts['actor'],qPurpose:QfdkPurpose='综合'):NativeAnalysis{
+ let states=savedAnalyses.get(chart);
+ if(!states){states=new Map();savedAnalyses.set(chart,states);}
+ const key=[system,purpose,variant,actor,system==='qfdk'?qPurpose:''].join('|');
+ const prior=states.get(key);if(prior)return prior;
+ const value=computeOpenSource(chart,system,purpose,variant,actor,qPurpose);
+ if(states.size>=6)states.delete(states.keys().next().value!);
+ states.set(key,value);
+ return value;
+}
+function computeOpenSource(chart:Chart,system:NativeSystem,purpose:PurposeId,variant:PurposeVariant,actor:ScoreFacts['actor'],qPurpose:QfdkPurpose='综合'):NativeAnalysis{
  const source=nativeSource(system),events:CollectedEvent[]=[];
  const event=(id:string,name:string,palace:number|null,kind:CollectedEvent['kind'],type:CollectedEvent['type'],description:string)=>{const p=chart.palaces.find(p=>p.id===palace);events.push({id:system+':'+id,name,palace,place:p?p.direction+'（'+p.name+'）':'全局',kind,label:kind==='good'?'吉':kind==='bad'?'凶':'平',type,description,conditions:[{input:'本局星门神干',value:'matched',reason:description}],source});};
  if(system==='qfdk'){
-  const raw=jieduan(qfdkInput(chart,qPurpose));
+  const input=qfdkInput(chart,qPurpose),raw=jieduan(input);
   const palaces:NativePalace[]=chart.palaces.filter(p=>p.id!==5).map(p=>{const a=raw.jiuGongAnalysis[p.id];
    for(const [name,description,kind] of [[a.men,a.menFeature,MEN_INFO[a.men]?.type],[a.xing,a.xingFeature,''],[a.shen,a.shenFeature,SHEN_INFO[a.shen]?.type]])if(name){event(p.id+':'+name,name,p.id,kind==='ji'?'good':kind==='xiong'?'bad':'condition','member',description);if(!kind)events[events.length-1].label='—';}
    if(a.kongWang)event(p.id+':void','空亡',p.id,'condition','marker','本宫含时空支，qfdk将单宫吉凶力量减半。');
@@ -54,7 +65,7 @@ export function analyzeOpenSource(chart:Chart,system:NativeSystem,purpose:Purpos
   // Native overallDeep includes the unoccupied centre when finding a best palace.
   // Feed outer-palace analyses only for direction selection; do not rank the centre.
   const outer=Object.fromEntries(Object.entries(raw.jiuGongAnalysis).filter(([id])=>id!=='5'));
-  const overall=overallDeep(qfdkInput(chart,qPurpose),outer,raw.geju);
+  const overall=overallDeep(input,outer,raw.geju);
   const max=Math.max(...palaces.map(p=>p.score));
   return {system,source,purposeName:qPurpose,overall:(overall.overallJiXiong.includes('ji')?'宜进，':'宜守，')+overall.suggestions[0],overallGrade:overall.overallJiXiongText,bestIds:palaces.filter(p=>p.score===max).map(p=>p.id),focus:overall.yongShen?[overall.yongShen.name+'在'+overall.yongShen.direction+'，'+overall.yongShen.jiXiongText+'。']:[],palaces,events,raw:{...raw,analysis:overall}};
  }

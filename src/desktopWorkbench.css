@@ -123,7 +123,7 @@
  .canvas-page[data-canvas-view="desktop"] .canvas-perf-panel{display:none}
  .canvas-page[data-canvas-view="desktop"] .canvas-attribute-note{display:none}
  .canvas-page[data-canvas-view="desktop"] .canvas-hint{background:#fafbf5;border-top:1px solid #e3e8db;padding:9px 15px;color:#9ca68b;font-size:10px;line-height:1.4}
- .canvas-page[data-canvas-view="desktop"] .canvas-overview-note{padding:5px 9px;font-size:10px;max-width:310px;border-color:#e0e5d4;background:#fffef8db;color:#879773;top:12px}
+ .canvas-page[data-canvas-view="desktop"] .canvas-overview-note{padding:5px 9px;font-size:10px;max-width:min(310px,calc(100% - 28px));border-color:#e0e5d4;background:#fffef8db;color:#64765a}
  .canvas-page[data-canvas-view="desktop"] .canvas-position{font-size:9px;top:12px;color:#9faa8f}
  .canvas-page[data-canvas-view="desktop"] .canvas-view-controls{width:190px;right:12px;bottom:12px;gap:5px}
  .canvas-page[data-canvas-view="desktop"] .canvas-type-controls{background:#fffef9ed;border:1px solid #dce4d2;box-shadow:0 4px 16px #32472a08;border-radius:9px;padding:9px 11px;font-size:11px}

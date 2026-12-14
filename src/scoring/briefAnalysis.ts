@@ -32,7 +32,7 @@ export function buildBriefAnalysis(chart:Chart,rows:FocusRow[],events:CollectedE
  const specialist=rows.some(r=>r.calculation.assessment?.specialist);
  const focalAdverse=focal.some(r=>(r.calculation.assessment?.specialist?.adverse.length||0)>0);
  const observation=rows.every(r=>r.calculation.assessment?.specialist?.status==='observation');
- const overall=specialist?(observation?'宜守，先按专项对象和关系判断，本项不以最高分指定方位。':incomplete?'宜守，专项判断还有具体缺项，先补齐所列条件。':focalAdverse?'宜守，专项重点有明确不利项，先处理所列问题。':best.length?'宜进，已有符合本次取用条件的候选，可比较时机与行动安排。':'宜守，本时尚无条件齐备的专项候选；这不表示其他事项都不宜。'):incomplete?'宜守，值符、值使或事项重点宫条件尚缺，先补齐再推进。':limited?'宜守，事项重点宫受制或助力不足，先落实条件，不宜冒进。':tones.includes('bad')?'宜守，值符或值使所在宫有阻力，先处理制约。':best.length&&tones.every(t=>t==='good')?'宜进，值符值使俱有助力，可按本次事项稳步推进。':'宜守，整体助力平平，按部就班，不宜冒进。';
+ const overall=specialist?(observation?'宜守，先按专项对象和关系判断，本项不以最高分指定方位。':incomplete?'宜守，专项判断还有具体缺项，先补齐所列条件。':focalAdverse?'宜守，专项重点有明确不利项，先处理所列问题。':best.length?'宜进，已有符合本次取用条件的方位，可比较时机与行动安排。':'宜守，本时尚无符合本事项全部条件的方位。'):incomplete?'宜守，值符、值使或事项重点宫条件尚缺，先补齐再推进。':limited?'宜守，事项重点宫受制或助力不足，先落实条件，不宜冒进。':tones.includes('bad')?'宜守，值符或值使所在宫有阻力，先处理制约。':best.length&&tones.every(t=>t==='good')?'宜进，值符值使俱有助力，可按本次事项稳步推进。':'宜守，整体助力平平，按部就班，不宜冒进。';
  const directionText=best.length?best.map(r=>place(r.facts.id)+' · '+palaceVerdict(r.calculation,r.facts.actor).label).join('、')+(best.length>1?'（并列）':''):'本盘暂无适合本次事项的有利方位，宜另择时机。';
  const suggestions=[focus.lead];
  if(best.length){

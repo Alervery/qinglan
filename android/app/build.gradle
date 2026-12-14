@@ -1,5 +1,6 @@
 plugins { id 'com.android.application' }
 
+def releaseVersions = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json'))
 def mapSdkEnabled = providers.gradleProperty('QINGLAN_MAPS').orElse('false').get().toBoolean()
 def amapVersion = '11.2.100_loc11.2.100_sea9.8.1'
 configurations { amapSdk }
@@ -11,8 +12,8 @@ android {
         applicationId 'com.qinglan.publicapp'
         minSdk 26
         targetSdk 35
-        versionCode 3
-        versionName '0.3.0'
+        versionCode 4
+        versionName releaseVersions.version
         buildConfigField 'boolean', 'MAPS_ENABLED', mapSdkEnabled.toString()
         buildConfigField 'boolean', 'MEASUREMENT', 'false'
         buildConfigField 'boolean', 'CLOUD', 'false'
@@ -25,17 +26,6 @@ android {
     buildTypes {
         debug { debuggable true }
         release { minifyEnabled false }
-        cloud {
-            initWith release
-            debuggable false
-            signingConfig signingConfigs.debug
-            applicationIdSuffix '.cloud'
-            versionNameSuffix '-cloud-pilot'
-            buildConfigField 'boolean', 'CLOUD', 'true'
-            buildConfigField 'boolean', 'CLOUD_DIAGNOSTICS', providers.gradleProperty('QINGLAN_CLOUD_DIAGNOSTICS').orElse('false').get()
-            manifestPlaceholders = [amapKey: '', appLabel: '青岚云端']
-            matchingFallbacks = ['release']
-        }
         benchmark {
             initWith debug
             applicationIdSuffix '.benchmark'
@@ -56,7 +46,6 @@ android {
     ['debug','release','benchmark'].each { variant ->
         sourceSets.getByName(variant).assets.srcDir(layout.buildDirectory.dir('generated/web').get().asFile)
     }
-    sourceSets.getByName('cloud').assets.srcDir(layout.buildDirectory.dir('generated/cloud-web').get().asFile)
 }
 dependencies {
     if (mapSdkEnabled) {
@@ -69,31 +58,17 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20240303'
 }
-androidComponents {
-    onVariants(selector().withBuildType('cloud')) { variant ->
-        variant.outputs.each { output ->
-            output.versionCode.set(4)
-            output.versionName.set('0.2.3-cloud-pilot')
-        }
-    }
-}
 tasks.register('bundleWeb', Sync) {
     from '../../dist'
     into layout.buildDirectory.dir('generated/web/web')
     doFirst { if (!file('../../dist/index.html').exists()) throw new GradleException('Run npm run build in the project root before packaging Android.') }
-}
-tasks.register('bundleCloudWeb', Sync) {
-    from '../../dist-cloud'
-    into layout.buildDirectory.dir('generated/cloud-web/web')
-    doFirst { if (!file('../../dist-cloud/index.html').exists()) throw new GradleException('Run npm run build:cloud in the project root before packaging Android Cloud.') }
 }
 tasks.register('extractAmap', Copy) {
     from { configurations.amapSdk.collect { zipTree(it) } }
     include 'assets/**', 'lib/arm64-v8a/**', 'lib/armeabi-v7a/**'
     into layout.buildDirectory.dir('generated/amap')
 }
-tasks.named('preBuild').configure { dependsOn 'extractAmap' }
+if(mapSdkEnabled) tasks.named('preBuild').configure { dependsOn 'extractAmap' }
 tasks.matching { it.name in ['mergeDebugAssets','mergeReleaseAssets','mergeBenchmarkAssets','lintVitalAnalyzeRelease','generateReleaseLintVitalReportModel'] }.configureEach { dependsOn 'bundleWeb' }
-tasks.matching { it.name in ['mergeCloudAssets','lintVitalAnalyzeCloud','generateCloudLintVitalReportModel'] }.configureEach { dependsOn 'bundleCloudWeb' }
 
 if (mapSdkEnabled) { android.sourceSets.release.manifest.srcFile 'src/maps/AndroidManifest.xml'; android.sourceSets.debug.manifest.srcFile 'src/maps/AndroidManifest.xml' }

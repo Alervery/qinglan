@@ -202,7 +202,7 @@ function yuPeriodExample(request: MethodChartRequest, result: MethodChartResult)
   result.period = {ganZhi: isYear ? result.pillars[0] : result.pillars[1], year, ...(isYear ? {} : {month})};
   result.sources = [source('A', 81, isYear ? '160' : '161', '1998年搬家例盘及同页正文')];
   if (year !== 1998 || (!isYear && (month !== 9 || lunar.getMonth() < 0))) return {...result,
-    missing: [`余书已读资料提供1998戊寅年阴二局及该年农历九月壬戌月阴二局例盘，但未给出可外推到本${isYear ? '年' : '月'}的完整定局表。不能借用费书方法冒充余书。`],
+    missing: [`余书${isYear ? '年盘' : '月盘'}还缺完整定局表，暂无法排出；现有资料仅载1998戊寅年阴二局及该年农历九月例盘。`],
   };
   if (isYear) return {...result, status: 'partial', yang: false, ju: 2, yuan: '下元',
     palaces: [{...position(6), star: '天冲', door: '休门', deity: '九地', heaven: '乙', earth: '癸'}],

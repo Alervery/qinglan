@@ -1,7 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {notebookPurposeItems,notebookPurposes,notebookSuggestions,uniqueNotebookPurposes,type NotebookEntry,type NotebookPurpose} from './model';
 import {parseNotebookPurpose} from './aiPurpose';
-import {readNotebook,updateNotebook,useNotebook,writeNotebook} from './store';
+import {readNotebook,updateNotebook,useNotebook,useNotebookStatus,writeNotebook} from './store';
 import {isQinglanNative,nativeRequest} from '../mobile/nativeBridge';
 import './notebook.css';
 
@@ -24,10 +24,10 @@ function NotebookEditor({entry}:{entry:NotebookEntry}){
  </article>;
 }
 export function Notebook({mobile=false,open,onOpen,placeReady=true}:{mobile?:boolean;open:boolean;onOpen:(value:boolean)=>void;placeReady?:boolean}){
- const notes=useNotebook(),unfinished=notes.filter(item=>!item.done).length;
+ const notes=useNotebook(),status=useNotebookStatus(),unfinished=notes.filter(item=>!item.done).length;
  const [permission,setPermission]=useState<boolean|null>(null),[permissionError,setPermissionError]=useState('');
  useEffect(()=>{if(open&&isQinglanNative())void nativeRequest<{allowed:boolean}>('notifications.status').then(result=>setPermission(result.allowed)).catch(()=>{});},[open]);
  const askPermission=()=>{setPermissionError('');void nativeRequest<{allowed:boolean}>('notifications.requestPermission').then(result=>setPermission(result.allowed)).catch(error=>setPermissionError(error instanceof Error?error.message:'通知权限请求未完成'));};
  const add=()=>{const id=crypto.randomUUID();writeNotebook([{id,text:'',manualPurposes:[],aiPurposes:[],parsedText:'',aiEnabled:false,remind:true,done:false,updatedAt:Date.now()},...readNotebook()]);};
- return <><button type="button" className={mobile?'notebook-mobile-bar':'notebook-desktop-button'} aria-label="打开记事簿" aria-expanded={open} onClick={()=>{if(!notes.length)add();if(!open&&isQinglanNative()&&permission===null)askPermission();onOpen(!open);}}>记事簿{unfinished?` · ${unfinished}`:''}</button>{open&&<section className="notebook-panel" role="dialog" aria-label="记事簿"><header><h2>记事簿</h2><button type="button" onClick={add}>＋ 记一件事</button><button type="button" aria-label="关闭记事簿" onClick={()=>onOpen(false)}>×</button></header><p>写下想做的事，可预选多个目的。按 Tab 查看补全；启用 AI 后才会发送笔记文字做目的匹配。吉时提醒按现有评分预排未来三天，打开应用时更新。本机保存。</p>{!placeReady&&<p role="status">请先在起局设置中选择本次地点，才能预排吉时。</p>}{isQinglanNative()&&<p><button type="button" onClick={askPermission}>{permission?'手机通知已允许':'启用手机通知栏和锁屏提醒'}</button>{permissionError&&<small role="alert">{permissionError}</small>}</p>}<div className="notebook-list">{notes.map(item=><NotebookEditor key={item.id} entry={item}/>)}</div></section>}</>;
+ return <><button type="button" className={mobile?'notebook-mobile-bar':'notebook-desktop-button'} aria-label="打开记事簿" disabled={status==='loading'} aria-expanded={open} onClick={()=>{if(!notes.length&&status==='ready')add();if(!open&&isQinglanNative()&&permission===null)askPermission();onOpen(!open);}}>记事簿{unfinished?` · ${unfinished}`:''}</button>{open&&<section className="notebook-panel" role="dialog" aria-label="记事簿"><header><h2>记事簿</h2><button type="button" disabled={status!=='ready'} onClick={add}>＋ 记一件事</button><button type="button" aria-label="关闭记事簿" onClick={()=>onOpen(false)}>×</button></header>{status==='error'&&<p role="alert">记事簿未能与本机记录同步。请复制当前输入，再重新打开青岚。</p>}<p>写下想做的事，可预选多个目的。按 Tab 查看补全；启用 AI 后才会发送笔记文字做目的匹配。吉时提醒按现有评分预排未来三天，打开应用时更新。本机保存。</p>{!placeReady&&<p role="status">请先在起局设置中选择本次地点，才能预排吉时。</p>}{isQinglanNative()&&<p><button type="button" onClick={askPermission}>{permission?'手机通知已允许':'启用手机通知栏和锁屏提醒'}</button>{permissionError&&<small role="alert">{permissionError}</small>}</p>}<div className="notebook-list">{notes.map(item=><NotebookEditor key={item.id} entry={item}/>)}</div></section>}</>;
 }

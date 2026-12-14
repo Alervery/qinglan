@@ -71,10 +71,19 @@ export function paintCompassGlyphAtlas(context:CanvasRenderingContext2D,atlas:Co
  }
  context.restore();
 }
-/** Match the painted character boxes, preserving the last-painted overlap. */
+/** Prefer a real glyph box to the transparent atlas margin of another glyph. */
 export function hitCompassGlyph(atlas:CompassGlyphAtlas,bearing:number,width:number,height:number,x:number,y:number){
  const angle=bearing*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),cx=width/2,cy=height/2,dx=x-cx,dy=y-cy,sourceX=cx+c*dx+s*dy,sourceY=cy-s*dx+c*dy;
  if(sourceX<0||sourceY<0||sourceX>width||sourceY>height)return -1;
- for(let i=atlas.sprites.length-1;i>=0;i--){const g=atlas.sprites[i],ox=g.center.x-cx,oy=g.center.y-cy,left=cx+c*ox-s*oy-g.anchorX,top=cy+s*ox+c*oy-g.anchorY;if(x>=left&&x<=left+g.displayWidth&&y>=top&&y<=top+g.displayHeight)return i;}
- return -1;
+ let nearest=-1,distance=Infinity;
+ const pad=3/atlas.pixelRatio;
+ for(let i=atlas.sprites.length-1;i>=0;i--){
+  const g=atlas.sprites[i],ox=g.center.x-cx,oy=g.center.y-cy;
+  const dx=Math.abs(x-(cx+c*ox-s*oy)),dy=Math.abs(y-(cy+s*ox+c*oy));
+  if(dx>g.anchorX||dy>g.anchorY)continue;
+  const inside=dx<=g.anchorX-pad&&dy<=g.anchorY-pad;
+  const score=(inside?0:1)+Math.min(1,(dx*dx+dy*dy)/(g.anchorX*g.anchorX+g.anchorY*g.anchorY));
+  if(score<distance){nearest=i;distance=score;}
+ }
+ return nearest;
 }

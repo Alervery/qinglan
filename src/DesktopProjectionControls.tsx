@@ -3,7 +3,7 @@ import {configureDesktopProjection,useDesktopProjection} from './desktopProjecti
 import {openDesktopWidget} from './desktopWidgetLauncher';
 import {parseDeskHeading} from './desktopWidgetHeading';
 export function DesktopProjectionControls(){
- const {config}=useDesktopProjection(),[heading,setHeading]=useState(''),[message,setMessage]=useState('');
+ const {config}=useDesktopProjection('control'),[heading,setHeading]=useState(''),[message,setMessage]=useState('');
  useEffect(()=>setHeading(config.heading===null?'':String(config.heading)),[config.heading]);
  useEffect(()=>{if(!message)return;const timer=setTimeout(()=>setMessage(''),3500);return()=>clearTimeout(timer);},[message]);
  const apply=async()=>{const next=parseDeskHeading(heading);if(next===null){setMessage('请填写0至360度之间的正前方朝向。');return;}try{await configureDesktopProjection({heading:next});setMessage('朝向已保存，正前方保持在盘面上方。');}catch(error){setMessage((error as Error).message);}};

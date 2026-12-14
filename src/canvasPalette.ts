@@ -20,11 +20,11 @@ svg[data-canvas-palette="solid"] [data-square-palette],svg[data-canvas-palette="
 `;}
 export type PaletteElement='木'|'火'|'土'|'金'|'水';
 export const paletteMaterials:Record<PaletteElement,{color:string;file:string;label:string;wash:number}>={
- 木:{color:'#bfd7b0',file:'wood-leaves-v4.webp',label:'绿叶与树枝特写',wash:.52},
- 火:{color:'#f3cfc2',file:'fire.webp',label:'火焰',wash:.55},
- 土:{color:'#d9d7ce',file:'earth-v2.webp',label:'灰米土壤',wash:.45},
- 金:{color:'#f4dfa0',file:'metal-v2.webp',label:'亮金属',wash:.28},
- 水:{color:'#cce3ed',file:'water.webp',label:'海水',wash:.55},
+ 木:{color:'#bfd7b0',file:'wood-leaves-v4.svg',label:'绿叶与树枝特写',wash:.52},
+ 火:{color:'#f3cfc2',file:'fire.svg',label:'火焰',wash:.55},
+ 土:{color:'#d9d7ce',file:'earth-v2.svg',label:'灰米土壤',wash:.45},
+ 金:{color:'#f4dfa0',file:'metal-v2.svg',label:'亮金属',wash:.28},
+ 水:{color:'#cce3ed',file:'water.svg',label:'海水',wash:.55},
 };
 export function validatePalette(value:unknown):CanvasPalette{return value==='elements'||value==='textures'||value==='celestial'||value==='solid'?value:'original';}
 const generalElements:Record<string,PaletteElement>={贵人:'土',螣蛇:'火',朱雀:'火',六合:'木',勾陈:'土',青龙:'木',天空:'土',白虎:'金',太常:'土',玄武:'水',太阴:'金',天后:'水'};

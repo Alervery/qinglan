@@ -20,6 +20,7 @@ const dictionary=identities.map(item=>({...Object.fromEntries(['id','name','alia
  brief:explanations[item.name]||`${item.name}属于${item.system}中的${item.category}。公开演示展示名称与盘面身份。`,
  detail:(explanations[item.name]||`本条目用于识别${item.name}在${item.system}中的位置与类别。`)+'\n本公开版不附完整书籍、私人校注或原文扫描。需要更详细的作者取法时，请自行提供有权使用且可追溯的资料。',sources:['public-demo'],location:source}));
 write(out+'/dictionary-compat.json',dictionary);write(out+'/identity.json',identities);
+write(out+'/reader-index.json',Object.fromEntries(dictionary.map(item=>[item.id,{brief:item.brief,entries:[]}] )));
 write(out+'/term-provenance.json',Object.fromEntries(identities.map(x=>[x.id,{sources:['public-demo'],location:source}])));
 const guides=[
  ['固定与动态','先看固定九宫与方位，再看本局星、门、干的动态落点。不要因为动态成员换宫就改写固定宫位的属性。'],
@@ -32,14 +33,14 @@ guides.forEach(([title,text],i)=>{
  const id='PUBLIC-'+(i+1),quoteRef='public-quote-'+i,evidenceId='public-evidence-'+i;
  quotes.push({id:quoteRef,text});
  const locator={bookId:'N',bookTitle:books[0].title,author:books[0].author,pdfPage:0,pdfUnit:'project-note',printedPage:'不适用',side:'',region:'',mdAnchor:id,quote:text};
- evidence.push({id:evidenceId,author:books[0].author,bookId:'N',bookTitle:books[0].title,version:'public-0.3.0',pages:{pdfPage:0,pdfUnit:'project-note',printedPage:'不适用',side:''},locator,quoteRef,quoteKind:'project-written',context:{region:'',mdAnchor:id}});
+ evidence.push({id:evidenceId,author:books[0].author,bookId:'N',bookTitle:books[0].title,version:'public-0.4.0',pages:{pdfPage:0,pdfUnit:'project-note',printedPage:'不适用',side:''},locator,quoteRef,quoteKind:'project-written',context:{region:'',mdAnchor:id}});
  methods.push({id,kind:'note',bookId:'N',title,author:books[0].author,school:'项目使用说明',status:'project_written',statusLabel:'自写演示',defaultEligible:false,summary:text,role:'使用与阅读说明',originalUse:'公开版使用教学',howToUse:text,preconditions:['先核对自己的实际输入与所选口径'],exceptions:['不是现代书籍全文或已核的完整作者取法'],confusions:['示例说明与传统原文分开'],example:null,scope:['项目使用说明'],collection:'note',evidenceRefs:[evidenceId],excerptRefs:{display:quoteRef,original:quoteRef},ruleDefinition:null});
 });
 for(const [name,value] of Object.entries({books,evidence,quotations:quotes,methods}))write(out+'/'+name+'.json',value);
-write(out+'/encyclopedia.json',{version:'public-0.3.0',editorialPolicy:'项目自写演示，不含现代整书或私人校注',sources:{'public-demo':{title:source,url:'https://github.com/Alervery/qinglan',author:'Alervery contributors'}},families:{},articles:Object.fromEntries(dictionary.map(t=>[t.id,{termId:t.id,name:t.name,system:t.system,familyId:null,brief:t.brief,meaning:t.detail,legacyRefs:[],editorialStatus:'public-demo',sourceNotes:'项目自写说明',evidenceRefs:['public-demo']}]))});
+write(out+'/encyclopedia.json',{version:'public-0.4.0',editorialPolicy:'项目自写演示，不含现代整书或私人校注',sources:{'public-demo':{title:source,url:'https://github.com/Alervery/qinglan',author:'Alervery contributors'}},families:{},articles:Object.fromEntries(dictionary.map(t=>[t.id,{termId:t.id,name:t.name,system:t.system,familyId:null,brief:t.brief,meaning:t.detail,legacyRefs:[],editorialStatus:'public-demo',sourceNotes:'项目自写说明',evidenceRefs:['public-demo']}]))});
 write(out+'/technical-index.json',Object.fromEntries(dictionary.map(t=>[t.name,source])));
 write(out+'/index.json',{version:1,termIds:dictionary.map(t=>t.id),methods:methods.map(x=>({id:x.id,title:x.title,author:x.author,bookId:x.bookId,kind:x.kind,evidenceRefs:x.evidenceRefs})),evidenceIds:evidence.map(x=>x.id)});
-const files=['books','evidence','quotations','methods','dictionary-compat','identity','encyclopedia','term-provenance','technical-index','index'].map(name=>{const path=out+'/'+name+'.json',bytes=readFileSync(path);return {path,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};});
-write(out+'/release-manifest.json',{schemaVersion:1,decisionVersion:'public-demo-0.3.0',version:'public-demo-0.3.0',generationCommand:'node scripts/build-knowledge.mjs',files,inputs:[],sourceReview:'自写演示；没有完整私人书库'});
-write('src/ai/bookSources.json',{version:'public-demo-0.3.0',entries:guides.map(([title,body],i)=>({id:'PUBLIC-GUIDE-'+i,bookId:'N',bookTitle:books[0].title,author:books[0].author,pdfPage:0,pdfUnit:'project-note',title,printedPages:[],mdLineStart:0,mdLineEnd:0,body,transcriptionNotice:'项目自写使用说明，不是书籍转录或已核扫描页。'}))});
+const files=['books','evidence','quotations','methods','dictionary-compat','identity','encyclopedia','term-provenance','reader-index','technical-index','index'].map(name=>{const path=out+'/'+name+'.json',bytes=readFileSync(path);return {path,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};});
+write(out+'/release-manifest.json',{schemaVersion:1,decisionVersion:'public-demo-0.4.0',version:'public-demo-0.4.0',generationCommand:'node scripts/build-knowledge.mjs',files,inputs:[],sourceReview:'自写演示；没有完整私人书库'});
+write('src/ai/bookSources.json',{version:'public-demo-0.4.0',entries:guides.map(([title,body],i)=>({id:'PUBLIC-GUIDE-'+i,bookId:'N',bookTitle:books[0].title,author:books[0].author,pdfPage:0,pdfUnit:'project-note',title,printedPages:[],mdLineStart:0,mdLineEnd:0,body,transcriptionNotice:'项目自写使用说明，不是书籍转录或已核扫描页。'}))});
 console.log(JSON.stringify({edition:'public-demo',entityNames:dictionary.length,projectWrittenGuides:guides.length}));

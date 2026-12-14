@@ -1,6 +1,6 @@
 import {analyzeAiDay,type AiDayReport} from '../dayTimeline/ai';
 import {createAiInfer} from '../ai/client';
-import {parseAiJson} from '../ai/report';
+import {parseAiJson} from '../ai/parseJson';
 import type {AiInfer} from '../ai/types';
 import {localInstant} from '../timeBasis';
 import {prepareTimingDay} from './days';
@@ -53,7 +53,7 @@ export async function compareTimingMonth(month:string,topic:TimingTopic,reports:
 
 export async function runTimingAnalysis(options:{
  month:string;topic:TimingTopic;details:string;request:TimingRequest;scope:string|'month';previous:TimingRecord;signal?:AbortSignal;
- onUpdate:(record:TimingRecord)=>void;onProgress?:(message:string)=>void;
+ onUpdate:(record:TimingRecord)=>unknown;onProgress?:(message:string)=>void;
  prepareDay?:typeof prepareTimingDay;analyzeDay?:typeof analyzeAiDay;compareMonth?:typeof compareTimingMonth;
 }){
  let record:TimingRecord={...options.previous,days:{...options.previous.days}};
@@ -64,23 +64,27 @@ export async function runTimingAnalysis(options:{
   for(const date of dates){
    abort(options.signal);
    if(record.days[date]?.status==='complete')continue;
-   current=date;record={...record,comparison:undefined,comparisonStatus:undefined,comparisonError:undefined,days:{...record.days,[date]:{status:'running'}}};publish();
+   current=date;record={...record,comparison:undefined,comparisonStatus:undefined,comparisonError:undefined,days:{...record.days,[date]:{status:'running'}}};await publish();
+   abort(options.signal);
    options.onProgress?.(`正在准备 ${date} 的实际盘面…`);
    const day=await (options.prepareDay||prepareTimingDay)(date,options.request,options.signal);abort(options.signal);
    const report=await (options.analyzeDay||analyzeAiDay)(day,{purpose:timingTopics[options.topic],question,signal:options.signal,onProgress:message=>options.onProgress?.(`${date} · ${message}`)});abort(options.signal);
-   record={...record,days:{...record.days,[date]:{status:report.status,report}}};publish();
+   const doorsByWindow=Object.fromEntries(day.windows.filter(w=>report.recommendedWindowIds.includes(w.id)).map(w=>[
+    w.id,Object.fromEntries(w.chart.palaces.map(p=>[p.id,p.currentDoor]))
+   ]));
+   record={...record,days:{...record.days,[date]:{status:report.status,report,doorsByWindow}}};await publish();
    if(report.status==='clarification')return record;
   }
   if(options.scope==='month'&&!record.comparison){
-   comparing=true;record={...record,comparisonStatus:'running',comparisonError:undefined};publish();
+   comparing=true;record={...record,comparisonStatus:'running',comparisonError:undefined};await publish();
    options.onProgress?.('本月逐日分析已完成，正在比较月首选与各周候选…');
    const comparison=await (options.compareMonth||compareTimingMonth)(options.month,options.topic,Object.values(record.days).map(d=>d.report!).filter(Boolean),{signal:options.signal,question,request:options.request});abort(options.signal);
-   record={...record,comparison,comparisonStatus:'complete'};publish();
+   record={...record,comparison,comparisonStatus:'complete'};await publish();
   }
   return record;
  }catch(error){
-  if(options.signal?.aborted){record=interruptTimingRecord(record);publish();return record;}
+  if(options.signal?.aborted){record=interruptTimingRecord(record);await publish();return record;}
   const message=error instanceof Error?error.message:'分析未完成，请重试';
-  record=comparing?{...record,comparisonStatus:'failed',comparisonError:message}:{...record,days:{...record.days,[current]:{status:'failed',error:message}}};publish();return record;
+  record=comparing?{...record,comparisonStatus:'failed',comparisonError:message}:{...record,days:{...record.days,[current]:{status:'failed',error:message}}};await publish();return record;
  }
 }

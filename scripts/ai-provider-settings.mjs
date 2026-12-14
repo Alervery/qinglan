@@ -1,10 +1,22 @@
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {copyFile,readFile,writeFile,mkdir} from 'node:fs/promises';
+import {constants} from 'node:fs';
+import {localSettingsDirectory} from './local-settings.mjs';
 import {spawn} from 'node:child_process';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const configPath=process.env.QINGLAN_AI_PROVIDER_PATH||path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../data/ai-provider.json');
-async function rawSettings(){try{return JSON.parse(await readFile(configPath,'utf8'));}catch(e){if(e.code==='ENOENT')return null;throw new Error('青岚模型设置无法读取');}}
+const configPath=process.env.QINGLAN_PUBLIC_AI_PROVIDER_PATH||path.join(localSettingsDirectory(),'ai-provider.json');
+async function migrateConfig(){
+ if(process.env.QINGLAN_PUBLIC_AI_PROVIDER_PATH||process.env.QINGLAN_PUBLIC_DATA_DIR)return;
+ const legacy=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../data/ai-provider.json');
+ await mkdir(path.dirname(configPath),{recursive:true});
+ try{await copyFile(legacy,configPath,constants.COPYFILE_EXCL);}
+ catch(error){if(error.code!=='ENOENT'&&error.code!=='EEXIST')throw error;}
+}
+let migration;
+let pendingSettings;
+function rawSettings(){return pendingSettings??=loadProvider().finally(()=>{pendingSettings=undefined;});}
+async function loadProvider(){try{await (migration??=migrateConfig());return JSON.parse(await readFile(configPath,'utf8'));}catch(e){if(e.code==='ENOENT')return null;throw new Error('青岚模型设置无法读取');}}
 function publicSettings(value){return {provider:value?.provider||'custom',baseUrl:value?.baseUrl||'',model:value?.model||'',protocol:value?.protocol||'chat',hasKey:!!value?.protectedKey};}
 export function normalizedAiProviderUrl(value){
  if(typeof value!=='string')return '';

@@ -1,5 +1,6 @@
 /** Explicit engineering discussion policy. Not fitted to book cases or real-world outcomes. */
 import {effectivePurpose} from './purposes.mjs';
+export const scoringVersion='purpose-engineering-v0.8';
 const gen={木:'火',火:'土',土:'金',金:'水',水:'木'}, ctrl={木:'土',土:'水',水:'火',火:'金',金:'木'};
 const doorEl={休门:'水',生门:'土',伤门:'木',杜门:'木',景门:'火',死门:'土',惊门:'金',开门:'金'};
 const palaceEl={1:'水',2:'土',3:'木',4:'木',9:'火',6:'金',7:'金',8:'土'};
@@ -25,18 +26,18 @@ const decisions=[
 {id:'D01',basis:'费书B-R-007，原文得奇也不可用',sourcePriority:'门反吟不被一般得奇覆盖',engineering:'减8，最高39；数字和推荐阈值自定'},
 {id:'D02',basis:'费书门迫定义及吉门被迫限制',sourcePriority:'门迫先于吉门常态推荐',engineering:'减10，最高49；不因分数高翻回推荐'},
 {id:'D03',basis:'费书主动/守待与伏吟用途',sourcePriority:'静守之利不直接套主动经营',engineering:'主动时门伏最高49；守待分支减轻，不套主动上限。门/星/同干伏反限制取最重一次'},
-{id:'D04',basis:'费书B-R-009和十干表',sourcePriority:'青龙回首遇迫、墓、击刑，不能继续按无条件吉',engineering:'撤销该格正向；同一原因仅在门迫/刑墓项扣一次并执行上限，避免格局再扣。主寄实体分开'},
-{id:'D05',basis:'费书B-R-008、014等并存',sourcePriority:'得使不自动消除乙辛等凶格',engineering:'先按主客分支判断；乙辛、丁癸守待不套主动扣项，其他负面组合保留；三奇/得使/三遁/三诈正项取最大，负面组合时取消这组泛化正项'},
-{id:'D06',basis:'费书辛乙遇休、开惊制化和主客段',sourcePriority:'具体组合先于不分角色的格名判断',engineering:'辛乙休门改0；开惊时采用客方作用但保留风险，最高59；用兵到经营为现代映射'},
-{id:'D07',basis:'费书庚丙为客进利/为主破财',sourcePriority:'角色相反不得共用同一符号分',engineering:'本例客方+6；不声称原书给6'},
-{id:'D08',basis:'三奇入墓B表、六仪击刑卡',sourcePriority:'相关实体受制须保留，不能被普通吉项抹除',engineering:'主干刑墓同实体取最重-6；寄干-3，组内取最重，最高49'},
-{id:'D09',basis:'费书印34页明列十组日干/完整时柱；日家另有异说不混用',sourcePriority:'仅执行本时家列表，不外推所有时干克日干',engineering:'明列时减10且最高39；此上限数字是工程设定'},
-{id:'D10',basis:'原文有旬空对象与作用；整宫处理仍待核',sourcePriority:'不能把含空支宫直接当全宫空亡',engineering:'日/时空支去重，覆盖本宫全部地支-5/上限59，部分-2/上限64；这是保守位置筛选，不是全宫空亡断语'},
-{id:'D11',basis:'传统九星等级与月令旺衰',sourcePriority:'不得只奖励吉星旺而忽略凶星旺',engineering:'上吉+4、小吉+2、大凶-4、小凶-2乘状态系数；凶星旺相最高59'},
-{id:'D12',basis:'歌诀五阳/五阴取奇及费书星宫主客',sourcePriority:'先定角色，不把每个问事者默认为永久客方',engineering:'主动客星克宫+5、宫克星-5；守待主反向。比和+2。对应盘层取奇的五阳/五阴参考按角色+2或-2，其余0'},
-{id:'D13',basis:'费书扩展三门、四户、私门及求法；现代求财用途未单独验证',sourcePriority:'完整同支组合先于整宫混拼；不能抵销主层限制',engineering:'采用费书研究排法；财门+主奇且无门迫/刑墓/门伏反/五不遇时才启用，单支天三门/地四户/地私门各+1，单宫最高3；试验映射'},
-{id:'D14',basis:'来源差异与去重要求',sourcePriority:'不把余书乙墓表和费书乙墓表相加',engineering:'主评分固定B口径；A表只作敏感性分析。固定底图不加分；甲长生显示不另罚；八神只在完整同名组合参与'},
-{id:'D15',basis:'费书十干表庚戊“百事不可谋为”、壬辛“纵得门亦不能安”、戊己/戊庚等明确限制',sourcePriority:'本次已启用的明确否定不能被普通吉门与星旺抵回优选',engineering:'仅实际负向分支启用受限上限49；不把条文当现实灾祸，不泛化到全部未评干对'},
+{id:'D04',basis:'费书B-R-009和十干表',sourcePriority:'青龙回首遇迫、墓、击刑时吉意受限',engineering:'撤销该格正向；同一原因仅在门迫/刑墓项扣一次并执行上限，主干和寄干分别计算'},
+{id:'D05',basis:'费书B-R-008、014等并存',sourcePriority:'得使与乙辛等凶格并见时仍保留限制',engineering:'先按主客分支判断；乙辛、丁癸守待撤去主动扣项，三奇/得使/三遁/三诈正项取最高，遇负面组合时撤去正项'},
+{id:'D06',basis:'费书辛乙遇休、开惊制化和主客段',sourcePriority:'具体组合先于泛称格名',engineering:'辛乙遇休门记0；遇开惊时采用客方作用并保留风险上限59'},
+{id:'D07',basis:'费书庚丙为客进利/为主破财',sourcePriority:'主客相反分别计分',engineering:'客方加6分'},
+{id:'D08',basis:'三奇入墓B表、六仪击刑卡',sourcePriority:'刑墓受制须保留',engineering:'主干刑墓同干取最重减6；寄干减3，组内取最重，上限49'},
+{id:'D09',basis:'费书印34页明列十组日干/完整时柱',sourcePriority:'按费书所列十组时柱执行',engineering:'命中减10，本宫最高39分'},
+{id:'D10',basis:'原文有旬空对象与作用',sourcePriority:'按空支覆盖范围处理',engineering:'日/时空支去重，覆盖本宫全部地支减5（上限59），部分减2（上限64）'},
+{id:'D11',basis:'传统九星等级与月令旺衰',sourcePriority:'吉星与凶星旺衰并计',engineering:'上吉+4、小吉+2、大凶-4、小凶-2乘状态系数；凶星旺相最高59'},
+{id:'D12',basis:'歌诀五阳/五阴取奇及费书星宫主客',sourcePriority:'先定角色，再按主客计分',engineering:'主动客星克宫+5、宫克星-5；守待主反向，比和+2；五阳/五阴取奇按角色+2或-2'},
+{id:'D13',basis:'费书扩展三门、四户、私门及求法',sourcePriority:'同支完整组合先于跨支拼合',engineering:'财门加主奇且无门迫/刑墓/门伏反/五不遇时启用，同支天三门/地四户/地私门各+1，单宫最高3'},
+{id:'D14',basis:'来源差异与去重要求',sourcePriority:'按费书乙墓表单列计分',engineering:'主评分用费书表，余书表另作对照；固定底图不加分；八神在完整同名组合中参与'},
+{id:'D15',basis:'费书十干表庚戊、壬辛、戊己、戊庚等限制',sourcePriority:'明确限制不因吉门星旺撤销',engineering:'命中负向分支时本宫最高49分'},
 ];
 function pairValue(p,r,profile='B'){
  const good=['开门','休门','生门'].includes(r.door),press=r.limits.includes('门迫'),control=r.limits.includes('宫制门');
@@ -48,7 +49,7 @@ function pairValue(p,r,profile='B'){
  const purpose=r.purpose||'wealth';
  const generic=new Set(['丙戊','戊丙','丙乙','乙丁','乙辛','丁癸','癸丁','戊己','戊庚','壬辛','庚庚','丙丙','庚戊','乙乙','戊戊','辛辛','辛乙','庚丙',...conditionalPairs.filter(x=>x!=='壬癸')]);
  if(!['wealth','cooperation'].includes(purpose)&&!generic.has(key))return {key,delta:0,reason:'本目的未启用该干对专题解释：只展示原条件，不把未评估当中性',source:p.excerpt,role:p.role,coverage:'reference_only'};
- let v=basePair[key],reason='十干表已启用作用与本次目的的工程映射；具体数字均为工程设定',restricted=false;
+ let v=basePair[key],reason='十干表对应计分',restricted=false;
  switch(key){
  case '乙辛':case '丁癸':v=r.actor==='client'?basePair[key]:0;reason=r.actor==='master'?'费书主客段为主者不害，撤去主动出击的扣项；不另加吉分':'主动出击受限；未知角色不猜作用';break;
  case '庚丙':v=r.actor==='unknown'?0:r.actor==='master'?-8:6;reason='为客进利、为主破财；未知角色不猜，数值工程';break;
@@ -62,11 +63,11 @@ function pairValue(p,r,profile='B'){
  case '戊辛':v=good?2:-6;reason='吉门生助尚可谋为、凶门失财；吉门当作生助为工程近似';break;
  case '癸戊':v=good&&!press&&!control?4:-6;reason='门凶迫制触发反转';break;
  case '壬壬':v=good&&(excellent.has(r.star)||smallGood.has(r.star))?-2:-6;reason='吉门吉星只减轻，不判全消';break;
- case '壬癸':v=good&&!excellent.has(r.star)&&!smallGood.has(r.star)?4:0;reason='按本段门吉星凶反祸福隆作研究映射，非普遍反转';break;
- case '戊癸':v=good?4:-4;reason='吉格者招福/门凶多乖的门类近似，属工程化';break;
- case '辛乙':v=r.door==='休门'?0:r.actor==='unknown'?0:r.actor==='master'?-8:['开门','惊门'].includes(r.door)?4:-4;reason='按本次主客与休水制化分支；十干表泛凶保留风险标记';break;
- case '戊丙':v=impeded?0:8;restricted=impeded;reason=impeded?'本实体遇迫/墓/刑，撤销吉加分；负向只在对应制约项处理一次':'青龙回首结构正向；其他同宫限制及未覆盖口径仍另列';break;
- case '戊丁':restricted=press||ownTomb;v=restricted?0:3;reason='本实体墓迫时取消正向，制约项已计，不在此重复扣分';break;
+ case '壬癸':v=good&&!excellent.has(r.star)&&!smallGood.has(r.star)?4:0;reason='按费书门吉星凶反祸福隆计分';break;
+ case '戊癸':v=good?4:-4;reason='按门吉招福、门凶多乖计分';break;
+ case '辛乙':v=r.door==='休门'?0:r.actor==='unknown'?0:r.actor==='master'?-8:['开门','惊门'].includes(r.door)?4:-4;reason='按本次主客与休门制化分支计分';break;
+ case '戊丙':v=impeded?0:8;restricted=impeded;reason=impeded?'该干遇门迫、入墓或击刑，撤去加分；同一原因只扣一次':'青龙回首加分';break;
+ case '戊丁':restricted=press||ownTomb;v=restricted?0:3;reason='该干遇入墓或门迫时撤去加分，制约项已计一次';break;
  }
  if(v===undefined)throw Error('unmapped pair '+key);
  return {key,delta:v,reason,source:p.excerpt,role:p.role,restricted};
@@ -75,11 +76,11 @@ function calculate(r,profile='B'){
  const purpose=effectivePurpose(r.purpose||'wealth',r.variant||'general');
  const log=[],caps=[];const add=(id,delta,reason)=>log.push({id,delta,reason});const cap=(id,max,reason)=>caps.push({id,max,reason});
  const tomb=profile==='B'?r.tombB:r.tombA;
- add('base',50,'工程基线');
+ add('base',50,'基准分');
  const purposeFit=purpose.doors.includes(r.door);
  const doorScore=purpose.id==='wealth'&&(r.variant||'general')==='general'?weights.door[r.door]:purposeFit?8:['开门','休门','生门'].includes(r.door)?2:weights.door[r.door];
- add('door',doorScore,purpose.name+'门类适配；依据：'+purpose.source+'；数字工程');
- if(!purposeFit)cap('purposeFit',59,'本次目的适配工程门槛，不是其他门一律凶');
+ add('door',doorScore,purpose.name+'门类适配（依据：'+purpose.source+'）');
+ if(!purposeFit)cap('purposeFit',59,'此门与本次目的取用不合，最高59分');
  if(purpose.id!=='wealth'){const theme=Math.max(purpose.stars.includes(r.star)?3:0,purpose.gods.includes(r.deity)&&!r.deceptions.length?2:0);add('purposeTheme',theme,'本目的符号主题适配取最高；八神已进三诈时不再奖励，同一依据不堆加');}
  const pe=palaceEl[r.id],de=doorEl[r.door];
  if(ctrl[de]===pe){add('doorPalace',-10,'门克宫');cap('doorPressure',49,'门迫优先于一般吉门推荐');}
@@ -92,10 +93,10 @@ function calculate(r,profile='B'){
  if(starBase<0&&['旺','相'].includes(r.starState))cap('badProsperousStar',59,'凶星旺相不被普通正项覆盖');
  const pv=r.patterns.map(p=>pairValue(p,r,profile));
  const main=pv.find(x=>x.role==='主干'),res=pv.find(x=>x.role==='寄干');
- if(pv.some(x=>['庚戊','壬辛','戊己','戊庚'].includes(x.key)&&x.delta<0))cap('explicitNamedLimit',49,'该干格有明确否定，普通吉门/星旺不自动解除；49是工程受限门槛');
+ if(pv.some(x=>['庚戊','壬辛','戊己','戊庚'].includes(x.key)&&x.delta<0))cap('explicitNamedLimit',49,'此干格有明确限制，本宫最高49分');
  // Resident positive is reference only; negative is half weighted. Worst one per pair group.
  const pairDelta=Math.min(main.delta,res&&res.delta<0?res.delta*.5:main.delta);
- if(main.key==='辛乙')cap('mixedRoleNamed',59,'泛凶与主客段的经营映射未验证，保留风险上限');
+ if(main.key==='辛乙')cap('mixedRoleNamed',59,'辛乙保留风险上限59分');
  const qi=['乙','丙','丁'].includes(r.sky)?3:0;
  const namedBonus=Math.max(qi,r.deshi.some(x=>x.role==='主干')?4:0,r.deceptions.length?4:0,r.escapes.length?8:0,Math.max(0,pairDelta));
  const negative=pairDelta<0||main.restricted;
@@ -104,7 +105,7 @@ function calculate(r,profile='B'){
  if(!stasisPair&&pairDelta<0)add('namedPair',pairDelta,'负面组合保留，泛化得奇/得使不得抵销');
  add('namedPositive',negative?0:namedBonus,negative?'本组负面或正向受限，取消泛化正项；制约依赖只计一次，不相加抵销':'三奇/得使/三诈/三遁/正面干格取最大一次');
  const boundPenalty=Math.max(r.strikes.some(x=>!x.resident)?6:r.strikes.length?3:0,tomb.some(x=>x.role==='主干')?6:tomb.length?3:0);
- if(boundPenalty){add('bound',-boundPenalty,'同一组主/寄刑墓取最重，不堆扣');cap('punishmentTomb',49,'实体受制上限，工程保守门槛');}
+ if(boundPenalty){add('bound',-boundPenalty,'主干与寄干刑墓取最重一次，不重复扣分');cap('punishmentTomb',49,'刑墓受制使本宫最高为49分');}
  const still=Math.max(r.doorFan?8:0,r.doorFu?(r.actor==='master'?3:6):0,r.starFu||r.starFan?3:0,stasisPair?Math.abs(pairDelta):0);
  if(still)add('stasis',-still,'门/星伏反及同干停滞取最大一次');
  if(r.doorFan)cap('doorFan',39,'门反得奇不直接解');
@@ -117,20 +118,20 @@ function calculate(r,profile='B'){
  }
  if(fiveNotMeetCase(r)){add('fiveNotMeet',-10,'仅费书印34页明列日干/完整时柱');cap('fiveNotMeet',39,'明列五不遇时优先限制');}
  const roleDelta=r.role.starPalace.startsWith('星克宫')?5:r.role.starPalace.startsWith('宫克星')?-5:pe===({天蓬:'水',天芮:'土',天冲:'木',天辅:'木',天禽:'土',天心:'金',天柱:'金',天任:'土',天英:'火'})[r.star]?2:0;
- add('role',r.actor==='unknown'?0:r.actor==='master'?(Math.abs(roleDelta)===5?-roleDelta:roleDelta):roleDelta,'所选主客；原文克向，现代用途映射及数值为工程');
- if(r.actor==='unknown')cap('unknownRole',64,'本次行动角色未明，零为未计入，不是比和/中性；工程保守上限');
+ add('role',r.actor==='unknown'?0:r.actor==='master'?(Math.abs(roleDelta)===5?-roleDelta:roleDelta):roleDelta,'按主客与星宫生克计分');
+ if(r.actor==='unknown')cap('unknownRole',64,'本次行动角色未明，主客项暂未计分，上限64分');
  const yang='甲乙丙丁戊'.includes(r.hour[0]);
  const timeRole=r.actor==='unknown'?0:r.actor==='master'?(yang&&qi?-2:!yang&&['乙','丙','丁'].includes(r.earth)?2:0):(yang&&qi?2:!yang&&['乙','丙','丁'].includes(r.earth)?-2:0);
  add('hourRole',timeRole,'只在对应盘层有奇时使用五阳/五阴参考，不把所有阴时判凶');
  const outerAllowed=purpose.scope!=='symbol_study'&&['开门','休门','生门'].includes(r.door)&&r.financeDoor&&qi&&!r.doorFu&&!r.doorFan&&!boundPenalty&&!r.limits.includes('门迫')&&!fiveNotMeetCase(r)&&pairDelta>=0&&!stasisPair;
  const outerDetails=r.rawByBranch.map(b=>({branch:b.branch,tian:['太冲','小吉','从魁'].includes(b.monthGeneral),di:['除','危','定','开'].includes(b.B_jianchuResearch),private:['六合','太阴','太常'].includes(b.B_heavenGeneralResearch)}));
  const outerBonus=outerAllowed?Math.max(...outerDetails.map(x=>+x.tian + +x.di + +x.private)):0;
- add('outer',outerBonus,'采用费书研究分支；同一支最多3，不跨支拼条件；普通经营择方为试验映射，不能抵销上层限制');
+ add('outer',outerBonus,'同支完整组合最高加3分');
  const raw=log.reduce((s,x)=>s+x.delta,0);
  const upper=Math.min(100,...caps.map(x=>x.max));
  const score=Math.round(Math.max(0,Math.min(raw,upper))*10)/10;
- return {score,raw,upper,log,caps,pairDetails:pv,outerAllowed,outerDetails,profile,decisionVersion:'purpose-engineering-v0.8',
- sourceCompleteness:'本版本未启用岁月身份格；完整求财及原文异文未获统一裁决，本值为未校准工程模型',
+ return {score,raw,upper,log,caps,pairDetails:pv,outerAllowed,outerDetails,profile,decisionVersion:scoringVersion,
+ sourceCompleteness:'本版本未启用岁月身份格；完整求财及原文异文仍在持续完善',
  sensitivity:{rawWithoutOuter:raw-outerBonus}};
 }
 

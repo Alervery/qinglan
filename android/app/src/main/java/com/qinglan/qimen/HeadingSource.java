@@ -22,10 +22,23 @@ final class HeadingSource implements SensorEventListener {
     private final HeadingEmissionGate emission=new HeadingEmissionGate();
     private int accuracy=SensorManager.SENSOR_STATUS_UNRELIABLE;
     private Location location;
+    private float declination;
+    private long fieldDay=-1;
     HeadingSource(Activity activity, Listener listener) { this.activity=activity; this.listener=listener; manager=(SensorManager)activity.getSystemService(Activity.SENSOR_SERVICE); }
     void enable(boolean value) { enabled=value; sync(); }
     void resumed(boolean value) { resumed=value; sync(); }
-    void location(Location value) { location=value; }
+    void location(Location value) {
+        location=value;
+        fieldDay=-1;
+    }
+    private float magneticOffset(){
+        long now=System.currentTimeMillis(),day=now/86400000L;
+        if(fieldDay!=day){
+            declination=new GeomagneticField((float)location.getLatitude(),(float)location.getLongitude(),(float)location.getAltitude(),now).getDeclination();
+            fieldDay=day;
+        }
+        return declination;
+    }
     private void sync() {
         manager.unregisterListener(this); emission.reset();
         if (!enabled || !resumed) return;
@@ -61,9 +74,9 @@ final class HeadingSource implements SensorEventListener {
                 .put("source",vector!=null?"rotation-vector":"accelerometer-magnetometer")
                 .put("screenTilt",pose.tilt).put("uprightMagneticHeading",pose.heading==null?JSONObject.NULL:pose.heading);
             if(location!=null) {
-                GeomagneticField field=new GeomagneticField((float)location.getLatitude(),(float)location.getLongitude(),(float)location.getAltitude(),System.currentTimeMillis());
-                state.put("trueHeading",(heading+field.getDeclination()+360)%360).put("declination",field.getDeclination())
-                    .put("uprightTrueHeading",pose.heading==null?JSONObject.NULL:(pose.heading+field.getDeclination()+360)%360);
+                float offset=magneticOffset();
+                state.put("trueHeading",(heading+offset+360)%360).put("declination",offset)
+                    .put("uprightTrueHeading",pose.heading==null?JSONObject.NULL:(pose.heading+offset+360)%360);
             } else state.put("trueHeading",JSONObject.NULL).put("uprightTrueHeading",JSONObject.NULL);
             listener.onHeading(state);
         } catch(Exception ignored) {}

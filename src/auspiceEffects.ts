@@ -67,7 +67,7 @@ export class AuspiceChime{
  private context:AudioContext|null=null;private timer:ReturnType<typeof setInterval>|null=null;
  private generation=0;private voices=new Set<OscillatorNode>();
  unlock(){try{this.context??=new AudioContext();void this.context.resume().catch(()=>{});}catch{/* Visual mode remains available. */}}
- start(){if(this.timer||!this.context)return;const generation=this.generation;void this.context.resume().then(()=>{if(generation!==this.generation)return;this.phrase();this.timer=setInterval(()=>this.phrase(),11000);}).catch(()=>{});}
+ start(){if(this.timer||!this.context)return;const generation=this.generation;void this.context.resume().then(()=>{if(generation!==this.generation||this.timer)return;this.phrase();this.timer=setInterval(()=>this.phrase(),11000);}).catch(()=>{});}
  private phrase(){const c=this.context;if(!c||c.state!=='running')return;
   for(const [delay,from,to] of [[0,523.25,440],[.75,440,392],[2.6,523.25,440],[3.35,440,349.23]]){
    const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+delay;o.type='sine';o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+.65);
@@ -77,4 +77,22 @@ export class AuspiceChime{
  }
  stop(){this.generation++;if(this.timer)clearInterval(this.timer);this.timer=null;for(const o of this.voices){try{o.stop();o.disconnect();}catch{}}this.voices.clear();if(this.context?.state==='running')void this.context.suspend().catch(()=>{});}
  dispose(){this.stop();if(this.context)void this.context.close().catch(()=>{});this.context=null;}
+}
+
+/** Sound follows the existing marks. A user gesture or pose change must not redraw the SVG. */
+export function watchAlertSound(world:SVGGElement,chime:AuspiceChime,reduced:MediaQueryList,allowed:boolean){
+ let marked=false;
+ const workspace=world.closest('.canvas-workspace');
+ const sync=()=>{
+  if(!allowed||!marked||document.hidden||reduced.matches||workspace?.getAttribute('data-upright-active')==='true'||workspace?.getAttribute('data-covered')==='true')chime.stop();
+  else chime.start();
+ };
+ const unlock=()=>{chime.unlock();sync();};
+ const observer=new MutationObserver(sync);
+ if(workspace)observer.observe(workspace,{attributes:true,attributeFilter:['data-upright-active','data-covered']});
+ if(allowed)document.addEventListener('pointerdown',unlock,{once:true});
+ return {
+  show(value:boolean){marked=value;sync();},
+  dispose(){observer.disconnect();document.removeEventListener('pointerdown',unlock);chime.stop();}
+ };
 }

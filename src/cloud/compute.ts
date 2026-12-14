@@ -3,7 +3,7 @@ import type {TimeOptions} from '../timeBasis';
 import type {ActionRole} from '../scoring/chartFacts';
 import type {PurposeId,PurposeVariant} from '../scoring/purposes.mjs';
 import type {ScoringSystem,QfdkPurpose} from '../scoring/systemPreference';
-import type {DayTimelineData,DayWindow} from '../dayTimeline/model';
+export type {TimelineWindow,TimelinePreview} from '../dayTimeline/model';
 import type {buildPalaceReadings} from '../palaceReadingModel';
 import type {purposeGold} from '../purposeGold';
 
@@ -20,13 +20,8 @@ export type GoldPlan = ReturnType<typeof purposeGold>;
 export type CloudAnalysis = {
   readings:Array<[number,Readings extends Map<number,infer R>?R:never]>;
   best:number[];
+  nativeEvents?:import('../chartEventCollection').CollectedEvent[];
   gold:Pick<GoldPlan,'purpose'|'variant'|'system'|'name'|'actor'|'items'> & {primaryKeys:string[]};
 };
-export type TimelineWindow = Omit<DayWindow,'chart'|'rows'>;
-export type TimelinePreview = {
-  key:string;
-  request:DayTimelineData['request'];
-  days:Array<Pick<DayTimelineData['days'][number],'date'|'start'|'end'|'featuredIds'> & {windows:TimelineWindow[]}>;
-};
 export type CloudChart = Chart;
-export type ChartWire = Omit<Chart,'results'> & {extraResults:Chart['results']};
+export type {ChartWire} from '../chartWire';

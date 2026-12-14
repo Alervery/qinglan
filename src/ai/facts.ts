@@ -1,4 +1,4 @@
-import type {Chart} from '../domain';
+import type {DayChart as Chart} from '../dayTimeline/dayChart';
 import {fourSymbolCells} from '../fourSymbols';
 import {directionPalaces} from '../canvasModel';
 import {branchCells} from '../extensionRings';
@@ -7,7 +7,7 @@ import {placeJianchu,placeHeavenGenerals} from '../extensionPlacement';
 import {stageAt} from '../lifeStages';
 import type {AiDisplayOptions} from './types';
 
-const stemElements:Record<string,string>={甲:'木',乙:'木',丙:'火',丁:'火',戊:'土',己:'土',庚:'金',辛:'金',壬:'水',癸:'水'};
+export const stemElements:Record<string,string>={甲:'木',乙:'木',丙:'火',丁:'火',戊:'土',己:'土',庚:'金',辛:'金',壬:'水',癸:'水'};
 const starElements:Record<string,string>={天蓬:'水',天芮:'土',天冲:'木',天辅:'木',天禽:'土',天心:'金',天柱:'金',天任:'土',天英:'火'};
 const doorElements:Record<string,string>={休门:'水',生门:'土',伤门:'木',杜门:'木',景门:'火',死门:'土',惊门:'金',开门:'金'};
 const produces:Record<string,string>={木:'火',火:'土',土:'金',金:'水',水:'木'};

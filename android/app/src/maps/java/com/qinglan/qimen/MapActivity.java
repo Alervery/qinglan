@@ -4,8 +4,6 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -16,7 +14,6 @@ import android.location.LocationListener;
 import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Base64;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -44,13 +41,29 @@ public final class MapActivity extends Activity implements LocationListener {
     private FrameLayout mapFrame;
     private Vault vault;
     private JSONObject input;
+    private MapPlate plate;
+    private long generation;
+    private final java.util.concurrent.ThreadPoolExecutor decoder=new java.util.concurrent.ThreadPoolExecutor(
+        1,1,0,java.util.concurrent.TimeUnit.SECONDS,new java.util.concurrent.ArrayBlockingQueue<>(1),
+        new java.util.concurrent.ThreadPoolExecutor.DiscardOldestPolicy());
+    private static final class SavedMap {
+        final JSONObject input;final MapPlate plate;
+        SavedMap(JSONObject input,MapPlate plate){this.input=input;this.plate=plate;}
+    }
     private final JSONArray candidates=new JSONArray();
     private GeoPoint pivot;
     private boolean choosePivot=true;
     private boolean refreshRequested;
     private LocationManager locations;
     @Override public void onCreate(Bundle state){
-        super.onCreate(state);current=this;vault=new Vault(this);input=MainActivity.mapInput==null?new JSONObject():MainActivity.mapInput;
+        super.onCreate(state);current=this;vault=new Vault(this);SavedMap previous=(SavedMap)getLastNonConfigurationInstance();
+        JSONObject initial=MainActivity.current==null?new JSONObject():MainActivity.current.takeMapInput();
+        if(previous!=null){input=previous.input;plate=previous.plate;}
+        else{
+            input=new JSONObject();
+            try{input=new JSONObject(initial,new String[]{"provider","place","candidates","pivot","source"});}
+            catch(Exception ignored){}
+        }
         try{provider=MapProviders.normalize(input.optString("provider",vault.get("mapProvider",MapProviders.BAIDU)));}catch(Exception ignored){}
         if(BuildConfig.MEASUREMENT&&android.os.Build.VERSION.SDK_INT>=27){setShowWhenLocked(true);setTurnScreenOn(true);}
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -72,6 +85,7 @@ public final class MapActivity extends Activity implements LocationListener {
         root.addView(slider("罗盘大小",42,15,65,value->{if(overlay!=null){overlay.radiusFraction=value/100f;overlay.invalidate();}}));
         LinearLayout bottom=new LinearLayout(this);bottom.setGravity(Gravity.CENTER);bottom.addView(button("候选地点",v->showCandidates()));bottom.addView(button("更新盘面",v->{refreshRequested=true;finish();}));bottom.addView(button("地图 Key",v->keyDialog()));root.addView(bottom);
         setContentView(root);
+        if(previous==null&&initial.has("overlayDataUrl"))updateSnapshot(initial);
         overlay=new CompassOverlay();overlay.setClickable(false);overlay.setFocusable(false);
         openProvider(state==null?null:state.getBundle("providerState"));
     }
@@ -108,7 +122,7 @@ public final class MapActivity extends Activity implements LocationListener {
         MapAdapter.Listener listener=new MapAdapter.Listener(){
             public void clicked(GeoPoint point){if(choosePivot){pivot=point;choosePivot=false;status.setText("立极点已固定。继续点地图添加候选地点，或拖动地图浏览。");}else addCandidate(point,"候选地点 "+(candidates.length()+1));updateMarkers();publish();}
             public void cameraChanged(){if(overlay!=null)overlay.invalidate();}
-            public void loaded(){if(map==null)return;status.setText(MapProviders.name(provider)+"地图已打开 · "+(pivot==null?"请点击选择立极点":"立极点已载入，拖动地图不改变参考中心")+" · "+(input.optString("source").equals("ai")?"AI 解读":"机械分析")+(overlay.image==null?" · 本次宫盘图未带入，仅显示方向网格":""));updateMarkers();publish();}
+            public void loaded(){if(map==null)return;status.setText(MapProviders.name(provider)+"地图已打开 · "+(pivot==null?"请点击选择立极点":"立极点已载入，拖动地图不改变参考中心")+" · "+(input.optString("source").equals("ai")?"AI 解读":"机械分析")+(plate==null?" · 正在准备盘面":""));updateMarkers();publish();}
         };
         map=MapProviders.AMAP.equals(provider)?new AmapMapAdapter(this,key,state,listener):new BaiduMapAdapter(this,key,state,listener);
         mapFrame.removeAllViews();mapFrame.addView(map.view(),new FrameLayout.LayoutParams(-1,-1));mapFrame.addView(overlay,new FrameLayout.LayoutParams(-1,-1));
@@ -153,26 +167,55 @@ public final class MapActivity extends Activity implements LocationListener {
         if(map!=null)state.put("bearing",map.camera().bearing);
         if(MainActivity.current!=null)MainActivity.current.mapChanged(state);
     }catch(Exception ignored){}}
-    void updateSnapshot(JSONObject next){try{for(String key:new String[]{"overlayDataUrl","overlayGlyphAtlasDataUrl","overlayGlyphs","overlaySize","northOffsetDeg","bestDirections","chartTime","chartFingerprint","source"})if(next.has(key))input.put(key,next.get(key));if(overlay!=null){overlay.loadImage();overlay.invalidate();}updateReference();}catch(Exception error){status.setText("盘面更新未完成，可点“更新盘面”返回青岚重新载入");}}
-    private void updateReference(){if(reference!=null){String time=input.optString("chartTime","");try{time=java.time.Instant.parse(time).atZone(java.time.ZoneId.of(input.optString("timeZone","Asia/Shanghai"))).format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));}catch(Exception ignored){}reference.setText((input.optString("source").equals("ai")?"AI 解读":"机械分析")+" · 参考盘："+time+"\n图面保留该次分析；跨时辰可点“更新盘面”");}}
+    void updateSnapshot(JSONObject next){
+        if(isFinishing()||isDestroyed())return;
+        final long version=++generation;
+        decoder.execute(()->{
+            try{
+                MapPlate decoded=MapPlate.decode(next);
+                runOnUiThread(()->{
+                    if(version!=generation||isFinishing()||isDestroyed()){decoded.release();return;}
+                    try{
+                        JSONObject current=new JSONObject(input,new String[]{"provider","place","pivot","candidates"});
+                        java.util.Iterator<String> keys=decoded.metadata.keys();
+                        while(keys.hasNext()){String key=keys.next();current.put(key,decoded.metadata.get(key));}
+                        MapPlate old=plate;plate=decoded;input=current;
+                        updateReference();overlay.invalidate();
+                        if(old!=null)old.release();
+                    }catch(Exception failure){
+                        if(plate!=decoded)decoded.release();
+                        status.setText("盘面更新未完成，请重新载入");
+                    }
+                });
+            }catch(Exception failure){
+                runOnUiThread(()->{if(version==generation&&!isDestroyed()&&!isFinishing())
+                    status.setText(plate==null?"盘面未能加载，请重新打开地图":"更新未完成，继续显示上次的盘面和时间");});
+            }
+        });
+    }
+    private void updateReference(){if(reference!=null){if(plate==null){reference.setText("正在读取盘面…");return;}String time=input.optString("chartTime","");try{time=java.time.Instant.parse(time).atZone(java.time.ZoneId.of(input.optString("timeZone","Asia/Shanghai"))).format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));}catch(Exception ignored){}reference.setText((input.optString("source").equals("ai")?"AI 解读":"机械分析")+" · 参考盘："+time+"\n图面保留该次分析；跨时辰可点“更新盘面”");}}
     @Override protected void onResume(){super.onResume();if(map!=null)map.resume();}
     @Override protected void onPause(){if(map!=null)map.pause();if(locations!=null)locations.removeUpdates(this);super.onPause();}
     @Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);if(map!=null){Bundle providerState=new Bundle();map.save(providerState);state.putBundle("providerState",providerState);}}
-    @Override protected void onDestroy(){publish();if(current==this)current=null;if(overlay!=null){overlay.ink.clear();if(overlay.image!=null){overlay.image.recycle();overlay.image=null;}}if(map!=null)map.destroy();super.onDestroy();}
+    @Override public Object onRetainNonConfigurationInstance(){return new SavedMap(input,plate);}
+    @Override protected void onDestroy(){
+        generation++;decoder.shutdownNow();
+        publish();if(current==this)current=null;
+        if(plate!=null&&!isChangingConfigurations())plate.release();
+        plate=null;
+        if(map!=null)map.destroy();super.onDestroy();
+    }
     private final class CompassOverlay extends View {
         private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
         private final RectF bounds=new RectF();
-        private Bitmap image;
-        private final MapCompassInk ink=new MapCompassInk();
         float alpha=.7f,radiusFraction=.42f;
-        CompassOverlay(){super(MapActivity.this);loadImage();}
-        void loadImage(){String data=input.optString("overlayDataUrl","");try{if(data.startsWith("data:image/png;base64,")){byte[] bytes=Base64.decode(data.substring(data.indexOf(',')+1),Base64.DEFAULT);Bitmap next=BitmapFactory.decodeByteArray(bytes,0,bytes.length);if(next!=null){try{ink.load(input);}catch(Exception error){next.recycle();throw error;}if(image!=null)image.recycle();image=next;}}}catch(Exception ignored){}}
+        CompassOverlay(){super(MapActivity.this);}
         @Override protected void onDraw(Canvas canvas){super.onDraw(canvas);if(map==null||pivot==null)return;Point center=map.project(pivot);float radius=Math.min(getWidth(),getHeight())*radiusFraction;float rotation=-map.camera().bearing;canvas.save();canvas.translate(center.x,center.y);canvas.rotate(rotation);bounds.set(-radius,-radius,radius,radius);
             JSONArray best=input.optJSONArray("bestDirections");if(best!=null){paint.setColor(Color.argb((int)(alpha*60),231,184,64));for(int i=0;i<best.length();i++){float angle=palaceAngle(best.optInt(i));if(Float.isFinite(angle))canvas.drawArc(bounds,angle-22.5f,45,true,paint);}}
-            if(image!=null){canvas.save();canvas.rotate((float)input.optDouble("northOffsetDeg",180));paint.setAlpha((int)(alpha*255));canvas.drawBitmap(image,null,bounds,paint);canvas.restore();}
+            if(plate!=null){canvas.save();canvas.rotate((float)input.optDouble("northOffsetDeg",180));paint.setAlpha((int)(alpha*255));canvas.drawBitmap(plate.image,null,bounds,paint);canvas.restore();}
             else {paint.setColor(Color.argb((int)(alpha*200),34,82,69));paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(2);canvas.drawOval(bounds,paint);for(int i=0;i<8;i++){double angle=Math.toRadians(-112.5+i*45);canvas.drawLine(0,0,(float)(radius*Math.cos(angle)),(float)(radius*Math.sin(angle)),paint);}paint.setStyle(Paint.Style.FILL);paint.setTextSize(radius*.09f);paint.setTextAlign(Paint.Align.CENTER);String[] directions={"北","东北","东","东南","南","西南","西","西北"};for(int i=0;i<8;i++){double angle=Math.toRadians(-90+i*45);canvas.save();canvas.translate((float)(radius*.87*Math.cos(angle)),(float)(radius*.87*Math.sin(angle)));canvas.rotate(-rotation);canvas.drawText(directions[i],0,5,paint);canvas.restore();}}
             paint.setAlpha(255);paint.setColor(Color.rgb(40,73,61));canvas.drawCircle(0,0,4,paint);canvas.restore();
-            ink.draw(canvas,center.x,center.y,radius*2,rotation+(float)input.optDouble("northOffsetDeg",180),alpha);
+            if(plate!=null)plate.ink.draw(canvas,center.x,center.y,radius*2,rotation+(float)input.optDouble("northOffsetDeg",180),alpha);
         }
         private float palaceAngle(int id){switch(id){case 1:return -90;case 8:return -45;case 3:return 0;case 4:return 45;case 9:return 90;case 2:return 135;case 7:return 180;case 6:return 225;default:return Float.NaN;}}
     }

@@ -1,14 +1,14 @@
 import {buildAiChartFacts,type AiChartFacts} from './facts';
-import {aiSourceFor} from './knowledge';
+import {aiSourceFor} from './decisionKnowledge';
 import {aiGrades,type AiFinding,type AiGrade,type AiPalaceReading,type AiReport,type AiTarget,type AiSource,type AiDisplayOptions} from './types';
 import type {Chart} from '../domain';
 import {assertTimingAnswerTable} from './timingAnswerGuide';
 
-const object=(value:unknown):Record<string,unknown>=>value&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:{};
+import {aiObject as object} from './parseJson';
 const text=(v:unknown)=>typeof v==='string'?v.trim():'';
 const texts=(v:unknown)=>Array.isArray(v)?v.filter((x):x is string=>typeof x==='string'&&!!x.trim()).map(x=>x.trim()):[];
 const list=(v:unknown)=>Array.isArray(v)?v:[];
-export function parseAiJson(value:string):Record<string,unknown>{const cleaned=value.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');try{return object(JSON.parse(cleaned));}catch{throw new Error('请按约定返回一个完整JSON对象，不要加入围栏或其他文字。');}}
+export {parseAiJson} from './parseJson';
 function number(v:unknown):number|null{if(v===null||v===undefined)return null;if(typeof v!=='number'||!Number.isFinite(v)||v<0||v>100)throw new Error('分数必须由AI给出0至100之间的数字，或明确写null。');return v;}
 function grade(v:unknown):AiGrade|null{if(v===null||v===undefined||v==='')return null;if(typeof v!=='string'||!aiGrades.includes(v as AiGrade))throw new Error('基本档位请使用大吉、中吉、小吉、平、小凶、中凶、大凶之一；自由评价写在judgment。');return v as AiGrade;}
 function palaceId(v:unknown,allowGlobal=false):number|null{if(allowGlobal&&v===null)return null;if(typeof v!=='number'||!Number.isInteger(v)||v<1||v>9)throw new Error('宫位必须对应事实包中的1至9宫。');return v;}

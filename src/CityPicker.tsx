@@ -24,6 +24,6 @@ export function CityPicker({label,value,onChange}:{label:string;value:Place|null
    <details className="city-search"><summary>按名称搜索地区</summary><label>输入城市或区县<input aria-label={label+'搜索'} value={query} maxLength={80} placeholder="如：武侯区、上海浦东、台北中正" onChange={e=>setQuery(e.target.value)}/></label>{query.trim()&&<div className="city-search-results" aria-label={label+'搜索结果'}>{results.map(c=><button type="button" key={c.node.code} onClick={()=>selectChoice(c)}>{c.name}</button>)}{!results.length&&<span>本数据版本未找到匹配地区，请检查名称。</span>}{results.length===50&&<small>最多显示50项，请补充省市名缩小范围。</small>}</div>}</details>
   </>}
   {value&&<small className="city-coordinate" data-region-coordinate>{value.name} · 经度 {value.longitude.toFixed(6)}° · 时区 {value.zone}<br/>{value.coordinateNote||'沿用已保存地点坐标；重新选择地区才更新'} · {value.source.startsWith('https:')&&<a href={value.source} target="_blank" rel="noreferrer">坐标来源</a>}</small>}
-  <small>按地区代表点自动校时，不是具体住址坐标。地区表随程序离线提供。</small>
+  <small>校时采用所选区县的代表位置，地区表随程序离线提供。</small>
  </div>;
 }

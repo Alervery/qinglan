@@ -2,6 +2,7 @@ import {useCallback,useEffect,useMemo,useSyncExternalStore,useState,useRef,type 
 import type {Chart} from '../domain';
 import {useAiAnalysis,useCurrentAiReport} from '../AiAnalysisContext';
 import {AiPalaceReading} from '../AiReportView';
+import type {useCloudAnalysis} from '../cloud/useAnalysis';
 import {PalaceReading,buildPalaceReadings} from '../PalaceReading';
 import type {AiDisplayOptions} from '../ai/types';
 import {purposeGold,isPlanPrimaryGold} from '../purposeGold';
@@ -35,8 +36,8 @@ const subscribeLights=(notify:()=>void)=>{window.addEventListener('qinglan-light
 const lightSnapshot=()=>JSON.stringify(['qinglan-mechanical-lights-v1','qinglan-ai-lights-v1','qinglan-purpose-gold-v1','qinglan-great-fortune-direction-v1'].map(k=>localStorage.getItem(k)));
 const stopFeedback=()=>{if(isQinglanNative())void nativeRequest('direction.feedback.stop').catch(()=>{});};
 
-export function MobileUpright({enabled,covered=false,onAsk,chart,purpose,variant,actor,system,qfdkPurpose,display,bestDirections,onModeChange,timeControls,settingsControls}:{
- covered?:boolean;onAsk?:()=>void;
+export function MobileUpright({enabled,covered=false,onAsk,chart,purpose,variant,actor,system,qfdkPurpose,remote,display,bestDirections,onModeChange,timeControls,settingsControls}:{
+ covered?:boolean;onAsk?:()=>void;remote?:ReturnType<typeof useCloudAnalysis>;
  timeControls?:ReactNode;settingsControls?:ReactNode;enabled:boolean;chart:Chart;purpose:PurposeId;variant:PurposeVariant;actor:ActionRole;system:ScoringSystem;qfdkPurpose:QfdkPurpose;
  display:AiDisplayOptions;bestDirections:readonly number[];onModeChange?:(active:boolean)=>void;
 }){
@@ -44,17 +45,18 @@ export function MobileUpright({enabled,covered=false,onAsk,chart,purpose,variant
  const [viewActive,setViewActive]=useState(false),requested=useRef('');
  const available=enabled&&preference&&isQinglanNative(),source=analysis.source;
  const lightState=useSyncExternalStore(subscribeLights,lightSnapshot,()=>''),lights=useMemo(()=>{try{const [local,ai,gold,directions]=JSON.parse(lightState),settings=JSON.parse((source==='ai'?ai:local)||'{}');return {red:source==='ai'?settings.red!==false:settings.avoid!==false,gold:source==='ai'?settings.gold!==false:gold!=='false',directions:source==='ai'?settings.directions!==false:directions!=='false'};}catch{return {red:true,gold:true,directions:true};}},[lightState,source]);
- const local=useMemo(()=>available&&viewActive&&source==='local'?buildPalaceReadings(chart,purpose,actor,variant,system,qfdkPurpose):null,[available,viewActive,source,chart,purpose,actor,variant,system,qfdkPurpose]);
+ const local=useMemo(()=>available&&viewActive&&source==='local'?(remote===undefined?buildPalaceReadings(chart,purpose,actor,variant,system,qfdkPurpose):remote?.readings||null):null,[available,viewActive,source,chart,purpose,actor,variant,system,qfdkPurpose,remote]);
  const focus=useMemo(()=>{
   const values:UprightObservation[]=[];
-  if(available&&source==='local'){
-   const plan=purposeGold(chart,purpose,variant,system,qfdkPurpose);
+  if(available&&viewActive&&source==='local'){
+   const plan=remote===undefined?purposeGold(chart,purpose,variant,system,qfdkPurpose):remote?.gold;
+   if(!plan)return values;
    for(const item of plan.items)if(isPlanPrimaryGold(plan,item.name,item.binding,item.palace))values.push({palaceId:item.palace,name:(item.binding==='heaven'?'天盘 ':item.binding==='earth'?'地盘 ':'')+item.name,branch:item.branch});
   }else if(source==='ai'&&report)for(const item of report.highlights.focus)values.push({palaceId:item.palaceId,name:uprightAiTargetName(item),branch:item.branch});
   return values;
- },[available,source,chart,purpose,variant,system,qfdkPurpose,report]);
+ },[available,viewActive,source,chart,purpose,variant,system,qfdkPurpose,report,remote]);
  const favorable=useMemo(()=>!available?[]:source==='local'?localUprightFavorable(chart,actor):(report?.highlights.favorable||[]).map(item=>({palaceId:item.palaceId,name:uprightAiTargetName({...item,branch:undefined}),branch:item.branch})),[available,source,chart,actor,report]);
- const readings=useMemo(()=>!available||!viewActive?new Map<number,CompleteUprightReading>():source==='local'?localUprightReadings(chart,local!,purpose,variant,actor,favorable,focus):aiUprightReadings(chart,report,display,purpose,variant),[available,viewActive,source,local,chart,purpose,variant,actor,favorable,focus,report,display]);
+ const readings=useMemo(()=>!available||!viewActive||source==='local'&&!local?new Map<number,CompleteUprightReading>():source==='local'?localUprightReadings(chart,local!,purpose,variant,actor,favorable,focus):aiUprightReadings(chart,report,display,purpose,variant),[available,viewActive,source,local,chart,purpose,variant,actor,favorable,focus,report,display]);
  const danger=useMemo(()=>!lights.red?[]:source==='ai'?(report?.palaces||[]):[...readings].map(([palaceId,r])=>({palaceId,grade:r.grade})),[source,lights.red,report,readings]);
  const targets=useMemo(()=>uprightTargets(chart,source,lights.gold&&lights.directions?bestDirections:[],lights.gold?focus:[],{danger}),[chart,source,bestDirections,focus,lights,danger]);
  const renderReading=useCallback((palace:Chart['palaces'][number])=>source==='ai'?<AiPalaceReading chart={chart} palaceId={palace.id}/>:local?.get(palace.id)?<PalaceReading chart={chart} purpose={purpose} reading={local.get(palace.id)!}/>:null,[source,chart,local,purpose]);

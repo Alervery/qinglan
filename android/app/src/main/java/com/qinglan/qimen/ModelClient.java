@@ -35,6 +35,7 @@ final class ModelClient {
         vault.put("modelSettings", saved.toString()); return settings();
     }
     void prepare(String id,String scope){requests.put(id,new ModelRequestControl(ModelRequestControl.timeoutMs(scope)));}
+    void discard(String id){ModelRequestControl call=requests.remove(id);if(call!=null)call.close();}
     boolean cancel(String id){ModelRequestControl call=requests.get(id);return call!=null&&call.cancel(false);}
     void cancelAll(){for(ModelRequestControl call:requests.values())call.cancel(false);}
     JSONObject infer(String prompt,String scope,String id,JSONObject options,java.util.function.Consumer<JSONObject> progress) throws Exception {
@@ -77,10 +78,16 @@ final class ModelClient {
                 StringBuilder text=new StringBuilder();String actual=model;boolean ended=false;
                 try(java.io.BufferedReader reader=new java.io.BufferedReader(new java.io.InputStreamReader(stream,StandardCharsets.UTF_8))){
                     String line;while((line=reader.readLine())!=null){call.check();if(!line.startsWith("data:"))continue;String data=line.substring(5).trim();if(data.isEmpty())continue;if(data.equals("[DONE]")){ended=true;break;}
-                        JSONObject event=new JSONObject(data);if(event.has("error")||event.optString("type").equals("error"))throw new IllegalStateException("模型服务返回错误");
+                        JSONObject event=new JSONObject(data);
+                        JSONArray choices=event.optJSONArray("choices");
+                        JSONObject choice=choices==null?null:choices.optJSONObject(0);
+                        ModelCompletion.check(event,choice,event.optJSONObject("delta"));
                         actual=event.optString("model",actual);JSONObject delta=event.optJSONObject("delta");
-                        if(protocol.equals("chat")){JSONArray choices=event.optJSONArray("choices");JSONObject choice=choices==null||choices.length()==0?null:choices.optJSONObject(0);delta=choice==null?null:choice.optJSONObject("delta");if(choice!=null&&choice.optString("finish_reason").equals("length"))throw new IllegalStateException("模型输出过长未能完成，请缩小本次问题后重试");}
-                        else {if(event.optString("type").equals("message_start"))actual=event.getJSONObject("message").optString("model",actual);if(event.optString("type").equals("message_stop"))ended=true;if(delta!=null&&delta.optString("stop_reason").equals("max_tokens"))throw new IllegalStateException("模型输出过长未能完成，请缩小本次问题后重试");}
+                        if(protocol.equals("chat"))delta=choice==null?null:choice.optJSONObject("delta");
+                        else {
+                            if(event.optString("type").equals("message_start"))actual=event.getJSONObject("message").optString("model",actual);
+                            if(event.optString("type").equals("message_stop"))ended=true;
+                        }
                         if(delta!=null){String content=protocol.equals("chat")?streamString(delta,"content"):delta.optString("type").equals("text_delta")?streamString(delta,"text"):"";
                             String thinking=protocol.equals("chat")?streamString(delta,"reasoning_content"):delta.optString("type").equals("thinking_delta")?streamString(delta,"thinking"):"";
                             if(!content.isEmpty()){text.append(content);progress.accept(new JSONObject().put("type","text").put("text",content));}
@@ -95,12 +102,15 @@ final class ModelClient {
             JSONObject result;
             try { result = new JSONObject(raw); } catch (Exception error) { throw new IllegalStateException("模型服务没有返回有效内容（HTTP " + status + "）"); }
             if (status >= 400) throw new IllegalStateException(status == 401 || status == 403 ? "模型账号未通过验证，请检查 Key 和服务权限" : "模型服务暂时无法完成请求（HTTP " + status + "）");
+            JSONArray choices=result.optJSONArray("choices");
+            JSONObject choice=choices==null?null:choices.optJSONObject(0);
+            ModelCompletion.check(result,choice,null);
             String text;
             if (protocol.equals("anthropic")) text = textBlocks(result.optJSONArray("content"));
             else if (protocol.equals("responses")) {
                 ResponsesStream.checkComplete(result);text=ResponsesStream.outputText(result);
             } else {
-                JSONArray choices = result.optJSONArray("choices"); JSONObject message = choices == null || choices.length() == 0 ? null : choices.getJSONObject(0).optJSONObject("message");
+                JSONObject message=choice==null?null:choice.optJSONObject("message");
                 Object content = message == null ? "" : message.opt("content"); text = content instanceof JSONArray ? textBlocks((JSONArray)content) : content instanceof String ? (String)content : "";
             }
             if (text.trim().isEmpty()) throw new IllegalStateException("模型暂未返回解读内容，请重试");

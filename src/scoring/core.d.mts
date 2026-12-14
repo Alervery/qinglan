@@ -1,3 +1,4 @@
+export const scoringVersion:string;
 export interface ScoreFacts {
  h:number;hour:string;monthBranch?:string;dayStem:string;actor:'client'|'master'|'unknown';purpose?:import('./purposes.mjs').PurposeId;variant?:import('./purposes.mjs').PurposeVariant;direction:string;id:number;door:string;star:string;starState:string;sky:string;earth:string;resident:string;deity:string;financeDoor:boolean;
  xun?:string;xunStem?:string;

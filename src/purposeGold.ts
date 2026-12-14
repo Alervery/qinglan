@@ -1,7 +1,5 @@
 import type {Chart} from './domain';
-import {factsForChart} from './scoring/chartFacts';
-import {balancedScore} from './scoring/balanced';
-import {chartScoringOptions} from './scoring/chartOptions';
+import {chartAnalysis} from './scoring/chartAnalysis';
 import {effectivePurpose,focusFor,type PurposeId,type PurposeVariant} from './scoring/purposes.mjs';
 import type {ScoreSupport} from './scoring/model';
 import type {ScoreFacts} from './scoring/core.mjs';
@@ -12,7 +10,7 @@ export function purposeGold(chart:Chart,purpose:PurposeId,variant:PurposeVariant
  const emptyRows: {facts:ScoreFacts;score:LiveScoreCalculation}[]=[];
  if(chart.timeBasis?.scene==='birth')return {purpose,variant,system,name:effectivePurpose(purpose,variant).name,actor:'client' as const,items:[] as ScoreSupport[],rows:emptyRows,primaryKeys:new Set<string>()};
  if(system!=='comprehensive-beta'){const plan=nativeGold(chart,system,purpose,variant,qPurpose);return {purpose,variant,system,name:plan.analysis.purposeName,actor:'client' as const,items:plan.items,rows:emptyRows,primaryKeys:plan.primaryKeys};}
- const rows=factsForChart(chart,'client',purpose,variant).map(f=>({facts:f,score:balancedScore(f,chartScoringOptions(chart,chart.palaces.find(p=>p.id===f.id)!))}));
+ const {rows}=chartAnalysis(chart,'client',purpose,variant,system,qPurpose);
  return {purpose,variant,system,name:effectivePurpose(purpose,variant).name,actor:'client' as const,items:rows.flatMap(r=>r.score.assessment?.supports||[]),rows,primaryKeys:new Set<string>()};
 }
 const clean=(s:string)=>s.replace(/〔[^〕]*〕/g,'').trim();

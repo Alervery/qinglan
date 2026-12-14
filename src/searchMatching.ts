@@ -1,7 +1,13 @@
 import {animalBranch} from './zodiacDisplay';
 import type {Term} from './domain';
 const chars:Record<string,string>={飛:'飞',國:'国',熒:'荧',歲:'岁',鎮:'镇',宮:'宫',輔:'辅',祿:'禄',儀:'仪',鳥:'鸟',臨:'临',無:'无',兇:'凶',遷:'迁',處:'处',溫:'温',財:'财',雲:'云',協:'协',詐:'诈',圖:'图',書:'书',學:'学',訣:'诀',術:'术',離:'离',兌:'兑',節:'节',為:'为',讀:'读',陰:'阴',陽:'阳',門:'门',盤:'盘',陳:'陈',鉤:'勾',钩:'勾',騰:'腾',龍:'龙',沖:'冲',衝:'冲',驚:'惊',開:'开',傷:'伤',貴:'贵',將:'将',後:'后',時:'时',幹:'干',氣:'气',庫:'库',遁:'遁',參:'参',關:'关',體:'体',羅:'罗',數:'数'};
-export function normalizeSearchText(text:string){return [...text.normalize('NFKC')].map(c=>chars[c]||c).join('').toLowerCase().replace(/[\s·・〔〕【】\[\]（）()]/g,'');}
+/** Known one-character Chinese variants only. Skip allocation for unchanged text. */
+export function characterMapper(table:Record<string,string>){
+ const pattern=new RegExp('['+Object.keys(table).join('')+']','gu');
+ return (text:string)=>text.replace(pattern,c=>table[c]);
+}
+const simplify=characterMapper(chars);
+export function normalizeSearchText(text:string){return simplify(text.normalize('NFKC')).toLowerCase().replace(/[\s·・〔〕【】\[\]（）()]/g,'');}
 const aliases=[['直使','值使'],['直符','值符'],['腾蛇','螣蛇'],['元武','玄武'],['金星','太白'],['火星','荧惑'],['螣蛇妖蹻','螣蛇夭矫'],['螣蛇妖矫','螣蛇夭矫'],['螣蛇天矫','螣蛇夭矫']];
 function aliasText(text:string){let value=normalizeSearchText(text);for(const [a,b] of aliases)value=value.replaceAll(a,b);return value;}
 export interface SearchContext {binding?:string|null;system?:string|null;}
@@ -19,16 +25,31 @@ export function matchCanvasText(label:string,query:string,context:SearchContext=
  }
  return null;
 }
-export function termSearchRank(term:Term,query:string):number|null{
- const literal=normalizeSearchText(query);if(!literal)return 0;
- if(normalizeSearchText(term.name)===literal)return 0;
- const q=aliasText(query),names=[term.name,...term.aliases].map(aliasText);
- if(names.includes(q))return 1;
- if(names.some(name=>name.includes(q)))return 2;
- if([term.system,term.category].some(text=>aliasText(text).includes(q)))return 3;
- return null;
+type TermNames=Pick<Term,'name'|'aliases'|'category'|'system'>;
+interface SearchNames{literal:string;names:string[];system:string;category:string;}
+const normalized=new WeakMap<TermNames,SearchNames>();
+function namesFor(term:TermNames){
+ const stored=normalized.get(term);
+ if(stored)return stored;
+ const names={literal:normalizeSearchText(term.name),names:[term.name,...term.aliases].map(aliasText),system:aliasText(term.system),category:aliasText(term.category)};
+ normalized.set(term,names);
+ return names;
 }
-export function termMatchesQuery(term:Term,query:string){return termSearchRank(term,query)!==null;}
+
+export function termMatcher(query:string){
+ const literal=normalizeSearchText(query),q=aliasText(query);
+ return (term:TermNames):number|null=>{
+  if(!literal)return 0;
+  const match=namesFor(term);
+  if(match.literal===literal)return 0;
+  if(match.names.includes(q))return 1;
+  if(match.names.some(name=>name.includes(q)))return 2;
+  if(match.system.includes(q)||match.category.includes(q))return 3;
+  return null;
+ };
+}
+export function termSearchRank(term:TermNames,query:string){return termMatcher(query)(term);}
+export function termMatchesQuery(term:TermNames,query:string){return termSearchRank(term,query)!==null;}
 
 /** Stable within each relevance group, including the original order for an empty search. */
 export function rankSearchResults<T>(items:readonly T[],rank:(item:T)=>number|null):T[]{

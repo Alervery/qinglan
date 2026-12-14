@@ -866,7 +866,7 @@ function calculateQimenScore({
       score_basis: {
         positive_signals: adjustments.filter((item) => String(item.effect).startsWith('+')).map((item) => item.signal),
         negative_signals: adjustments.filter((item) => String(item.effect).startsWith('-')).map((item) => item.signal),
-        score_logic: `后端依据古籍规则识别盘面事实，再以项目权重从60中线合成${finalScore}点工程指标；该数值不是古籍分数或概率。`
+        score_logic: `本宫按此评分法从60分基准计得 ${finalScore} 分。`
       }
     }
   };

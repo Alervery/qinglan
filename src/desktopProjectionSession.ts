@@ -18,12 +18,6 @@ export function projectionPreferences(storage:Storage){
  const keys=[...projectionPreferenceKeys,...Object.keys(storage).filter(key=>key.startsWith('qinglan-local-detail-v23-'))];
  return Object.fromEntries(keys.map(key=>[key,storage.getItem(key)]));
 }
-export function applyProjectionPreferences(storage:Storage,session:DesktopProjectionSession){
- for(const [key,value] of Object.entries(session.preferences)){
-  if(!projectionPreferenceKeys.some(allowed=>allowed===key)&&!key.startsWith('qinglan-local-detail-v23-'))continue;
-  if(value===null)storage.removeItem(key);else storage.setItem(key,value);
- }
-}
 export function needsProjectionBackground(state:{ownerKind?:string;ownerSeenAt?:number;session?:DesktopProjectionSession;projection?:{nextBoundary?:string}},now=Date.now()){
  if(!state.session)return false;
  return state.ownerKind==='background'||!state.ownerSeenAt||now-state.ownerSeenAt>=6000||state.session.live&&now>Date.parse(state.projection?.nextBoundary||'')+10000;

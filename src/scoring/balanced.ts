@@ -8,16 +8,18 @@ import {assessPairV3} from './pairEvaluationV3';
 import {evaluatePair} from './pairRules';
 import {genericDoorTier,formationKey,ruleOwnership} from './rulesV3';
 import {scoreSupportEvidence} from './supportEvidence';
+import {huntingExample as huntingCase} from './sourceExamples';
 import {assessSpecialist} from './specialist';
 export interface BalancedOptions {chart?:import('../domain').Chart;fivePalace:number|null;combined?:YuGrade|null;yuFormations?:string[];formationEvidence?:{id:string;name:string;dependencies:ComponentId[]}[];outerEnabled?:boolean;}
 const starsTop=new Set(['天辅','天心','天禽']),starsGood=new Set(['天冲','天任']);
 const godsGood=new Set(['值符','直符','太阴','六合','九天','九地']),godsBad=new Set(['螣蛇','腾蛇','勾陈','朱雀','白虎','玄武']);
 const validStem=(s:string)=>s.length===1&&'甲乙丙丁戊己庚辛壬癸'.includes(s),goodStem=(s:string)=>validStem(s)&&'甲乙丙丁戊'.includes(s),wonder=(s:string)=>s.length===1&&'乙丙丁'.includes(s);
+const byId=new Map(ruleOwnership.map(r=>[r.id,r]));
 const minTier=(a:FitTier,b:FitTier)=>Math.min(a,b) as FitTier;
 /** Source-scoped tiers -> bounded time changes -> eligibility -> bounded same-branch support. */
 export function balancedScore(f:ScoreFacts,options:BalancedOptions):LiveScoreCalculation{
  const components:ScoreComponent[]=[],effects:ScoreEffect[]=[],formations:ScoredFormation[]=[],issues:string[]=[],ruleUses:RuleUse[]=[],stages:ScoreStage[]=[];
- const byId=new Map(ruleOwnership.map(r=>[r.id,r]));let restricted=false;
+ let restricted=false;
  const use=(id:string,owner:RuleUse['owner'],reason:string,targets:string[],counted=true,effectKey=id)=>{
   if(ruleUses.some(r=>r.effectKey===effectKey))return;
   const row=byId.get(id);ruleUses.push({id,effectKey,owner,source:row?.source||'余书已核配方；五档为v3参数',condition:row?.condition||reason,targets,counted,reason});
@@ -32,12 +34,12 @@ export function balancedScore(f:ScoreFacts,options:BalancedOptions):LiveScoreCal
  const mainBound=f.strikes.some(x=>!x.resident&&(!x.stem||x.stem===f.sky))||f.tombA.some(x=>x.role==='主干'&&(!x.stem||x.stem===f.sky));
  const mainWonder=wonder(f.sky)&&!mainBound;
  const topic=topicSupports(f.purpose,f.variant),doorRule=purposeDoorRule(f.purpose,f.variant,f.door);
- const huntingExample=f.purpose==='hunting'&&f.id===2&&f.door==='伤门'&&f.star==='天任'&&['值符','直符'].includes(f.deity)&&f.sky==='己'&&f.earth==='丙'&&f.xun==='甲戌'&&f.xunStem==='己'&&f.ju===9&&f.yang===false&&f.hour==='壬午'&&f.dayStem==='庚';
+ const huntingExample=huntingCase.matches(f);
  let doorTier:FitTier|null=doorRule.tier==='专项重点'?1:doorRule.tier==='专项可用'?.75:genericDoorTier[f.door]??null;
  const doorNominal=doorTier,doorReasons=[f.door+'：'+doorRule.tier+'。'+doorRule.condition];
  if(doorTier===null)issues.push('缺少可识别的八门。');
  if(f.limits.includes('门迫')&&!huntingExample){doorTier=0;restricted=true;doorReasons.push('门克宫，门的取用作用失效。');effect('door-pressure','door','门克宫使门项失效，依门组合随之失效；不追加全宫处罚。','conditionalRestriction');use('door-pressure','door',doorReasons.at(-1)!,['door','dependent formations']);}
- else if(huntingExample&&f.limits.includes('门迫')){doorReasons.push('整组匹配余书印195页实例，保留该门专项用途。');effect('hunting-pressure-example','door',doorReasons.at(-1)!,'warningOnly','余书印195页完整实例');}
+ else if(huntingExample&&f.limits.includes('门迫')){doorReasons.push('整组匹配余书印195页实例，保留该门专项用途。');effect('hunting-pressure-example','door',doorReasons.at(-1)!,'warningOnly',huntingCase.source);}
  if(doorTier!==null&&f.limits.includes('宫制门')){doorTier=minTier(doorTier,.5);doorReasons.push('宫克门，有利作用受制，最高中平档。');}
  if(doorTier!==null&&(f.doorFu||f.doorFan)){
   const cap:FitTier=mainWonder||f.actor==='master'&&!f.doorFan?1:f.doorFan?.25:.5;
@@ -94,10 +96,10 @@ export function balancedScore(f:ScoreFacts,options:BalancedOptions):LiveScoreCal
   else {const fits=f.deity==='九天'?f.actor==='client':f.actor==='master';deityTier=fits?1:.5;deityReasons.push(fits?'本次行动方式与该神用途相合。':'本次行动方式不合，按中平档。');}
  }
  if(f.deity==='九地'&&!f.monthBranch){deityTier=null;issues.push('九地的季节条件需要本次月支。');}
- if(f.deity==='九地'&&f.monthBranch&&'申酉戌亥子丑'.includes(f.monthBranch)&&deityTier!==null){deityTier=minTier(deityTier,.25);deityReasons.push('余书春夏则生、秋冬则凶，本次按不利档，不假称完全失效。');}
- if(godsBad.has(f.deity)&&mainWonder&&['开门','休门','生门'].includes(f.door)&&doorTier!==null&&doorTier>=.5){deityTier=.5;deityReasons.push('有效主奇与三吉门同宫，费书制化到中平，不当吉神金项。');}
+ if(f.deity==='九地'&&f.monthBranch&&'申酉戌亥子丑'.includes(f.monthBranch)&&deityTier!==null){deityTier=minTier(deityTier,.25);deityReasons.push('余书载春夏则生、秋冬则凶，本次按不利档计算。');}
+ if(godsBad.has(f.deity)&&mainWonder&&['开门','休门','生门'].includes(f.door)&&doorTier!==null&&doorTier>=.5){deityTier=.5;deityReasons.push('主奇与三吉门同宫，按费书制化到中平。');}
  component('deity','八神',deityTier,deityNominal,deityReasons.join(''),'余90—91、143页；费17、29页同位与制化',deityTier!==null&&deityTier>=.75&&godsGood.has(f.deity));use('deity-use','deity',deityReasons.join(''),['deity']);
- if((f.purpose==='debt'||f.purpose==='wealth'&&f.variant==='debt')&&f.door==='伤门'&&!skyGood&&!earthGood)effect('debt-support','door','伤门适合催收，但本宫尚缺三奇或吉干相助；不能据门分直接断款项收回。','warningOnly','余188页');
+ if((f.purpose==='debt'||f.purpose==='wealth'&&f.variant==='debt')&&f.door==='伤门'&&!skyGood&&!earthGood)effect('debt-support','door','催收取伤门，另需三奇或吉干相助。','warningOnly','余188页');
  const dependencies=(ids:ComponentId[])=>[...new Set(ids.map(id=>id==='sky'||id==='earth'?'stems':id))];
  const addFormation=(id:string,name:string,deps:ComponentId[],source:string)=>{
   const key=formationKey(name);if(formations.some(g=>formationKey(g.name)===key))return;
@@ -108,7 +110,7 @@ export function balancedScore(f:ScoreFacts,options:BalancedOptions):LiveScoreCal
   const unsupported=ds.length===0,missing=ds.some(d=>components.find(c=>c.id===d)?.effective===null);
   const unavailable=ds.some(d=>{const c=components.find(c=>c.id===d);return !c||c.effective===0||c.tier!==undefined&&c.tier<=.25;});
   const applicable=!duplicate&&!unsupported&&!missing&&!unavailable,tier=applicable?Math.min(...ds.map(d=>components.find(c=>c.id===d)?.tier??0)):0;
-  const reason=duplicate?'已由天地干或同一门条件计入，只作说明，不重复加分。':unsupported?'没有完整实际依赖，只保留参考，不凭名称赋分。':missing?'缺必要前提，不能认作新增助力。':unavailable?'依赖的有效助力失效或不利，不领取新增组合分。':'完整同宫组合含有前项未单独计入的配合作用，同类只取最高一项。';
+  const reason=duplicate?'已计入天地干或同门条件，不再重复加分。':unsupported?'尚缺完整同宫条件，暂不计分。':missing?'尚缺必要条件，暂不计入新增助力。':unavailable?'所依条件受制或失效，暂不计入新增组合分。':'完整同宫组合含有额外配合助力，同类取最高一项。';
   formations.push({id,name,matched:true,applicable,nominal:10,effective:10*tier,reason,source,dependencies:ds,counted:false,...(duplicate?{duplicateOf:pair.ruleId}:{})});
   if(missing&&!duplicate)issues.push(name+'缺少会改变组合判断的条件。');
   use('extra-formation','formation',name+'：'+reason,['patterns'],applicable,'formation:'+key);
@@ -148,7 +150,7 @@ export function balancedScore(f:ScoreFacts,options:BalancedOptions):LiveScoreCal
  const outerAmount=outerEnabled&&complete&&eligibility==='usable'?outer.score:0;
  const total=complete&&core!==null?roundScore(boundedBoost(core,outerAmount)):null;
  const applied=total!==null&&core!==null?roundScore(total-core):0;
- const outerReason=!outerEnabled?'本次未启用外圈。':missingOuter?'缺少实际落支，不能假定没有助力。':outer.reason+(outerAmount?'核心已可用；有界增强实际增加'+applied+'分。':'核心未达可用或存在限制；仅列潜在助力。');
+ const outerReason=!outerEnabled?'本次未启用外圈。':missingOuter?'缺少实际落支，暂未计入外圈助力。':outer.reason+(outerAmount?'外圈增加'+applied+'分。':'当前未达可用或存在限制，仅列外圈参考。');
  use('outer','outer',outerReason,['monthGeneral','jianchu','heavenGeneral'],outerAmount>0);
  const log=[...components.flatMap(c=>c.effective===null?[]:[{id:c.id,delta:c.effective,reason:c.reason}]),...stages.map(s=>({id:s.id,delta:s.delta,reason:s.reason})),...(roundingDelta?[{id:'rounding',delta:roundingDelta,reason:'核心统一显示一位小数，资格按该显示值判断。'}]:[]),...(total!==null?[{id:'outer',delta:total-(core??total),reason:outerReason}]:[])];
  const pairEvaluations=[pair,...f.patterns.filter(p=>p.role==='寄干').map(p=>({...evaluatePair({...f,sky:p.stem,earth:p.earth,tombA:f.tombA.filter(x=>x.role==='寄干').map(x=>({...x,role:'主干'})),strikes:f.strikes.filter(x=>x.resident).map(x=>({...x,resident:false}))}),bonus:0,penalty:0}))];

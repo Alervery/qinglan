@@ -48,7 +48,7 @@ export function compactAiDayFacts(facts:AiDayFacts):CompactAiDayFacts{
   return [schema,...row.values];
  });
  const charts=input.windows.map(window=>{
-  const chart=clone(window.chart) as unknown as PackedChart;
+  const chart=window.chart as unknown as PackedChart;
   chart.palaces=chart.palaces.map(palace=>{
    const packed={...palace},dimensions=palace.dimensions as {name:string;value:string}[],names=dimensions.map(row=>row.name);
    let schema=dimensionSchemas.findIndex(columns=>same(columns,names));if(schema<0){schema=dimensionSchemas.length;dimensionSchemas.push(names);}

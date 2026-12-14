@@ -1,13 +1,20 @@
-import {normalizeSearchText} from '../searchMatching';
-import type {AiSource} from './types';
+import {normalizeSearchText,characterMapper} from '../searchMatching';
 import simplifiedChars from '../coreKnowledgeSimplified.json';
 export interface AiBookPage {id:string;bookId:string;bookTitle:string;author:string;pdfPage:number;pdfUnit:string;title:string;printedPages:string[];mdLineStart:number;mdLineEnd:number;body:string;transcriptionNotice:string;}
 let loaded:Promise<AiBookPage[]>|null=null;
-const load=()=>loaded||(loaded=import('./bookSources.json').then(v=>v.default.entries));
-const charMap=simplifiedChars as Record<string,string>;
-const norm=(v:string)=>normalizeSearchText([...v].map(c=>charMap[c]||c).join('')).toLowerCase();
+async function loadPages():Promise<AiBookPage[]>{
+ if(import.meta.env.SSR)return (await import('./bookSources.json')).default.entries;
+ const response=await fetch(new URL('./bookSources.json',import.meta.url));
+ if(!response.ok)throw Error('离线原书暂时无法读取');
+ const data=await response.json();
+ if(!Array.isArray(data.entries))throw Error('离线原书内容不完整');
+ return data.entries;
+}
+const load=()=>loaded??=loadPages().catch(error=>{loaded=null;throw error;});
+const simplify=characterMapper(simplifiedChars);
+const norm=(v:string)=>normalizeSearchText(simplify(v));
 let indexed:Promise<{page:AiBookPage;title:string;body:string}[]>|null=null;
-const index=()=>indexed||(indexed=load().then(pages=>pages.map(page=>({page,title:norm(page.title),body:norm(page.body)}))));
+const index=()=>indexed||(indexed=load().then(pages=>pages.map(page=>({page,title:norm(page.title),body:norm(page.body)}))).catch(error=>{indexed=null;throw error;}));
 const groups=[['租房','租住','居住','房子','房屋','搬家','入宅','入厝','移徙','迁移'],['合同','签约','契约','文书','交易'],['主客','主动','守待','先动','后动'],['年月','年盘','月盘','年家','月家','日盘','日家'],['求职','事业','工作','上任'],['考试','学业','升学','天辅']];
 export async function searchAiBookPages(query:string,options:{limit?:number;offset?:number;bookId?:string}={}){
  const pages=await index(),normalized=norm(query),words=new Set(query.split(/[\s,，。；;、：:?!？！/]+/).map(norm).filter(x=>x.length>1));
@@ -17,4 +24,3 @@ export async function searchAiBookPages(query:string,options:{limit?:number;offs
  return {query,total:ranked.length,offset,nextOffset:offset+limit<ranked.length?offset+limit:null,pages:ranked.slice(offset,offset+limit).map(x=>x.page)};
 }
 export async function readAiBookPages(ids:string[]){const pages=await load();return ids.map(id=>pages.find(p=>p.id===id)).filter((p):p is AiBookPage=>!!p);}
-export function aiBookSource(page:AiBookPage):AiSource{return {id:page.id,title:page.title,author:page.author,location:page.pdfUnit==='project-note'?'公开版项目自写说明':`《${page.bookTitle}》${page.author}，PDF${page.pdfUnit==='spread'?'跨页':'页'}${page.pdfPage}${page.printedPages.length?'，印'+page.printedPages.join('／')+'页':''}，MD第${page.mdLineStart}—${page.mdLineEnd}行`,excerpt:page.body,note:page.transcriptionNotice};}

@@ -1,6 +1,19 @@
+import {zoneWall} from '../timeBasis';
 export const rangeMinDate='1901-01-03';
 export const rangeMaxDate='2099-12-29';
 export const maxRangeDays=32;
+export const rangeStartMs=Date.parse(rangeMinDate+'T00:00:00+08:00');
+export const rangeEndMs=Date.parse(rangeMaxDate+'T00:00:00+08:00')+86400000;
+export function supportsDemoInstant(ms:number){
+ return ms>=rangeStartMs&&ms<rangeEndMs;
+}
+export function supportsTimelineDate(date:string){return date>=rangeMinDate&&date<=rangeMaxDate;}
+// Wall time can advance by 32 days even when the elapsed interval spans an extra DST hour.
+export function withinCivilLimit(start:number,end:number,zone:string){
+ if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return false;
+ const wall=(ms:number)=>Date.parse(zoneWall(ms,zone)+'Z')+((ms%1000)+1000)%1000;
+ return wall(end)-wall(start)<=maxRangeDays*86400000;
+}
 export function inclusiveRangeDays(start:string,end:string){
  const valid=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
  if(!valid(start)||!valid(end))throw new Error('请选择完整有效的开始日和结束日');

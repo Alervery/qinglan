@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "decisionVersion": "public-demo-0.3.0",
-  "version": "public-demo-0.3.0",
+  "decisionVersion": "public-demo-0.4.0",
+  "version": "public-demo-0.4.0",
   "generationCommand": "node scripts/build-knowledge.mjs",
   "files": [
     {
@@ -12,7 +12,7 @@
     {
       "path": "knowledge/architecture-v1/evidence.json",
       "bytes": 2676,
-      "sha256": "dbe765e128453253f8348ae9e8f1c0890c555212cc64d45250f5e72e883d4d61"
+      "sha256": "13970e186c90c4dd817d3e523c64b352dcfba8f8378487ff4bdcd48daac9a034"
     },
     {
       "path": "knowledge/architecture-v1/quotations.json",
@@ -37,12 +37,17 @@
     {
       "path": "knowledge/architecture-v1/encyclopedia.json",
       "bytes": 473141,
-      "sha256": "e4ab0429d3503bd3aea434d3ef5263f6c0cec0b8cb1e5deecdecfea70f61264c"
+      "sha256": "e5a1b5b553dca2abc0ccce1a8b9450f293fa096c8f07881d4a84ce8fece1ca3f"
     },
     {
       "path": "knowledge/architecture-v1/term-provenance.json",
       "bytes": 98872,
       "sha256": "6f8fb4b4592a9a0f091a6646ae00631c78e33ea62d2795adb45b9fa836ac963f"
+    },
+    {
+      "path": "knowledge/architecture-v1/reader-index.json",
+      "bytes": 107481,
+      "sha256": "6228ea8da743c5e46dae97298b89e427ee2bab1e7f6240178e3159d1577c3076"
     },
     {
       "path": "knowledge/architecture-v1/technical-index.json",

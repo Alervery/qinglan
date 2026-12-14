@@ -11,7 +11,10 @@ export function mergeNavigationOrder(saved:unknown):string[]{
  }
  return next.length?[...next]:[...defaultNav];
 }
-export function initialLibraryPage(search:string){
+export function initialLibraryPage(search:string,first=defaultNav[0],mobile=false){
  const section=new URLSearchParams(search).get('section');
- return section==='calendar'?'日历择时':section==='knowledge'?'知识库':section==='dictionary'?'词典':'无限画布';
+  if(section==='knowledge')return '知识库';
+ if(section==='dictionary')return '词典';
+ if(mobile)return '无限画布';
+ return section==='calendar'?'日历择时':first;
 }

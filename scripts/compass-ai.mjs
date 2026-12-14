@@ -1,3 +1,4 @@
+import {readJsonBody} from './request-body.mjs';
 import {withGptWritingPolicy} from '../src/ai/writingPolicy.mjs';
 import {knowledgeReadingGuide} from './knowledge-reading-guide.mjs';
 import {birthReferenceGuide} from './birth-reference-guide.mjs';
@@ -29,16 +30,24 @@ export async function askConfigured(question,context,signal,onStream){
  return {text,model:c.model};
  }catch(error){if(requestSignal.aborted)throw requestSignal.reason;throw error;}
 }
-export function compassAiMiddleware(req,res,next){
+export async function compassAiMiddleware(req,res,next){
  if(!req.url?.split('?')[0].startsWith('/api/compass/'))return next();
  let selectedWaitMs=0,streaming=false;
  const emit=value=>{if(!res.destroyed)res.write(JSON.stringify(value)+'\n');};
  const send=(status,data)=>{if(res.destroyed)return;if(streaming){emit(status===200?{result:data}:data);res.end();return;}res.writeHead(status,{'content-type':'application/json;charset=utf-8','cache-control':'no-store',...(selectedWaitMs?{'x-qinglan-ai-wait-ms':String(selectedWaitMs)}:{})});res.end(JSON.stringify(data));};
  const origin=req.headers.origin;
  if(origin&&!['http://127.0.0.1:18524','http://localhost:18524','http://127.0.0.1:18523','http://localhost:18523'].includes(origin))return send(403,{error:'请求来源不受支持'});
- if(req.url==='/api/compass/status'&&req.method==='GET'){Promise.all([providerConfig(),readAiProviderSettings()]).then(([c,settings])=>send(200,{ready:true,model:c.model,settings,source:settings.provider==='configured'?'尚未配置 API':'个人模型配置'})).catch(async()=>send(503,{ready:false,settings:await readAiProviderSettings(),error:'模型配置不可用'}));return;}
+ if(req.url==='/api/compass/status'&&req.method==='GET'){
+  try{
+   const settings=await readAiProviderSettings(),model=settings.model;
+   return send(200,{ready:settings.provider!=='configured'&&!!model&&settings.hasKey,model,settings,source:'个人模型配置'});
+  }catch{return send(503,{ready:false,error:'模型配置不可用'});}
+ }
  if(!['/api/compass/chat','/api/compass/settings'].includes(req.url)||req.method!=='POST')return send(404,{error:'接口不存在'});
- let input='';const controller=new AbortController();res.on('close',()=>{if(!res.writableEnded)controller.abort();});
- req.on('data',chunk=>{input+=chunk;if(Buffer.byteLength(input)>2000000){send(413,{error:'盘面上下文过大'});req.destroy();}});
- req.on('end',async()=>{try{const b=JSON.parse(input);if(req.url==='/api/compass/settings')return send(200,await saveAiProviderSettings(b));if(typeof b.question!=='string'||!b.question.trim()||b.question.length>12000||!b.context||typeof b.context!=='object')return send(400,{error:'问题或盘面格式不正确'});selectedWaitMs=aiRequestTimeoutMs(b.context);if(b.context.stream===true){streaming=true;res.writeHead(200,{'content-type':'application/x-ndjson;charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','x-qinglan-ai-wait-ms':String(selectedWaitMs)});res.flushHeaders();}send(200,await askConfigured(b.question,b.context,controller.signal,streaming?emit:undefined));}catch(e){send(502,{error:e.name==='TimeoutError'?`模型等待已超过${selectedWaitMs/60000}分钟，本次解读已停止，请稍后重试`:/^(青岚|青岚|模型|供应商|请填写|当前|Windows)/.test(e.message||'')?e.message:'AI 服务调用失败，请检查模型连接'});}});
+ const controller=new AbortController();res.on('close',()=>{if(!res.writableEnded)controller.abort();});
+ let b;
+ try{b=await readJsonBody(req,2000000,'盘面上下文过大');}
+ catch(error){return send(error.status||400,{error:error.message});}
+ if(!b||typeof b!=='object')return send(400,{error:'请求格式不正确'});
+ try{if(req.url==='/api/compass/settings')return send(200,await saveAiProviderSettings(b));if(typeof b.question!=='string'||!b.question.trim()||b.question.length>12000||!b.context||typeof b.context!=='object')return send(400,{error:'问题或盘面格式不正确'});selectedWaitMs=aiRequestTimeoutMs(b.context);if(b.context.stream===true){streaming=true;res.writeHead(200,{'content-type':'application/x-ndjson;charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','x-qinglan-ai-wait-ms':String(selectedWaitMs)});res.flushHeaders();}send(200,await askConfigured(b.question,b.context,controller.signal,streaming?emit:undefined));}catch(e){send(502,{error:e.name==='TimeoutError'?`模型等待已超过${selectedWaitMs/60000}分钟，本次解读已停止，请稍后重试`:/^(青岚|模型|供应商|请填写|当前|Windows)/.test(e.message||'')?e.message:'AI 服务调用失败，请检查模型连接'}); }
 }

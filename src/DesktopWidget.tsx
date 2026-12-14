@@ -8,9 +8,8 @@ import {needsProjectionBackground} from './desktopProjectionSession';
 
 export const isDesktopWidget=new URLSearchParams(location.search).get('widget')==='1';
 if(isDesktopWidget)document.documentElement.dataset.desktopWidget='true';
-export type WidgetPanel='none'|'controls'|'analysis'|'layers';
 const BackgroundProjection=lazy(()=>import('./DesktopProjectionBackground'));
-type WidgetBridge={dragStart:(corner?:string)=>void;dragMove:(delta:{x:number;y:number})=>void;dragEnd:()=>void;command:(command:'minimize'|'close'|'workbench'|'size',value?:number)=>void;configure:(config:DesktopProjectionConfig)=>void;interactive:(active:boolean)=>void;menuRect:(rect:{x:number;y:number;width:number;height:number})=>void;onHover:(callback:(active:boolean)=>void)=>()=>void;};
+type WidgetBridge={dragStart:(corner?:string)=>void;dragEnd:()=>void;command:(command:'minimize'|'close'|'workbench'|'size',value?:number)=>void;configure:(config:DesktopProjectionConfig)=>void;menuRect:(rect:{x:number;y:number;width:number;height:number})=>void;onHover:(callback:(active:boolean)=>void)=>()=>void;};
 declare global {interface Window {qinglanWidget?:WidgetBridge;}}
 
 function ProjectionImage({projection,rotation}:{projection:DesktopProjection;rotation:number}){
@@ -23,11 +22,11 @@ function ProjectionImage({projection,rotation}:{projection:DesktopProjection;rot
  </div>;
 }
 export function DesktopWidget(){
- const state=useDesktopProjection(),{config,projection}=state,[hover,setHover]=useState(false),bar=useRef<HTMLElement>(null),interactive=useRef(false),native=window.qinglanWidget;
- useEffect(()=>{native?.configure(config);if(config.locked){setHover(false);interactive.current=false;}},[config.locked,config.opacity,native]);
+ const state=useDesktopProjection(),{config,projection}=state,[hover,setHover]=useState(false),bar=useRef<HTMLElement>(null),native=window.qinglanWidget;
+ useEffect(()=>{native?.configure(config);if(config.locked){setHover(false);}},[config.locked,config.opacity,native]);
  useEffect(()=>{
-  const update=(event:MouseEvent)=>{if(native)return;const hit=document.querySelector('.desk-center-controls')?.getBoundingClientRect();const inside=!config.locked&&!!hit&&event.clientX>=hit.left&&event.clientX<hit.right&&event.clientY>=hit.top&&event.clientY<hit.bottom;setHover(inside);if(interactive.current!==inside){interactive.current=inside;}};
-  const leave=()=>{if(native)return;setHover(false);interactive.current=false;};
+  const update=(event:MouseEvent)=>{if(native)return;const hit=document.querySelector('.desk-center-controls')?.getBoundingClientRect();const inside=!config.locked&&!!hit&&event.clientX>=hit.left&&event.clientX<hit.right&&event.clientY>=hit.top&&event.clientY<hit.bottom;setHover(inside);};
+  const leave=()=>{if(native)return;setHover(false);};
   window.addEventListener('mousemove',update);window.addEventListener('mouseleave',leave);return()=>{window.removeEventListener('mousemove',update);window.removeEventListener('mouseleave',leave);};
  },[config.locked,native]);
  useEffect(()=>{
@@ -35,19 +34,27 @@ export function DesktopWidget(){
   publish();const observer=new ResizeObserver(publish);if(bar.current)observer.observe(bar.current);window.addEventListener('resize',publish);const unsubscribe=native.onHover(setHover);
   return()=>{observer.disconnect();window.removeEventListener('resize',publish);unsubscribe();};
  },[native,config.locked,projection?.svg]);
- const drag=useRef<{id:number;x:number;y:number}|null>(null);
- const startDrag=(event:React.PointerEvent<HTMLElement>,corner?:string)=>{if(config.locked||!native||event.button!==0)return;event.preventDefault();event.stopPropagation();drag.current={id:event.pointerId,x:event.screenX,y:event.screenY};event.currentTarget.setPointerCapture(event.pointerId);native.dragStart(corner);};
- const moveDrag=(event:React.PointerEvent<HTMLElement>)=>{const start=drag.current;if(start&&start.id===event.pointerId)native?.dragMove({x:event.screenX-start.x,y:event.screenY-start.y});};
- const endDrag=(event:React.PointerEvent<HTMLElement>)=>{if(!drag.current)return;moveDrag(event);drag.current=null;native?.dragEnd();if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);};
- const cancelDrag=()=>{drag.current=null;native?.dragEnd();};
+ const drag=useRef<number|null>(null);
+ const startDrag=(event:React.PointerEvent<HTMLElement>,corner?:string)=>{if(config.locked||!native||event.button!==0)return;event.preventDefault();event.stopPropagation();drag.current=event.pointerId;event.currentTarget.setPointerCapture(event.pointerId);native.dragStart(corner);};
+ const endDrag=(event:React.PointerEvent<HTMLElement>)=>{if(drag.current!==event.pointerId)return;drag.current=null;native?.dragEnd();if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);};
+ const cancelDrag=()=>{if(drag.current!==null){drag.current=null;native?.dragEnd();}};
  const opacity=(delta:number)=>void configureDesktopProjection({opacity:Math.max(.2,Math.min(1,Math.round((config.opacity+delta)*100)/100))});
+ const [,checkOwner]=useState(0);
+ const takeOver=!!native&&needsProjectionBackground(state);
+ useEffect(()=>{
+  if(!native||!state.session||takeOver)return;
+  const boundary=Date.parse(projection?.nextBoundary||'');
+  const due=Math.min((state.ownerSeenAt||0)+6000,state.session.live&&Number.isFinite(boundary)?boundary+10001:Infinity);
+  const timer=setTimeout(()=>checkOwner(n=>n+1),Math.max(1,Math.min(2147483647,due-Date.now())));
+  return()=>clearTimeout(timer);
+ },[native,state.session,state.ownerSeenAt,projection?.nextBoundary,takeOver]);
  const viewBox=projection?.svg.match(/viewBox="([^"]+)"/)?.[1].trim().split(/[ ,]+/).map(Number);
  const centerRatio=projection&&viewBox?.[2]?projection.centerRadius*1.35/viewBox[2]:.12;
  return <div className="desktop-widget-shell" style={{['--projection-opacity' as string]:config.opacity,['--center-size' as string]:`calc((100vmin - 14px) * ${centerRatio})`}} data-locked={config.locked} data-hovered={hover} data-menu-visible={!config.locked&&hover}>
 
   <div className="desk-center-controls" style={{width:`calc((100vmin - 14px) * ${centerRatio})`,height:`calc((100vmin - 14px) * ${centerRatio})`}}>
-  {!config.locked&&<div className="desk-drag-surface" aria-label="拖动中宫移动悬浮窗" onPointerDown={event=>startDrag(event)} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={cancelDrag} onLostPointerCapture={cancelDrag}/>}
-   {!config.locked&&(['nw','ne','sw','se'] as const).map(corner=><div key={corner} className={`desk-resize-handle desk-resize-${corner}`} title="拖动缩放悬浮窗" onPointerDown={event=>startDrag(event,corner)} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={cancelDrag} onLostPointerCapture={cancelDrag}/>)}
+  {!config.locked&&<div className="desk-drag-surface" aria-label="拖动中宫移动悬浮窗" onPointerDown={event=>startDrag(event)} onPointerUp={endDrag} onPointerCancel={cancelDrag} onLostPointerCapture={cancelDrag}/>}
+   {!config.locked&&(['nw','ne','sw','se'] as const).map(corner=><div key={corner} className={`desk-resize-handle desk-resize-${corner}`} title="拖动缩放悬浮窗" onPointerDown={event=>startDrag(event,corner)} onPointerUp={endDrag} onPointerCancel={cancelDrag} onLostPointerCapture={cancelDrag}/>)}
   </div>
   <header ref={bar} className="desk-widget-bar">
    <button className="desk-lock-button" aria-label="锁定悬浮盘" title="锁定悬浮盘；解锁请在PC端" onClick={()=>void configureDesktopProjection({locked:true})}>锁</button>
@@ -60,7 +67,7 @@ export function DesktopWidget(){
    </div>
   </header>
   {projection?<ProjectionImage key={state.revision} projection={projection} rotation={deskRotation(config.heading??180)}/>:<div className="desk-projection-waiting">请在PC端打开无限画布</div>}
-  {native&&state.session&&needsProjectionBackground(state)&&<Suspense fallback={null}><BackgroundProjection key={state.sessionRevision} session={state.session} revision={state.sessionRevision||0}/></Suspense>}
+  {takeOver&&state.session&&<Suspense fallback={null}><BackgroundProjection key={state.sessionRevision} session={state.session} revision={state.sessionRevision||0}/></Suspense>}
  </div>;
 }
 

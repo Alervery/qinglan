@@ -16,7 +16,6 @@
  .canvas-page .canvas-workspace[data-phone-reading=true][data-fold-info=false] .phone-reader{display:none}
  .canvas-page .canvas-workspace[data-phone-reading=true][data-fold-info=true] .phone-reader{display:block}
  .canvas-page .canvas-workspace[data-phone-reading=true] .phone-palaces{position:sticky;top:-12px}
- .canvas-page .canvas-workspace[data-phone-reading=true] .fold-info-close{position:relative;inset:auto;order:7;align-self:flex-end;margin:0 8px 8px;z-index:8}
  .canvas-page .canvas-workspace[data-phone-reading=true] .ai-chat-thread{max-height:calc(var(--qinglan-app-height,100vh) * 0.38)}
  .canvas-page .canvas-workspace[data-phone-reading=true] .app-chat-dock details{max-height:none}
  .canvas-page .canvas-workspace[data-phone-reading=true] .mobile-settings-fields{max-height:calc(var(--qinglan-app-height,100vh) * 0.6);overflow-y:auto}
@@ -30,7 +29,6 @@
 .mobile-canvas-navigation nav button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:33px;flex:1;border:0;border-radius:7px;background:transparent;color:#738372;padding:5px 6px;font-size:12px;white-space:nowrap}
 .mobile-canvas-navigation nav button[aria-current=page]{background:#eaf0e4;color:#2f5847}
 .mobile-canvas-navigation span{margin:0!important}
-.mobile-canvas-navigation .mobile-pc-entry{padding:5px 7px!important;font-size:10px;min-height:31px;border:1px solid #d4decf;background:#fffef8;color:#758271;border-radius:7px;flex:none}
 .mobile-canvas-navigation .app-time-info[data-compact=true]{position:relative;flex:none;max-width:none!important;margin:0;padding:5px 6px!important;border:0!important;background:transparent!important;backdrop-filter:none!important;line-height:1.4;font-size:11px!important}
 .mobile-canvas-navigation .app-time-info[data-compact=true]>div{right:0;top:calc(100% + 8px);max-width:calc(100vw - 20px);max-height:calc(calc(var(--qinglan-app-height,100vh) * 1) - 110px);overflow:auto;width:340px;box-sizing:border-box;font-size:13px}
 .mobile-canvas-navigation .app-time-info[data-compact=true] .chart-reference-clocks time{font-size:13px}
@@ -87,10 +85,9 @@
 .inquiry-dock[data-mobile-compact=true] .inquiry-footnote{padding-top:10px;line-height:1.6;font-size:10px}
 .inquiry-dock[data-mobile-compact=true] .mobile-settings-fields{max-height:none}
 .inquiry-dock[data-mobile-compact=true] .ai-chat-thread{max-height:calc(var(--qinglan-app-height,100vh) * 0.35)}
-@media(max-width:480px){.mobile-canvas-navigation{gap:3px!important;padding:3px!important}.mobile-canvas-navigation>strong{font-size:12px}.mobile-canvas-navigation nav button{font-size:11px;padding:5px 3px;gap:3px}.mobile-canvas-navigation nav button svg{width:13px}.mobile-canvas-navigation .mobile-pc-entry{font-size:9px;padding:5px!important}.mobile-canvas-navigation .app-time-info[data-compact=true]{padding:5px 3px!important;font-size:10px!important}}
+@media(max-width:480px){.mobile-canvas-navigation{gap:3px!important;padding:3px!important}.mobile-canvas-navigation>strong{font-size:12px}.mobile-canvas-navigation nav button{font-size:11px;padding:5px 3px;gap:3px}.mobile-canvas-navigation nav button svg{width:13px}.mobile-canvas-navigation .app-time-info[data-compact=true]{padding:5px 3px!important;font-size:10px!important}}
 
 /* Same taxonomy and linked detail as PC, within the existing thin strip. */
-.canvas-page[data-canvas-view=mobile] .phone-legacy-controls{display:none}
 .mobile-inquiry-strip>.mobile-purpose-fields{display:flex;flex:1;gap:4px;min-width:0}
 .mobile-inquiry-strip>.mobile-purpose-fields>select{flex:1 1 76px;width:0;min-width:0;max-width:none;height:33px;font-size:12px;padding:4px 3px}
 .mobile-inquiry-strip>button{padding-inline:7px}
@@ -103,3 +100,12 @@
 .canvas-workspace[data-phone-reading=true] .infinite-stage .compass-bearing{transition:opacity 170ms ease-out}
 .canvas-workspace[data-phone-reading=true] .infinite-stage[data-viewport-transition=changing] .compass-bearing{opacity:.42}
 @media(prefers-reduced-motion:reduce){.canvas-workspace[data-phone-reading=true] .infinite-stage .compass-bearing{transition:none}}
+
+@media(max-width:455px){
+ .mobile-canvas-navigation nav button{gap:2px;padding-inline:2px;min-width:0}
+ .mobile-canvas-navigation>strong{display:none}
+}
+@media(max-width:390px){
+ .mobile-canvas-navigation nav button svg{display:none}
+ .mobile-canvas-navigation nav button{font-size:12px}
+}

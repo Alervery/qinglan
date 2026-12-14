@@ -1,6 +1,6 @@
 import type {ChartPalace,RuleResult} from '../domain';
 import {validPlace,zoneWall,type TimeOptions,type TimeEvidence} from '../timeBasis';
-import type {chartWindowsForDay} from '../dayTimeline/model';
+import type {PreparedDay} from '../dayTimeline/dayChart';
 import {fiveNotMeet} from '../fiveNotMeet';
 import {hourTomb} from '../lifeStages';
 
@@ -9,17 +9,12 @@ export type TimingTopic=keyof typeof timingTopics;
 export type PickGrade='月首选'|'周优选'|'备选';
 export interface TimingPick {windowId:string;date:string;grade:PickGrade;reason:string;door?:string;start?:number;end?:number;}
 export interface TimingRequest {timeOptions:TimeOptions;dayPolicy:'23'|'00';}
-export type TimingDay=ReturnType<typeof chartWindowsForDay>;
+export type TimingDay=PreparedDay;
 export type TimingPalace=Omit<ChartPalace,'results'>&{season?:string;hits:Pick<RuleResult,'name'|'conditions'>[]};
 export interface TimingWindow {
  id:string;date:string;start:number;end:number;pillars:string[];term:string;ju:number;yang:boolean;yuan:string;
  timeBasis?:TimeEvidence;palaces:TimingPalace[];five?:boolean;tomb?:boolean;
 }
-export interface TimingArchive {
- version:1;month:'2026-12';request:TimingRequest;windows:TimingWindow[];
- picks:Record<TimingTopic,TimingPick[]>;sources:{title:string;location:string}[];method:string;
-}
-
 export function validMonth(month:string){return /^(19\d{2}|20\d{2})-(0[1-9]|1[0-2])$/.test(month)&&month>='1901-01';}
 export function monthDates(month:string){
  if(!validMonth(month))throw new Error('请选择1901年至2099年的有效月份');
@@ -48,7 +43,7 @@ export function assertTimingRequest(request:TimingRequest){
 export function timingWindow(window:TimingDay['windows'][number]):TimingWindow{
  const {chart}=window;
  return {id:window.id,date:window.date,start:window.start,end:window.end,pillars:chart.pillars,term:chart.term,ju:chart.ju,yang:chart.yang,yuan:chart.yuan,timeBasis:chart.timeBasis,five:fiveNotMeet(chart.pillars[2][0],chart.pillars[3][0]).matched,tomb:hourTomb(chart.pillars[3]).matched,
-  palaces:chart.palaces.map(({results,...p})=>({...p,hits:results.filter(r=>r.status==='matched')}))};
+  palaces:chart.palaces.map(({results,...p})=>({...p,hits:results.filter(r=>r.status==='matched').map(({name,conditions})=>({name,conditions}))}))};
 }
 function endClock(ms:number,date:string,zone:string,seconds=false){
  const wall=zoneWall(ms,zone);

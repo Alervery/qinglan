@@ -154,7 +154,7 @@ export class CanvasMotion {
  private samples:number[]=[];private frame=0;
  private textFacing:CanvasMotionTextFacing|null=null;private textPreparation:AbortController|null=null;private screenFacing=false;
  constructor(private readonly snapshot:(world:SVGGElement,groupTokens?:boolean,panels?:boolean)=>Snapshot[]=collect){}
- captureFacing(world:SVGGElement){if(!this.screenFacing||!this.changeKey||!world.ownerSVGElement||typeof document==='undefined')return;this.textFacing=canvasMotionTextFacing(world);this.textFacing?.takeWarm();this.textFacing?.capturePrevious(world,cloneDisplayedCanvas(world));}
+ captureFacing(world:SVGGElement){if(!this.screenFacing||!this.changeKey||!world.ownerSVGElement||typeof document==='undefined')return;this.textFacing=canvasMotionTextFacing(world);this.textFacing?.takeWarm();this.textFacing?.capturePrevious(cloneDisplayedCanvas(world));}
  /** Read the currently displayed positions before clearing an interrupted move.
   * Called BEFORE typography so animated matrices never enter layout fitting. */
  prepare(world:SVGGElement){

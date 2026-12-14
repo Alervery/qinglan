@@ -46,7 +46,7 @@ export function assessSpecialist(f:ScoreFacts,a:ScoreAssessment<number|null>,cha
    const dayPillar=chart?.pillars[2],dayIndex=dayPillar?jiazi.indexOf(dayPillar):-1;
    const day=f.dayStem==='甲'&&dayIndex>=0?'戊己庚辛壬癸'[Math.floor(dayIndex/10)]:f.dayStem;
    const subject=chart?.palaces.find(p=>p.heaven===day||p.residentStem===day),target=chart?.palaces.find(p=>p.id===f.id);
-   if(!subject||!target){status='conditions';reason='尚未确定出行人所在宫，不能只凭去向宫分数推荐。';limit('travel-subject',reason,'费41—42页');}
+   if(!subject||!target){status='conditions';reason='还需确定出行人所在宫，才能比较出发地和目的地的条件。';limit('travel-subject',reason,'费41—42页');}
    else if(controls[target.element]===subject.element){status='conditions';reason='去向宫克出行人宫，先核对本人和去向的限制。';limit('travel-relation',reason,'费41—42页');}
    else if(target.element!==subject.element&&generates[target.element]!==subject.element){status='conditions';reason='尚未满足去向生助本人宫的条件，不按单宫高分推荐。';limit('travel-relation',reason,'费41—42页；本版仅启用已接入的生助路径');}
   }

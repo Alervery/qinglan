@@ -6,9 +6,19 @@
 
 
 
-/* Bindai banner: preserve the full wide composition and costume. */
-.intro img{width:100%;object-position:center center}@media(max-width:780px){.intro img{width:100%;object-position:65% center}}
-
-.intro img{object-position:center top}@media(max-width:780px){.intro img{object-position:65% top}}
+/* Size the 3:1 artwork by the banner height so wide screens keep the full portrait. */
+.intro img {
+ width: auto;
+ max-width: 100%;
+ object-position: right top;
+ mask-image: linear-gradient(to right, transparent, #000 35%);
+}
+@media (max-width: 780px) {
+ .intro img {
+  width: 100%;
+  object-position: 65% top;
+  mask-image: none;
+ }
+}
 
 .top-mobile-link{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:7px 10px;border:1px solid #d9e5dc;border-radius:6px;background:#fff;color:#4c7d68;font-size:12px;line-height:1.3}.top-mobile-link:hover{background:#edf5ef;border-color:#abc7b4;text-decoration:none}

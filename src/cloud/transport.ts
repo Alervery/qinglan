@@ -1,18 +1,22 @@
 export interface CloudEndpoint{url:string;token:string;}
-class RequestFailure extends Error{
+export class RequestFailure extends Error{
  constructor(message:string,public retryable=false){super(message);}
 }
 const readRoutes=new Set(['check','chart','analysis','score','timeline','day-charts','future','range','range-export','feedback-image']);
-const connectionErrors=new Map<string,string>(),listeners=new Set<()=>void>();
+const connectionErrors=new Map<string,Error>(),listeners=new Set<()=>void>();
 let issue='';
-function connectionResult(route:string,error?:string){
+function connectionResult(route:string,error?:Error){
  if(!readRoutes.has(route))return;
  if(error)connectionErrors.set(route,error);else connectionErrors.delete(route);
- const next=connectionErrors.size?[...connectionErrors.values()].at(-1)!:'';
+ const next=[...connectionErrors.values()].at(-1)?.message||'';
  if(issue!==next){issue=next;listeners.forEach(notify=>notify());}
 }
 export const subscribeCloudIssue=(notify:()=>void)=>{listeners.add(notify);return()=>{listeners.delete(notify);};};
 export const currentCloudIssue=()=>issue;
+export function retryableCloudIssue(route?:string){
+ const failure=route?connectionErrors.get(route):null;
+ return route?failure instanceof RequestFailure&&failure.retryable:[...connectionErrors.values()].some(e=>e instanceof RequestFailure&&e.retryable);
+}
 export function clearCloudIssue(){connectionErrors.clear();if(issue){issue='';listeners.forEach(notify=>notify());}}
 const cancelled=()=>new DOMException('已取消','AbortError');
 function pause(ms:number,signal?:AbortSignal){
@@ -69,6 +73,6 @@ export async function callCloud<T>(config:CloudEndpoint,route:string,data:unknow
   await pause(400,signal);
  }
  if(signal?.aborted)throw cancelled();
- connectionResult(route,failure.message);
+ connectionResult(route,failure);
  throw failure;
 }

@@ -1,16 +1,16 @@
-import {useCallback,useEffect,useRef,type RefObject} from 'react';
+import {useCallback,useLayoutEffect,useRef,type RefObject} from 'react';
 import {createHeadingFollower} from './compassHeading';
 import {suspendCanvasBackdrops} from './canvasCompositing';
 import {createCompassTextureCache} from './compassTextureCache';
 import {paintPhoneCompassLabels} from './phoneCompassLabelLayout';
 
-export function useCompassBearing(frame:RefObject<HTMLDivElement|null>,gesture:RefObject<boolean>){
+export function useCompassBearing(frame:RefObject<HTMLDivElement|null>,gesture:RefObject<boolean>,phoneReading:boolean){
  const follower=useRef<ReturnType<typeof createHeadingFollower>|null>(null);
  const restoreBackdrop=useRef<(()=>void)|null>(null);
  const restoreTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const texture=useRef<ReturnType<typeof createCompassTextureCache>|null>(null),activeHeading=useRef(false),upright=useRef(false);
  const phoneFacing=()=>frame.current?.closest('.canvas-workspace')?.getAttribute('data-phone-reading')==='true';
- const syncTexture=()=>{const visible=document.visibilityState!=='hidden',phone=phoneFacing();texture.current?.enable(activeHeading.current&&visible&&!upright.current&&phone,activeHeading.current&&visible&&upright.current&&phone);};
+ const syncTexture=()=>{const visible=document.visibilityState!=='hidden',phone=phoneFacing();texture.current?.enable(visible&&!upright.current&&phone,visible&&upright.current&&phone,activeHeading.current);};
  const stopBackdrop=()=>{if(restoreTimer.current!==null)clearTimeout(restoreTimer.current);restoreTimer.current=null;delete document.documentElement.dataset.compassMoving;restoreBackdrop.current?.();restoreBackdrop.current=null;texture.current?.moving(false);};
  if(!follower.current)follower.current=createHeadingFollower(bearing=>{
   const el=frame.current;if(!el)return;
@@ -34,7 +34,7 @@ export function useCompassBearing(frame:RefObject<HTMLDivElement|null>,gesture:R
    restoreTimer.current=setTimeout(stopBackdrop,450);
   }
  });
- useEffect(()=>{
+ useLayoutEffect(()=>{
   if(frame.current)texture.current=createCompassTextureCache(frame.current);
   syncTexture();
   const control=follower.current!,reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,6 +44,7 @@ export function useCompassBearing(frame:RefObject<HTMLDivElement|null>,gesture:R
   document.addEventListener('visibilitychange',visibility);window.addEventListener('qinglan-upright-mode',uprightMode);reduced.addEventListener('change',preference);
   return()=>{control.dispose();stopBackdrop();texture.current?.dispose();texture.current=null;document.removeEventListener('visibilitychange',visibility);window.removeEventListener('qinglan-upright-mode',uprightMode);reduced.removeEventListener('change',preference);};
  },[frame,gesture]);
+ useLayoutEffect(syncTexture,[phoneReading]);
  return useCallback((heading:number|null)=>{
   activeHeading.current=heading!==null;syncTexture();
   follower.current!.pause(document.visibilityState==='hidden'||gesture.current||upright.current);

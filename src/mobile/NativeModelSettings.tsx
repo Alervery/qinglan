@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
-import {getAiModelConfig,saveAiModelConfig,type AiSettings} from '../ai';
+import {getAiModelConfig,saveAiModelConfig} from '../ai/client';
+import type {AiSettings} from '../ai/types';
 import {isQinglanNative} from './nativeBridge';
 import './mobile.css';
 

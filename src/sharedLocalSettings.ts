@@ -9,9 +9,11 @@ export function backupBrowserSettings(storage:Storage){
  storage.setItem(migrationBackupKey,JSON.stringify({profile,settings,savedAt:new Date().toISOString()}));
 }
 export function hasProfileData(profile:PersonProfileData){return !!(profile.birthMonth||profile.birthDate||profile.birthTime||profile.gender||profile.surname||profile.birthCity||profile.currentCity||profile.birthPlace||profile.residencePlace);}
+import {isQinglanNative,nativeRequest} from './mobile/nativeBridge';
 export class SharedSettingsClient {
  constructor(private request:typeof fetch=(...args)=>fetch(...args),private browserOnly=false){}
  private async call(body?:unknown):Promise<SharedSettings>{
+  if(isQinglanNative())return nativeRequest<SharedSettings>(body?'localSettings.write':'localSettings.get',body as Record<string,unknown>|undefined,10000);
   if(this.browserOnly){
    const key='qinglan-cloud-device-settings-v1',record=JSON.parse(localStorage.getItem(key)||'null') as SharedSettings|null;
    const data:SharedSettings=record||{version:1,profile:null,settings:null},change=body as {operation:string;profile?:PersonProfileData;settings?:TimeSettings;section:SharedSection;revision:number;value:unknown}|undefined;

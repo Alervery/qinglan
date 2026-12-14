@@ -36,7 +36,8 @@ import org.json.JSONObject;
 public final class MainActivity extends Activity {
     static final String HOST="appassets.androidplatform.net";
     private static final String START_URL="https://"+HOST+"/index.html?view=mobile",WEB_STATE="qinglan.web.history",PAGE_URL="qinglan.web.url";
-    private static final int SUGGESTION_PICTURES=7104;
+    private static final int SUGGESTION_PICTURES=7104,CHART_FILE=7106;
+    final DocumentExport documents=new DocumentExport(this);
     private WebView web;
     private NativeBridge bridge;
     private HeadingSource heading;
@@ -53,13 +54,34 @@ public final class MainActivity extends Activity {
     private ConnectivityManager.NetworkCallback cloudNetworkCallback;
     private ConnectivityManager.NetworkCallback cloudPhysicalNetworks;
     private ValueCallback<Uri[]> pictureResult;
-    static JSONObject mapInput;
+    private JSONObject pendingMapInput;
     static MainActivity current;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         // A launcher tap resumes the existing task, including its native map.
         // It must not add another WebView and sensor owner above that task.
         if(!isTaskRoot()&&getIntent()!=null&&Intent.ACTION_MAIN.equals(getIntent().getAction())&&getIntent().hasCategory(Intent.CATEGORY_LAUNCHER)){finish();return;}
+        if(!UpgradeArchive.ready(this)){prepareUpgrade(state);return;}
+        initialize(state);
+    }
+    private void prepareUpgrade(Bundle state){
+        TextView note=new TextView(this);
+        note.setGravity(android.view.Gravity.CENTER);
+        note.setText("正在保存本机资料…");
+        setContentView(note);
+        new Thread(()->{
+            boolean saved=UpgradeArchive.ensure(getApplicationContext());
+            runOnUiThread(()->{
+                if(isDestroyed()||isFinishing())return;
+                if(saved){initialize(state);return;}
+                Button retry=new Button(this);
+                retry.setText("原资料仍保留。请检查手机存储空间，点此重新备份。");
+                retry.setOnClickListener(view->prepareUpgrade(state));
+                setContentView(retry);
+            });
+        },"qinglan-upgrade").start();
+    }
+    private void initialize(Bundle state){
         current=this;vault=new Vault(this);lastConfiguration=new Configuration(getResources().getConfiguration());
         if(BuildConfig.MEASUREMENT&&android.os.Build.VERSION.SDK_INT>=27){setShowWhenLocked(true);setTurnScreenOn(true);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);}
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
@@ -81,6 +103,7 @@ public final class MainActivity extends Activity {
             NetworkRequest physical=new NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN).build();
             try{cloudNetwork.registerNetworkCallback(physical,cloudPhysicalNetworks);}catch(SecurityException ignored){cloudPhysicalNetworks=null;}
         }
+        if(resumed){web.onResume();heading.resumed(true);}
         lifecycle("created restored="+(state!=null));
     }
     private String localUrl(String value){try{Uri uri=Uri.parse(value);if("https".equals(uri.getScheme())&&HOST.equals(uri.getHost()))return value;}catch(Exception ignored){}return START_URL;}
@@ -92,12 +115,23 @@ public final class MainActivity extends Activity {
         web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(false);
         web.getSettings().setMediaPlaybackRequiresUserGesture(true);web.getSettings().setSupportMultipleWindows(false);
         bridge=new NativeBridge(this,vault);web.addJavascriptInterface(bridge,"QinglanNative");
-        if(BuildConfig.CLOUD)web.setWebChromeClient(new WebChromeClient(){
+        web.setWebChromeClient(new WebChromeClient(){
             @Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> result,FileChooserParams params){
                 if(view!=web||!localPage||params.isCaptureEnabled())return false;
-                boolean images=false;
-                for(String type:params.getAcceptTypes())if(type!=null&&type.startsWith("image/"))images=true;
-                if(!images)return false;
+                boolean images=false,chart=false;
+                for(String type:params.getAcceptTypes())if(type!=null){
+                    images|=type.startsWith("image/");
+                    chart|=type.equals("application/json")||type.equals(".json");
+                }
+                if(chart){
+                    finishPictures(null);pictureResult=result;
+                    Intent picker=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json");
+                    picker.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    try{startActivityForResult(picker,CHART_FILE);}
+                    catch(android.content.ActivityNotFoundException error){finishPictures(null);}
+                    return true;
+                }
+                if(!BuildConfig.CLOUD||!images)return false;
                 finishPictures(null);pictureResult=result;
                 boolean multiple=params.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE;
                 if(android.os.Build.VERSION.SDK_INT>=33){
@@ -120,11 +154,10 @@ public final class MainActivity extends Activity {
                 if(path.startsWith("/api/"))return response("application/json","{\"error\":\"此手机接口需通过原生桥调用\"}".getBytes(StandardCharsets.UTF_8));
                 if(path.contains(".."))return response("text/plain",new byte[0]);
                 try {
+                    if(!path.endsWith("index.html"))return new WebResourceResponse(mime(path),null,getAssets().open("web"+path));
                     byte[] data=read(getAssets().open("web"+path));
-                    if(path.endsWith("index.html")) {
-                        String html=new String(data,StandardCharsets.UTF_8),prelude=new String(read(getAssets().open("native-bootstrap.js")),StandardCharsets.UTF_8);
-                        data=html.replace("<head>","<head><script>"+prelude+"</script>").getBytes(StandardCharsets.UTF_8);
-                    }
+                    String html=new String(data,StandardCharsets.UTF_8),prelude=new String(read(getAssets().open("native-bootstrap.js")),StandardCharsets.UTF_8);
+                    data=html.replace("<head>","<head><script>"+prelude+"</script>").getBytes(StandardCharsets.UTF_8);
                     return response(mime(path),data);
                 }catch(Exception error){return response("text/plain","本地页面资源缺失，请重新安装完整版本".getBytes(StandardCharsets.UTF_8));}
             }
@@ -172,11 +205,12 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
         super.onActivityResult(requestCode,resultCode,data);
-        if(requestCode!=SUGGESTION_PICTURES||pictureResult==null)return;
+        if(requestCode==DocumentExport.CREATE){documents.chosen(resultCode,data);return;}
+        if((requestCode!=SUGGESTION_PICTURES&&requestCode!=CHART_FILE)||pictureResult==null)return;
         if(resultCode!=RESULT_OK||data==null||!localPage||web==null){finishPictures(null);return;}
         LinkedHashSet<Uri> selected=new LinkedHashSet<>();
         addPicture(selected,data.getData());
-        ClipData clips=data.getClipData();
+        ClipData clips=requestCode==CHART_FILE?null:data.getClipData();
         if(clips!=null)for(int i=0;i<Math.min(clips.getItemCount(),4);i++)addPicture(selected,clips.getItemAt(i).getUri());
         finishPictures(selected.isEmpty()?null:selected.toArray(new Uri[0]));
     }
@@ -203,7 +237,18 @@ public final class MainActivity extends Activity {
     }
     void event(String name,JSONObject value){evaluate("window.dispatchEvent(new CustomEvent("+JSONObject.quote(name)+",{detail:"+value+"}))");}
     private void evaluate(String js){runOnUiThread(()->{if(web!=null && localPage)web.evaluateJavascript(js,null);});}
-    void openMap(JSONObject input){runOnUiThread(()->{mapInput=input;startActivity(new Intent(this,MapActivity.class));});}
+    JSONObject takeMapInput(){
+        JSONObject value=pendingMapInput;pendingMapInput=null;
+        return value==null?new JSONObject():value;
+    }
+    void openMap(JSONObject input){
+        runOnUiThread(()->{
+            if(isFinishing()||isDestroyed())return;
+            pendingMapInput=input;
+            try{startActivity(new Intent(this,MapActivity.class));}
+            catch(RuntimeException error){pendingMapInput=null;mapChanged(new JSONObject());}
+        });
+    }
     void updateMap(JSONObject input){runOnUiThread(()->{if(MapActivity.current!=null)MapActivity.current.updateSnapshot(input);});}
     void mapChanged(JSONObject value){event("qinglan-map-change",value);}
     void directionFeedback(boolean haptic,boolean sound){directionFeedback("gold","",haptic,sound);}
@@ -237,6 +282,6 @@ public final class MainActivity extends Activity {
         try{event("qinglan-native-configuration",new JSONObject().put("widthDp",configuration.screenWidthDp).put("heightDp",configuration.screenHeightDp).put("densityDpi",configuration.densityDpi));}catch(Exception ignored){}
     }
     @Override protected void onPause(){headingDelivery.reset();resumed=false;if(directionFeedback!=null)directionFeedback.resumed(false);if(heading!=null)heading.resumed(false);if(web!=null)web.onPause();super.onPause();}
-    @Override protected void onDestroy(){lifecycle("destroyed changingConfiguration="+isChangingConfigurations());if(cloudNetwork!=null&&cloudNetworkCallback!=null)cloudNetwork.unregisterNetworkCallback(cloudNetworkCallback);if(cloudNetwork!=null&&cloudPhysicalNetworks!=null)cloudNetwork.unregisterNetworkCallback(cloudPhysicalNetworks);finishPictures(null);if(current==this)current=null;if(directionFeedback!=null)directionFeedback.destroy();if(heading!=null)heading.destroy();if(bridge!=null)bridge.destroy();if(web!=null){disposeWebView(web);web=null;}super.onDestroy();}
+    @Override protected void onDestroy(){documents.close();lifecycle("destroyed changingConfiguration="+isChangingConfigurations());if(cloudNetwork!=null&&cloudNetworkCallback!=null)cloudNetwork.unregisterNetworkCallback(cloudNetworkCallback);if(cloudNetwork!=null&&cloudPhysicalNetworks!=null)cloudNetwork.unregisterNetworkCallback(cloudPhysicalNetworks);finishPictures(null);if(current==this)current=null;if(directionFeedback!=null)directionFeedback.destroy();if(heading!=null)heading.destroy();if(bridge!=null)bridge.destroy();if(web!=null){disposeWebView(web);web=null;}super.onDestroy();}
     @Override public void onBackPressed(){if(web!=null&&web.canGoBack())web.goBack();else super.onBackPressed();}
 }

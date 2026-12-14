@@ -2,9 +2,8 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowUpRight,BookOpen,ChevronRight,Search,X} from 'lucide-react';
 import {TermTeaching,teachingTerm,KnowledgeSources} from './TermTeaching';
 import type {Term} from './domain';
-import {libraryBooks as knowledgeBooks,libraryEntries as knowledgeEntries,getAllKnowledgeForTerm as getKnowledgeForTerm,knowledgeEntrySearchRank,type KnowledgeEntry} from './coreKnowledge';
+import {libraryBooks as knowledgeBooks,libraryEntries as knowledgeEntries,getAllKnowledgeForTerm as getKnowledgeForTerm,knowledgeMatcher,type KnowledgeEntry} from './coreKnowledge';
 import {rankSearchResults} from './searchMatching';
-import './knowledgeLibrary.css';
 import {PatternReadingPanel} from './PatternReadingPanel';
 
 type EvidenceFilter='all'|'verified'|'conflict'|'pending';
@@ -50,7 +49,8 @@ export function KnowledgeLibrary({initialEntryId,onOpenDictionary,onEntryChange}
  const [selectedId,setSelectedId]=useState(initialEntryId||knowledgeEntries[0]?.id||'');
  const reader=useRef<HTMLDivElement>(null);
  const shouldFocus=useRef(false);
- const results=useMemo(()=>rankSearchResults(knowledgeEntries,entry=>(book==='all'||entry.bookId===book)&&(kind==='all'||entry.kind===kind)&&(status==='all'||evidenceGroup(entry)===status)?knowledgeEntrySearchRank(entry,query):null),[query,book,kind,status]);
+ const matches=useMemo(()=>knowledgeMatcher(query),[query]);
+ const results=useMemo(()=>rankSearchResults(knowledgeEntries,entry=>(book==='all'||entry.bookId===book)&&(kind==='all'||entry.kind===kind)&&(status==='all'||evidenceGroup(entry)===status)?matches(entry):null),[matches,book,kind,status]);
  const selected=results.find(entry=>entry.id===selectedId)||results[0];
  useEffect(()=>{if(initialEntryId&&initialEntryId!==selectedId&&knowledgeEntries.some(entry=>entry.id===initialEntryId)){setSelectedId(initialEntryId);setQuery('');setBook('all');setKind('all');setStatus('all');}},[initialEntryId]);
  useEffect(()=>{if(shouldFocus.current){reader.current?.focus({preventScroll:true});reader.current?.scrollIntoView({block:'start',behavior:'instant'});shouldFocus.current=false;}},[selectedId]);

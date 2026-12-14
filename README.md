@@ -18,7 +18,7 @@ Qinglan brings multi-ring palace charts, time/location conventions, terminology,
 
 <p align="center"><img src="docs/images/mobile.jpg" width="300" alt="Responsive browser preview of the mobile layout" /></p>
 
-These are real browser renders of the public source. The phone image is a narrow-screen responsive preview, not verification of device frame rate, orientation sensors, or map services. Beijing and the current date/time shown are public defaults, not personal records.
+These browser screenshots show the public edition at desktop and phone widths. They use Beijing and a fixed example time.
 
 ## Download and first use
 
@@ -26,15 +26,23 @@ Choose a file from [Releases](https://github.com/Alervery/qinglan/releases/lates
 
 | File | Environment | How to use |
 | --- | --- | --- |
-| `qinglan-v0.3.0-windows-x64.zip` | Windows 10/11 x64 | Extract the complete folder and run `青岚公开版.exe`; do not copy only the EXE |
-| `qinglan-v0.3.0-android.apk` | Android 8+ with a working WebView | Install and open; no computer or author cloud is needed |
+| `qinglan-v0.4.0-windows-x64.zip` | Windows 10/11 x64 | Extract the complete folder and run `青岚公开版.exe`; do not copy only the EXE |
+| `qinglan-v0.4.0-android.apk` | Android 8+ with a working WebView | Install and open; no computer or author cloud is needed |
 | GitHub Source code | Node.js / JDK / Android tools | Build as described below; no prebuilt macOS/Linux package is provided in this release |
 
 PC opens a workbench and transparent chart overlay. The tray menu can restore the workbench, hide the overlay, or exit. The overlay projects the current chart only. It starts locked and click-through. After unlocking in the workbench, only its central palace handles dragging and scaling; outer rings remain click-through. The PC local service binds to `127.0.0.1:18524`, not a public cloud endpoint.
 
 Start with **Chart setup** (`起局设置`) and check time, day-boundary conventions, and location. The public location list contains approximate demo points for Beijing, Shanghai, and Guangzhou only. The original national dataset with mixed sources is not distributed. Birth/residence fields start empty and are not required to study charts. Existing public-edition settings are not overwritten by the default template.
 
-On mobile, the top navigation opens the compass, nine-palace view, and settings. The bottom bar selects a topic, expands analysis, or opens **Ask Qinglan** (`问青岚`). Orientation sensors require device support; browser previews do not verify a real device compass. Current application labels are Chinese; these translated names identify the controls.
+On mobile, the top navigation opens the compass, nine palaces, calendar, map panel and settings. The bottom bar selects a topic, expands analysis, or opens **Ask Qinglan** (`问青岚`). Orientation sensors require device support; browser previews do not verify a real device compass. Current application labels are Chinese; these translated names identify the controls.
+
+### Open the calendar
+
+Choose **日历** at the top of the phone screen or **日历择时** in the PC sidebar. Each date shows its Chinese lunar label or solar term. The mobile view starts on today when viewing the current month. Select a date, then choose a time window to inspect all nine palaces and the time basis. Returning to the compass preserves its scale and position.
+
+You can browse months and time windows offline. With your own API configured, pick a topic and request a day or month analysis. Each completed day is saved as the analysis runs. Leaving the calendar stops the job and you can resume it later. Dots mark topics with recommendations. A star marks a monthly first choice. Each installation uses its own settings and results.
+
+<p align="center"><img src="docs/images/calendar.jpg" width="300" alt="Mobile calendar showing lunar labels and solar terms" /></p>
 
 ### Configure your own AI
 

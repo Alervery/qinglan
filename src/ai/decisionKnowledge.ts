@@ -1,5 +1,5 @@
 /** Author-scoped decision evidence. Encyclopedia explanations are deliberately excluded. */
-import {libraryEntries,libraryBooks,type KnowledgeEntry} from '../coreKnowledge';
+import {libraryEntries,libraryBooks,knowledgeById,type KnowledgeEntry} from '../coreKnowledge';
 import {termIdentities} from '../knowledgeBase/identity';
 import {normalizeSearchText} from '../searchMatching';
 import type {AiSource} from './types';
@@ -12,7 +12,14 @@ function searchable(entry:KnowledgeEntry){return normalize([entry.title,entry.su
 let documentIndex:ReturnType<typeof buildDocumentIndex>|undefined;
 const buildDocumentIndex=()=>libraryEntries.map(entry=>({entry,text:searchable(entry),title:normalize(entry.title)}));
 const documents=()=>documentIndex??=buildDocumentIndex();
-function wordsFor(query:string){const n=normalize(query),parts=new Set(query.split(/[\s,，。；;、：:?!？！/]+/).map(normalize).filter(Boolean));for(const row of topics)if(row.some(w=>n.includes(normalize(w))))row.forEach(w=>parts.add(normalize(w)));for(const t of termIdentities)for(const w of [t.name,...t.aliases])if(w.length>1&&n.includes(normalize(w)))parts.add(normalize(w));return [...parts].filter(w=>w.length>1);}
+const topicKeys=topics.map(group=>group.map(normalize));
+const identityKeys=[...new Set(termIdentities.flatMap(t=>[t.name,...t.aliases]).filter(w=>w.length>1).map(normalize))];
+function wordsFor(query:string,n:string){
+ const parts=new Set(query.split(/[\s,，。；;、：:?!？！/]+/).map(normalize).filter(Boolean));
+ for(const group of topicKeys)if(group.some(word=>n.includes(word)))group.forEach(word=>parts.add(word));
+ for(const word of identityKeys)if(n.includes(word))parts.add(word);
+ return [...parts].filter(w=>w.length>1);
+}
 export function aiKnowledgeCard(entry:KnowledgeEntry){
  const common={id:entry.id,title:entry.title,author:entry.author,bookId:entry.bookId,bookTitle:libraryBooks.find(x=>x.id===entry.bookId)?.title,status:entry.status,location:location(entry),school:entry.school};
  if(!verified(entry))return {...common,available:false,notice:'尚未核清，只提供目录，不用它作为断盘依据。'};
@@ -21,10 +28,10 @@ export function aiKnowledgeCard(entry:KnowledgeEntry){
   excerpt:entry.originalExcerpt,body:entry.body||'',sources:entry.sources};
 }
 export function searchAiKnowledge(query:string,options:{limit?:number;offset?:number;bookId?:string}={}){
- const words=wordsFor(query),n=normalize(query),limit=Math.max(1,Math.min(16,options.limit||8)),offset=Math.max(0,options.offset||0);
+ const n=normalize(query),words=wordsFor(query,n),limit=Math.max(1,Math.min(16,options.limit||8)),offset=Math.max(0,options.offset||0);
  const found=documents().filter(x=>!options.bookId||x.entry.bookId===options.bookId).map(x=>({entry:x.entry,score:words.reduce((v,w)=>v+(x.title.includes(w)?20:x.text.includes(w)?2:0),0)+(n&&x.title===n?100:0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||Number(verified(b.entry))-Number(verified(a.entry))||a.entry.id.localeCompare(b.entry.id));
  return {query,total:found.length,offset,nextOffset:offset+limit<found.length?offset+limit:null,entries:found.slice(offset,offset+limit).map(x=>aiKnowledgeCard(x.entry))};
 }
-export function readAiKnowledge(ids:string[]){return ids.map(id=>{const entry=libraryEntries.find(x=>x.id===id);return entry?aiKnowledgeCard(entry):{id,available:false,notice:'没有这个资料编号，请重新检索。'};});}
-export function aiSourceFor(id:string):AiSource|null{const entry=libraryEntries.find(x=>x.id===id&&verified(x));return entry?{id,title:entry.title,author:entry.author,location:location(entry),excerpt:entry.originalExcerpt}:null;}
-export const aiKnowledgeVersion='qinglan-knowledge-complete-cards-20261028';
+export function readAiKnowledge(ids:string[]){return ids.map(id=>{const entry=knowledgeById.get(id);return entry?aiKnowledgeCard(entry):{id,available:false,notice:'没有这个资料编号，请重新检索。'};});}
+export function aiSourceFor(id:string):AiSource|null{const entry=knowledgeById.get(id);return entry&&verified(entry)?{id,title:entry.title,author:entry.author,location:location(entry),excerpt:entry.originalExcerpt}:null;}
+export {aiKnowledgeVersion} from './knowledgeVersion';

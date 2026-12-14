@@ -25,6 +25,11 @@ const corpus=data as unknown as {
 const unique=(values:string[])=>[...new Set(values.filter(Boolean))];
 const sectionNames:Record<keyof EditorialFields,string>={origin:'名称与背景',meaning:'认识这个词',properties:'性质与特点',significance:'在奇门中的意义',traditionalUses:'传统用途',examples:'举例理解',cautions:'适用条件与容易混淆的地方',evidenceRefs:'资料'};
 const cache=new Map<string,EncyclopediaArticle>();
+const byName=new Map<string,EditorialArticle|null>();
+for(const entry of Object.values(corpus.articles)){
+ byName.set(entry.name,byName.has(entry.name)?null:entry);
+}
+const normalizedContent=new WeakMap<EncyclopediaArticle,string>();
 function resolveArticle(raw:EditorialArticle):EncyclopediaArticle {
  const cached=cache.get(raw.termId);if(cached)return cached;
  const family=raw.familyId?corpus.families[raw.familyId]:undefined;
@@ -49,16 +54,24 @@ function resolveArticle(raw:EditorialArticle):EncyclopediaArticle {
 export function getEncyclopedia(term:Pick<Term,'id'|'name'|'system'>|string):EncyclopediaArticle|null {
  if(typeof term!=='string')return corpus.articles[term.id]?resolveArticle(corpus.articles[term.id]):null;
  if(corpus.articles[term])return resolveArticle(corpus.articles[term]);
- const matches=Object.values(corpus.articles).filter(article=>article.name===term);
- return matches.length===1?resolveArticle(matches[0]):null;
+ const match=byName.get(term);
+ return match?resolveArticle(match):null;
 }
 
-export function encyclopediaMatches(term:Pick<Term,'id'|'name'|'system'>|string,query:string):boolean {
- const article=getEncyclopedia(term);if(!article)return false;
- const needle=normalizeSearchText(query).trim();if(!needle)return true;
- const text=normalizeSearchText([article.name,article.system,article.brief,...article.sections.flatMap(section=>[section.text||'',...(section.items||[])])].join('\n'));
- return needle.split(/\s+/).every(part=>text.includes(part));
+export function encyclopediaMatcher(query:string){
+ const needle=normalizeSearchText(query);
+ return (term:Pick<Term,'id'|'name'|'system'>|string):boolean=>{
+  const article=getEncyclopedia(term);if(!article)return false;
+  if(!needle)return true;
+  let text=normalizedContent.get(article);
+  if(text===undefined){
+   text=normalizeSearchText([article.name,article.system,article.brief,...article.sections.flatMap(section=>[section.text||'',...(section.items||[])])].join('\n'));
+   normalizedContent.set(article,text);
+  }
+  return text.includes(needle);
+ };
 }
+export function encyclopediaMatches(term:Pick<Term,'id'|'name'|'system'>|string,query:string){return encyclopediaMatcher(query)(term);}
 
 export const encyclopediaTermIds=Object.keys(corpus.articles);
 /** Read a stored brief without expanding/caching the entire article. */

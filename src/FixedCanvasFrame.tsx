@@ -17,7 +17,7 @@ export function FixedRingFrame({id,ring,inner,outer,shape,scale,palette}:{ring?:
  const ink=palette==='celestial'?'#A88C56':defaultInk,paper=palette==='celestial'?'#F7F3E8':defaultPaper;
  const zoom=safeScale(scale),gap=Math.min(2.8/zoom,(outer-inner)*.16);
  const terms=ring?.name==='二十四节气 · 一气统三',parts=terms||ring?.system?24:ring?.cells.length||8;
- const dividers=Array.from({length:parts},(_,i)=>({angle:(i-.5-(terms?1:0))*Math.PI*2/parts,start:inner,end:outer,major:parts===8||i%3===0})).filter((_,i)=>ring?.name!=='四季'||ring.cells[i]!==ring.cells[(i-1+parts)%parts]);
+ const dividers=Array.from({length:parts},(_,i)=>({angle:(i-.5-(terms?1:0))*Math.PI*2/parts,start:inner,end:outer,major:parts===8||(terms?i%3===0:i%3===2)})).filter((_,i)=>ring?.name!=='四季'||ring.cells[i]!==ring.cells[(i-1+parts)%parts]);
  if(terms)for(let i=0;i<72;i++)if(i%3)dividers.push({angle:(i-4.5)*Math.PI/36,start:inner+38,end:(inner+outer)/2,major:false});
  return <g data-fixed-frame="ring" data-fixed-ring={id} pointerEvents="none" fill="none" aria-hidden="true">
   <g data-fixed-cell-dividers>{dividers.map(({angle,start,end,major},i)=>{

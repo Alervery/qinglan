@@ -39,3 +39,22 @@
 .timing-analysis-topic{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px;font-size:12px}.timing-analysis-topic select{border:1px solid var(--timing-line);border-radius:5px;padding:5px 8px;color:var(--timing-ink);background:#fffef9}.timing-analysis-topic small{font-size:11px;color:#85907d}
 @media(max-width:1200px){.timing-topics button{padding:8px 10px}.timing-topic-legend{padding:0 14px 14px;gap:7px 12px}}
 @media(max-width:600px){.timing-topics{flex-wrap:wrap}.timing-topics button{padding:8px 4px;font-size:11px;gap:3px}.timing-topics button[data-topic]:before{width:5px;height:5px}.timing-layout[data-all=true] .timing-date-picks .timing-pick{display:flex;padding:4px 2px;gap:0}.timing-layout[data-all=true] .timing-date-picks .timing-pick small{font-size:8px}.timing-layout[data-all=true] .timing-date-picks .timing-pick-topic{font-size:9px}.timing-topic-legend small{display:none}.timing-topic-legend{gap:7px 12px;padding:0 12px 12px}}
+
+.timing-pick strong.timing-pick-clock {
+ display: flex;
+ flex-wrap: wrap;
+ max-width: 100%;
+ align-items: baseline;
+}
+.timing-pick-clock > span {
+ font-size: .92em;
+ white-space: nowrap;
+}
+@media (max-width: 600px) {
+ .timing-pick strong.timing-pick-clock {
+  white-space: normal;
+  overflow-wrap: anywhere;
+ }
+}
+
+.timing-week-group>summary{display:none}

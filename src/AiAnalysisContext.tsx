@@ -30,7 +30,7 @@ export function useCurrentAiReport(chart:Chart){const state=useAiAnalysis();retu
 export function AnalysisSourceSwitch({compact=false}:{compact?:boolean}){
  const {source,setSource}=useAiAnalysis();
  return <div className="analysis-source-switch" role="group" aria-label="结果来源" data-source={source}>
-  <button type="button" aria-pressed={source==='local'} onClick={()=>setSource('local')}>{source==='ai'?'切回机械':'机械'}</button>
+  <button type="button" aria-pressed={source==='local'} onClick={()=>setSource('local')}>{source==='ai'?'切回本地分析':'本地分析'}</button>
   <button type="button" aria-pressed={source==='ai'} onClick={()=>setSource('ai')}>{compact?'AI':'AI 解读'}</button>
  </div>;
 }

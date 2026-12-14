@@ -4,13 +4,18 @@ import android.webkit.JavascriptInterface;
 import java.time.Instant;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
 import org.json.JSONObject;
 
 final class NativeBridge {
     private final MainActivity activity;
     private final Vault vault;
     private final ModelClient models;
-    private final ExecutorService executor=Executors.newFixedThreadPool(2);
+    private final ExecutorService control=Executors.newSingleThreadExecutor();
+    private final ExecutorService inference=new ThreadPoolExecutor(2,2,0,TimeUnit.SECONDS,new ArrayBlockingQueue<>(6));
     NativeBridge(MainActivity activity,Vault vault) { this.activity=activity; this.vault=vault; models=new ModelClient(vault); }
     @JavascriptInterface public void postMessage(String raw) {
         String id;
@@ -21,6 +26,7 @@ final class NativeBridge {
         JSONObject immediateArgs=request.optJSONObject("args");
         // Cancellation cannot wait behind two long-running model calls.
         if(request.optString("method").equals("infer.cancel")){activity.reply(requestId,models.cancel(immediateArgs==null?"":immediateArgs.optString("requestId")),null);return;}
+        if(request.optString("method").equals("document.create")){activity.documents.create(requestId,immediateArgs);return;}
         if(request.optString("method").equals("notifications.requestPermission")){activity.requestNotebookNotificationPermission(requestId);return;}
         // Foreground feedback must not queue behind long model requests.
         if(request.optString("method").equals("direction.feedback")||request.optString("method").equals("direction.feedback.stop")){
@@ -31,16 +37,24 @@ final class NativeBridge {
             }catch(Exception error){activity.reply(requestId,null,"方向提示未能播放");}
             return;
         }
-        if(request.optString("method").equals("infer"))models.prepare(requestId,immediateArgs==null?"":immediateArgs.optString("analysisScope"));
-        executor.execute(()->{
+        boolean infer=request.optString("method").equals("infer");
+        if(infer)models.prepare(requestId,immediateArgs==null?"":immediateArgs.optString("analysisScope"));
+        try{(infer?inference:control).execute(()->{
             try {
                 String method=request.getString("method"); JSONObject args=request.optJSONObject("args"); if(args==null) args=new JSONObject();
                 Object result;
                 switch(method) {
-                    case "infer": result=models.infer(args.optString("prompt",""),args.optString("analysisScope"),requestId,args,event->activity.progress(requestId,event));break;
+                    case "infer": {
+                        ProgressBatch batch=new ProgressBatch(event->activity.progress(requestId,event),android.os.SystemClock::elapsedRealtime);
+                        try{result=models.infer(args.optString("prompt",""),args.optString("analysisScope"),requestId,args,batch);}
+                        finally{batch.flush();}
+                        break;
+                    }
                     case "modelSettings.get": result=models.settings();break;
                     case "modelSettings.save": result=models.save(args);break;
-                    case "status": result=new JSONObject().put("ready",models.settings().optBoolean("hasKey")).put("model",models.settings().optString("model")).put("requestedRefreshRate",activity.requestedRefreshRate());break;
+                    case "status": JSONObject status=models.settings();result=new JSONObject().put("ready",status.optBoolean("hasKey")).put("model",status.optString("model")).put("requestedRefreshRate",activity.requestedRefreshRate());break;
+                    case "document.append": case "document.finish": case "document.cancel":
+                        result=activity.documents.accept(method,args);break;
                     case "localSettings.get": result=sharedSettings(null);break;
                     case "localSettings.write": result=sharedSettings(args);break;
                     case "cloudSettings.get":
@@ -67,7 +81,10 @@ final class NativeBridge {
                 }
                 activity.reply(requestId,result,null);
             }catch(Exception error){activity.reply(requestId,null,error.getMessage()==null?"手机操作未完成":error.getMessage());}
-        });
+        });}catch(RejectedExecutionException error){
+            if(infer)models.discard(requestId);
+            activity.reply(requestId,null,"当前请求较多，请稍后重试");
+        }
     }
     private JSONObject mapSettings(JSONObject args,boolean save)throws Exception{
         String provider=MapProviders.normalize(args.optString("provider",vault.get("mapProvider",MapProviders.BAIDU)));
@@ -79,7 +96,10 @@ final class NativeBridge {
         if(args==null) return state;
         String operation=args.optString("operation");
         if(operation.equals("bootstrap")) {
-            for(String section:new String[]{"profile","settings"}) if(state.isNull(section) && args.optJSONObject(section)!=null) state.put(section,new JSONObject().put("revision",1).put("updatedAt",Instant.now().toString()).put("value",args.getJSONObject(section)));
+            boolean changed=false;
+            for(String section:new String[]{"profile","settings"}) if(state.isNull(section) && args.optJSONObject(section)!=null){changed=true;state.put(section,new JSONObject().put("revision",1).put("updatedAt",Instant.now().toString()).put("value",args.getJSONObject(section)));
+            }
+            if(!changed)return state;
         } else if(operation.equals("save") || operation.equals("clearProfile")) {
             String section=operation.equals("clearProfile")?"profile":args.optString("section"); if(!section.equals("profile")&&!section.equals("settings"))throw new IllegalArgumentException("资料分类不正确");
             JSONObject existing=state.optJSONObject(section); int revision=existing==null?0:existing.optInt("revision");
@@ -91,5 +111,5 @@ final class NativeBridge {
         } else throw new IllegalArgumentException("资料操作不正确");
         vault.put("sharedSettings",state.toString());return state;
     }
-    void destroy(){models.cancelAll();executor.shutdownNow();}
+    void destroy(){models.cancelAll();inference.shutdownNow();control.shutdownNow();}
 }

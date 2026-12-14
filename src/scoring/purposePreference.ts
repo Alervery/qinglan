@@ -1,64 +1,79 @@
+import {useCanvasPreferences} from '../canvasPreferences';
 import {useSyncExternalStore} from 'react';
 import {purposeProfiles,detailsFor,type PurposeId,type PurposeVariant} from './purposes.mjs';
 export const purposePreferenceKey='qinglan-local-purpose-v1';
 export const purposeDetailPreferenceKey='qinglan-local-wealth-detail-v1';
 const changed='qinglan-local-purpose-change';
-try{if(localStorage.getItem('qinglan-default-wealth-20261030')!=='1'){localStorage.setItem(purposePreferenceKey,'wealth');localStorage.setItem(purposeDetailPreferenceKey,'general');localStorage.setItem('qinglan-ai-purpose-v1',JSON.stringify({purpose:'wealth',variant:'general'}));localStorage.setItem('qinglan-qfdk-purpose-v1','财运');localStorage.setItem('qinglan-default-wealth-20261030','1');}}catch{}
-let fallback:PurposeId='wealth';
-let unsaved:PurposeId|null=null;
-let detailFallback:PurposeVariant='general',unsavedDetail:PurposeVariant|null=null;
-const validDetail=(v:unknown,purpose:PurposeId='wealth'):v is PurposeVariant=>detailsFor(purpose).some(d=>d.id===v);
-const detailMemory=new Map<PurposeId,PurposeVariant>();
-const unsavedDetails=new Map<PurposeId,PurposeVariant>();
-const detailKey=(p:PurposeId)=>p==='wealth'?purposeDetailPreferenceKey:'qinglan-local-detail-v23-'+p;
+// Defaults are read-time fallbacks. Storage may contain a valid pre-migration category.
+const detailKey=(purpose:PurposeId)=>purpose==='wealth'?purposeDetailPreferenceKey:'qinglan-local-detail-v23-'+purpose;
 const valid=(value:unknown):value is PurposeId=>purposeProfiles.some(p=>p.id===value);
-export function readLocalPurpose():PurposeId{
- if(unsaved)return unsaved;
- try{const value=localStorage.getItem(purposePreferenceKey);return value==='debt'?'wealth':valid(value)?value:fallback;}catch{return fallback;}
+const validDetail=(v:unknown,p:PurposeId):v is PurposeVariant=>detailsFor(p).some(d=>d.id===v);
+const unsaved=new Map<string,string>();
+function read(key:string){
+ if(unsaved.has(key))return unsaved.get(key);
+ try{return localStorage.getItem(key);}catch{return null;}
 }
-export function setLocalPurpose(value:PurposeId){
- if(!valid(value))return;
- if(value==='debt'){setLocalDetail('wealth','debt');value='wealth';}
- fallback=value;
- try{localStorage.setItem(purposePreferenceKey,value);unsaved=null;}catch{unsaved=value;}
- window.dispatchEvent(new Event(changed));
+function write(key:string,value:string){
+ try{localStorage.setItem(key,value);unsaved.delete(key);return true;}
+ catch{unsaved.set(key,value);return false;}
+}
+export function readLocalPurpose():PurposeId{
+ const value=read(purposePreferenceKey);
+ return value!=='debt'&&valid(value)?value:'wealth';
 }
 export function readLocalDetail(purpose:PurposeId=readLocalPurpose()):PurposeVariant{
- if(purpose!=='wealth'){
-  if(unsavedDetails.has(purpose))return unsavedDetails.get(purpose)!;
-  try{const v=localStorage.getItem(detailKey(purpose));return validDetail(v,purpose)?v:detailMemory.get(purpose)||'general';}catch{return detailMemory.get(purpose)||'general';}
- }
- if(unsavedDetail)return unsavedDetail;
- try{const v=localStorage.getItem(purposeDetailPreferenceKey);if(validDetail(v))return v;if(localStorage.getItem(purposePreferenceKey)==='debt')return 'debt';return detailFallback;}catch{return detailFallback;}
+ const value=read(detailKey(purpose));
+ if(purpose==='wealth'&&read(purposePreferenceKey)==='debt')return 'debt';
+ return validDetail(value,purpose)?value:'general';
+}
+function publish(){window.dispatchEvent(new Event(changed));}
+export function setLocalPurpose(purpose:PurposeId){
+ if(purpose==='debt')return setLocalRoute('wealth','debt');
+ if(!valid(purpose))return;
+ if(read(purposePreferenceKey)==='debt')write(purposeDetailPreferenceKey,'debt');
+ write(purposePreferenceKey,purpose);
+ publish();
 }
 export function setLocalDetail(purpose:PurposeId,value:PurposeVariant){
  if(!validDetail(value,purpose))return;
- if(purpose!=='wealth'){
-  detailMemory.set(purpose,value);
-  try{localStorage.setItem(detailKey(purpose),value);unsavedDetails.delete(purpose);}catch{unsavedDetails.set(purpose,value);}
-  window.dispatchEvent(new Event(changed));return;
- }
- detailFallback=value;
- try{localStorage.setItem(purposeDetailPreferenceKey,value);unsavedDetail=null;}catch{unsavedDetail=value;}
- window.dispatchEvent(new Event(changed));
+ if(purpose==='wealth'&&read(purposePreferenceKey)==='debt')return setLocalRoute(purpose,value);
+ write(detailKey(purpose),value);
+ publish();
 }
-/** Category changes can select a detail belonging to another scoring purpose. */
 export function setLocalRoute(purpose:PurposeId,variant:PurposeVariant){
  if(purpose==='debt'){purpose='wealth';variant='debt';}
  if(!valid(purpose)||!validDetail(variant,purpose))return;
- fallback=purpose;
- try{localStorage.setItem(purposePreferenceKey,purpose);unsaved=null;}catch{unsaved=purpose;}
- if(purpose==='wealth'){
-  detailFallback=variant;try{localStorage.setItem(purposeDetailPreferenceKey,variant);unsavedDetail=null;}catch{unsavedDetail=variant;}
- }else{
-  detailMemory.set(purpose,variant);try{localStorage.setItem(detailKey(purpose),variant);unsavedDetails.delete(purpose);}catch{unsavedDetails.set(purpose,variant);}
- }
- window.dispatchEvent(new Event(changed));
+ // Never persist a new category paired with a stale detail on a failed write.
+ if(write(detailKey(purpose),variant))write(purposePreferenceKey,purpose);
+ else unsaved.set(purposePreferenceKey,purpose);
+ publish();
 }
 function subscribe(notify:()=>void){
- const storage=(e:StorageEvent)=>{if(e.key===purposePreferenceKey||e.key===null){fallback='wealth';unsaved=null;}if(e.key===purposeDetailPreferenceKey||e.key===null){detailFallback='general';unsavedDetail=null;}if(e.key?.startsWith('qinglan-local-detail-v23-')||e.key===null){detailMemory.clear();unsavedDetails.clear();}if(e.key===purposePreferenceKey||e.key===purposeDetailPreferenceKey||e.key?.startsWith('qinglan-local-detail-v23-')||e.key===null)notify();};
+ const storage=(event:StorageEvent)=>{
+  const key=event.key;
+  if(key===null)unsaved.clear();
+  else if(key===purposePreferenceKey||key===purposeDetailPreferenceKey||key.startsWith('qinglan-local-detail-v23-'))unsaved.delete(key);
+  else return;
+  notify();
+ };
  window.addEventListener(changed,notify);window.addEventListener('storage',storage);
  return()=>{window.removeEventListener(changed,notify);window.removeEventListener('storage',storage);};
 }
-export function useLocalPurpose(){return [useSyncExternalStore(subscribe,readLocalPurpose,()=> 'wealth' as PurposeId),setLocalPurpose] as const;}
-export function useLocalPurposeDetail(purpose:PurposeId){return [useSyncExternalStore(subscribe,()=>readLocalDetail(purpose),()=> 'general' as PurposeVariant),(v:PurposeVariant)=>setLocalDetail(purpose,v)] as const;}
+export function useLocalPurpose(){
+ const source=useCanvasPreferences();
+ const readPurpose=()=>{
+  if(!source.readOnly)return readLocalPurpose();
+  const value=source.getItem(purposePreferenceKey);
+  return value!=='debt'&&valid(value)?value:'wealth';
+ };
+ return [useSyncExternalStore(subscribe,readPurpose,()=> 'wealth' as PurposeId),setLocalPurpose] as const;
+}
+export function useLocalPurposeDetail(purpose:PurposeId){
+ const source=useCanvasPreferences();
+ const readDetail=()=>{
+  if(!source.readOnly)return readLocalDetail(purpose);
+  if(source.getItem(purposePreferenceKey)==='debt'&&purpose==='wealth')return 'debt';
+  const value=source.getItem(detailKey(purpose));return validDetail(value,purpose)?value:'general';
+ };
+ return [useSyncExternalStore(subscribe,readDetail,()=> 'general' as PurposeVariant),(v:PurposeVariant)=>setLocalDetail(purpose,v)] as const;
+}

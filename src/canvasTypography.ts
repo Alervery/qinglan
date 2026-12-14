@@ -55,7 +55,7 @@ export function packedLabelPositions(boxes:LabelBox[],columns:number,gap=12){
  const widths=Array.from({length:cols},(_,c)=>Math.max(...boxes.filter((_,i)=>i%cols===c).map(b=>b.width)));
  const heights=Array.from({length:rows},(_,r)=>Math.max(...boxes.slice(r*cols,(r+1)*cols).map(b=>b.height)));
  const width=widths.reduce((a,b)=>a+b,0)+gap*(cols-1),height=heights.reduce((a,b)=>a+b,0)+gap*(rows-1);
- return boxes.map((b,i)=>{const c=i%cols,r=Math.floor(i/cols);return {x:-width/2+widths.slice(0,c).reduce((a,b)=>a+b,0)+gap*c+widths[c]/2,y:-height/2+heights.slice(0,r).reduce((a,b)=>a+b,0)+gap*r+heights[r]/2};});
+ return boxes.map((_,i)=>{const c=i%cols,r=Math.floor(i/cols);return {x:-width/2+widths.slice(0,c).reduce((a,b)=>a+b,0)+gap*c+widths[c]/2,y:-height/2+heights.slice(0,r).reduce((a,b)=>a+b,0)+gap*r+heights[r]/2};});
 }
 
 export function normalizedCellSlot(angle:number,parts:number,offset=0){return (Math.round((angle-offset)*parts/(2*Math.PI))%parts+parts)%parts;}
@@ -152,7 +152,7 @@ function packingGeometry(g:PalaceGeometry){
  return result;
 }
 function computePackedLabels(g:PalaceGeometry,main:LabelBox|null,labels:PalaceLabel[],font:number,iconFont:number,orderedLayout:boolean,pinCorners:boolean):PackedLabels{
- const {center,c,s,thickness,gap,half,candidates,ordered}=packingGeometry(g);
+ const {center,c,s,gap,half,candidates,ordered}=packingGeometry(g);
  const sector=sectorContains(g.angle,half-.004,true);
  const contains=(box:LabelBox)=>labelBoxPoints({x:box.x-box.width/2-gap/2,y:box.y-box.height/2-gap/2,width:box.width+gap,height:box.height+gap}).every(p=>{
   const x=center.x+p.x*c-p.y*s,y=center.y+p.x*s+p.y*c,r=radialDistance(x,y,g.shape);
@@ -284,7 +284,7 @@ export function prepareCanvasLabelLayout(world:SVGGElement,design:CanvasDesign,b
  for(const p of plans){if(!p.main.length)continue;const key=p.group.ring+':'+(p.group.mini?p.group.parts:'main');ringFonts.set(key,Math.min(ringFonts.get(key)??Infinity,p.capacity));}
  const fitRing=(id:string)=>{
  for(const el of empty)if(el.closest('[data-ring-id]')?.getAttribute('data-ring-id')===id){el.style.transform='';delete el.dataset.labelHull;delete el.dataset.labelCenter;}
- for(const {group,main,aux,geometry,frame,em} of plans){
+ for(const {group,main,aux,geometry,em} of plans){
   if(design.rings[group.ring].id!==id)continue;
   for(const entry of group.entries){delete entry.el.dataset.labelHull;delete entry.el.dataset.labelCenter;}
   const nameFont=ringFonts.get(group.ring+':'+(group.mini?group.parts:'main'))??(group.outer-group.inner)*.3;
@@ -298,7 +298,7 @@ export function prepareCanvasLabelLayout(world:SVGGElement,design:CanvasDesign,b
   // anchor rule to the established non-radial layouts.
   if(!radial){
    const previous=packPalaceLabels(geometry,main[0]?{x:0,y:0,width:main[0].box.width*primaryScale,height:main[0].box.height*primaryScale}:null,metadata,nameFont*(settings.auxPercent??50)/100,nameFont*(settings.emojiPercent??65)/100,settings.annotationStyle==='ordered',false);
-   metadata.forEach((label,i)=>{if(label.kind==='symbol'||label.kind==='element')label.em/=Math.max(.001,previous.factor);});
+   metadata.forEach(label=>{if(label.kind==='symbol'||label.kind==='element')label.em/=Math.max(.001,previous.factor);});
   }
   const packed=packPalaceLabels(geometry,main[0]?{x:0,y:0,width:main[0].box.width*primaryScale,height:main[0].box.height*primaryScale}:null,metadata,nameFont*(settings.auxPercent??50)/100,nameFont*(settings.emojiPercent??65)/100,settings.annotationStyle==='ordered',true);
   for(const [i,item] of [...main,...aux].entries()){

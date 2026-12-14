@@ -65,7 +65,7 @@ function semanticTextUnits(text:SVGTextElement,run:ReturnType<typeof renderedTex
   const list=groups.get(term)||[];list.push(item);groups.set(term,list);
  }
  const overrides:FacingUnit[]=[];
- for(const [term,items] of groups){
+ for(const items of groups.values()){
   const name=items.map(item=>item.text).join('');
   if(items.length!==2||!items.every(item=>hanUnit(item.text)))continue;
   const characters=items.map(item=>[...item.text][0]).join('');if(/^[甲乙丙丁戊己庚辛壬癸]{2}$/.test(characters)||/^[子丑寅卯辰巳午未申酉戌亥]{2}$/.test(characters))continue;

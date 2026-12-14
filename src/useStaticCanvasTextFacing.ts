@@ -2,22 +2,47 @@ import {useLayoutEffect,type RefObject} from 'react';
 import {createCanvasTextFacingControllerAsync,isCanvasTextFacingMutation,type CanvasTextFacingController} from './canvasTextFacing';
 import {retireCompassGlyphLease,type CompassMotionFacingHandoff,type CompassGlyphLease} from './compassGlyphAtlas';
 
+/** Shared by the stationary widget and the phone, including while tracking.
+ * A real layout change resets the retry budget. Our own diagnostics must not. */
+export function createFacingPreparation(svg:SVGSVGElement,ready:()=>boolean,commit:(face:CanvasTextFacingController)=>void){
+ let timer:ReturnType<typeof setTimeout>|null=null,pending:AbortController|null=null,failures=0;
+ const reset=()=>{
+  if(timer!==null)clearTimeout(timer);
+  timer=null;pending?.abort();pending=null;failures=0;
+  delete svg.dataset.staticTextFacingError;
+ };
+ const schedule=()=>{
+  if(timer!==null||pending||failures>3||!ready())return;
+  timer=setTimeout(async()=>{
+   timer=null;if(!ready())return;
+   const request=new AbortController();pending=request;
+   const isCurrent=()=>pending===request&&ready();
+   try{
+    const face=await createCanvasTextFacingControllerAsync(svg,{signal:request.signal,isCurrent});
+    if(!isCurrent()){face.dispose();return;}
+    commit(face);failures=0;delete svg.dataset.staticTextFacingError;
+   }catch(error){
+    if(!isCurrent())return;
+    failures++;svg.dataset.staticTextFacingError=error instanceof Error?error.message:String(error);
+   }finally{
+    if(pending===request){pending=null;schedule();}
+   }
+  },60*2**failures);
+ };
+ return {schedule,reset};
+}
+
 /** A static zero-bearing view shares the same glyph contract without a bitmap cache. */
 export function useStaticCanvasTextFacing(svgRef:RefObject<SVGSVGElement|null>,enabled:boolean,releaseRef:RefObject<()=>void>,bearing=0){
  useLayoutEffect(()=>{
   const svg=svgRef.current;if(!enabled||!svg){releaseRef.current=()=>{};return;}
-  let disposed=false,handedOver=false,motionActive=false,depth=0,serial=0,timer:ReturnType<typeof setTimeout>|null=null,abort:AbortController|null=null,controller:CanvasTextFacingController|null=null,warm:Omit<CompassGlyphLease,'dispose'>|null=null;
-  const clear=()=>{serial++;if(timer!==null)clearTimeout(timer);timer=null;abort?.abort();abort=null;controller?.dispose();controller=null;warm?.atlas.dispose();warm=null;};
+  let disposed=false,handedOver=false,motionActive=false,depth=0,controller:CanvasTextFacingController|null=null,warm:Omit<CompassGlyphLease,'dispose'>|null=null;
+  const clear=()=>{preparation.reset();controller?.dispose();controller=null;warm?.atlas.dispose();warm=null;};
   const ready=(handoff=false)=>{const world=svg.querySelector<SVGGElement>('[data-world]');return !disposed&&!handedOver&&(handoff||!motionActive&&svg.dataset.motionTextActive!=='true')&&!depth&&document.visibilityState!=='hidden'&&!!world&&world.dataset.layoutPreparing!=='true'&&world.dataset.motionPreparing!=='true'&&!(Number(world.dataset.motionActive)>0)&&!svg.querySelector('[data-layout-cover],[data-motion-cover]');};
-  const schedule=()=>{if(!ready()||timer!==null||controller)return;timer=setTimeout(()=>{timer=null;void prepare();},60);};
-  const prepare=async()=>{
-   if(!ready())return;const token=++serial,signal=new AbortController();abort=signal;
-   try{const value=await createCanvasTextFacingControllerAsync(svg,{signal:signal.signal,isCurrent:()=>token===serial&&ready()});if(token!==serial||!ready()){value.dispose();return;}controller=value;value.paint(bearing);}
-   catch{/* A new layout will schedule the next real source. */}
-   finally{if(abort===signal)abort=null;}
-  };
+  const preparation=createFacingPreparation(svg,()=>!controller&&ready(),face=>{controller=face;face.paint(bearing);});
+  const {schedule}=preparation;
   const invalidate=()=>{clear();schedule();};
-  const metrics=new Set(['data-motion-text-active','data-motion-text-prepared','data-motion-id','data-motion-frames','data-motion-last','data-motion-proxy-latency-ms','data-motion-proxy-phases','data-motion-starts','data-motion-turns','data-motion-text-error','data-layout-latency-ms','data-layout-max-task-ms','data-layout-work-ms']);
+  const metrics=new Set(['data-static-text-facing-error','data-motion-text-active','data-motion-text-prepared','data-motion-id','data-motion-frames','data-motion-last','data-motion-proxy-latency-ms','data-motion-proxy-phases','data-motion-starts','data-motion-turns','data-motion-text-error','data-layout-latency-ms','data-layout-max-task-ms','data-layout-work-ms']);
   const backgroundOnly=(record:MutationRecord)=>{const target=record.target instanceof Element?record.target:record.target.parentElement,selector='[data-ui="auspice-effects"],[data-ui="auspice-cell-inlay"],[data-ui="fortune-direction"]';if(target?.closest(selector))return true;if(record.type==='attributes'&&(record.attributeName==='data-auspice-ink'||target?.hasAttribute('data-world')&&/^data-(auspice-|fortune-|danger-|gold-)/.test(record.attributeName||'')))return true;return record.type==='childList'&&[...record.addedNodes,...record.removedNodes].length>0&&[...record.addedNodes,...record.removedNodes].every(node=>node instanceof Element&&node.matches(selector));};
   const ignored=(record:MutationRecord)=>{
    if(isCanvasTextFacingMutation(record)||backgroundOnly(record)||(record.target instanceof Element?record.target:record.target.parentElement)?.closest('metadata,title,desc'))return true;

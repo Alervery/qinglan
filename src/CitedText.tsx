@@ -49,7 +49,7 @@ export function CitedText({text='',claims,sources,onOpenLibrary}:{text?:string;c
    {quote.textRaw?<span className="reading-source-excerpt">{quote.textRaw}</span>:<span className="reading-missing">这处引用尚未补入原句。</span>}
   </span>):<><small>{source.location}</small>{legacyQuote?<span className="reading-source-excerpt">{legacyQuote}</span>:source.kind==='book'&&<span className="reading-missing">这条解释尚未补入原句。</span>}</>}
   {summary&&<span className="reading-source-prose"><b>释义摘要</b>（非逐字原文）<br/>{summary}</span>}
-  {source.kind!=='book'&&(source.reading||source.excerpt)&&<span className="reading-source-prose"><b>{source.kind==='notes'?'教学笔记':'参考说明'}</b><br/>{source.reading||source.excerpt}</span>}
+  {source.kind!=='book'&&(source.reading||source.excerpt)&&<span className="reading-source-prose"><b>{source.kind==='notes'?'学习笔记':'参考说明'}</b><br/>{source.reading||source.excerpt}</span>}
   {source.url&&<a href={source.url} target="_blank" rel="noreferrer">查看参考资料 ↗</a>}
   {source.entryId&&onOpenLibrary&&<button type="button" onClick={()=>onOpenLibrary(source.entryId!)}>打开笔记完整条目</button>}
  </span>}</>;

@@ -2,7 +2,7 @@ import type {Chart} from './domain';
 import type {ActionRole} from './scoring/chartFacts';
 import type {PurposeId,PurposeVariant} from './scoring/purposes.mjs';
 import type {QfdkPurpose,ScoringSystem} from './scoring/systemPreference';
-import {scoreCurrentChart} from './scoring/runtime';
+import {chartAnalysis} from './scoring/chartAnalysis';
 import {bestPalacesForRows} from './scoring/briefAnalysis';
 import {directionPalaces,sectorPath,type CanvasDesign} from './canvasModel';
 import {appendSvgPaintAnimation,svgPaintClock} from './svgPaintAnimation';
@@ -13,8 +13,10 @@ export function bestDirectionPalaces(chart:Chart,actor:ActionRole,purpose:Purpos
  if(chart.timeBasis?.scene==='birth')return [];
  let saved=directionCache.get(chart);if(!saved){saved=new Map();directionCache.set(chart,saved);}
  const key=[actor,purpose,variant,system,qPurpose].join('|');const prior=saved.get(key);if(prior)return prior;
- const report=scoreCurrentChart(chart,actor,purpose,variant,undefined,{system,qfdkPurpose:qPurpose});
- const value=bestPalacesForRows(report.directions);saved.set(key,value);return value;
+ const {rows}=chartAnalysis(chart,actor,purpose,variant,system,qPurpose);
+ const value=bestPalacesForRows(rows.map(({facts,score})=>({facts,calculation:score})));
+ if(saved.size>=6)saved.delete(saved.keys().next().value!);
+ saved.set(key,value);return value;
 }
 
 const ns='http://www.w3.org/2000/svg';

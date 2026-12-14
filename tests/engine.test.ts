@@ -1,7 +1,7 @@
 import {describe,it,expect,vi} from 'vitest';
 import {computeChart,calendarAt,earthPlate,evaluateRule,chartDiff,assess} from '../src/engine';
 import {RealtimeController} from '../src/realtime';
-import {rules,ring} from '../src/knowledge';
+import {rules} from '../src/knowledge';
 import {terms} from '../src/knowledgeBase/dictionary';
 import required from '../data/required-terms.json';
 import type {ChartPalace} from '../src/domain';

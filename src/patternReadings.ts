@@ -60,8 +60,8 @@ export function patternReferencesForChart(chart:Chart,question:string){
  const rows=[...explicit,...catalog.entries.filter(row=>wanted.has(row.pair!))].filter((row,i,all)=>all.findIndex(other=>other.id===row.id)===i).slice(0,12);
  return rows.flatMap(row=>row.readings.filter(reading=>patternSources[reading.sourceId].verified).map(reading=>{
   const source=patternSources[reading.sourceId];
-  return {id:source.id,title:`${row.top}加${row.bottom} · ${row.name} · 作者解读`,author:source.author,school:'作者口径，流派待核',status:'verified_original',statusLabel:'主要解断已核图',location:source.location,defaultEligible:false,
-   summary:reading.text,originalUse:'书中十干克应的历史用途；不是当前事项的结果保证。',howToUse:row.condition,
-   preconditions:['先分天盘主干和地盘干，核对同宫、作者和适用事项。'],exceptions:[row.difference],confusions:['干对格名与落宫事件、神盘同名成员分别判断。'],scope:['文献释义，不是新增执行判式。'],excerpt:source.excerpt,webReferences:[],application:'只解释作者资料；本盘是否适用须核完整条件，不采用开源标签替代结论。'};
+  return {id:source.id,title:`${row.top}加${row.bottom} · ${row.name} · 作者解读`,author:source.author,school:'作者取法',status:'verified_original',statusLabel:'已核原书',location:source.location,defaultEligible:false,
+   summary:reading.text,originalUse:'书中十干克应的传统用途参考。',howToUse:row.condition,
+   preconditions:['先分天盘主干和地盘干，核对同宫、作者和适用事项。'],exceptions:[row.difference],confusions:['干对格名与落宫事件、神盘同名成员分别判断。'],scope:['文献释义参考。'],excerpt:source.excerpt,webReferences:[],application:'说明各家文献释义；本盘是否适用须核对完整格局条件。'};
  }));
 }

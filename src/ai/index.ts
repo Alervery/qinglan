@@ -1,6 +1,6 @@
 export * from './types';
 export * from './facts';
-export * from './knowledge';
+export {aiKnowledgeCard, searchAiKnowledge, readAiKnowledge, aiSourceFor, aiKnowledgeVersion} from './decisionKnowledge';
 export * from './report';
 export * from './runtime';
 export * from './client';

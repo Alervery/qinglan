@@ -1,6 +1,6 @@
 import type {Term} from './domain';
 import simplifiedChars from './coreKnowledgeSimplified.json';
-import {normalizeSearchText} from './searchMatching';
+import {normalizeSearchText,characterMapper} from './searchMatching';
 import {restoreLibraryEntries,knowledgeBookData,authorMethods} from './knowledgeBase/reading';
 
 export interface KnowledgeBook {id:'A'|'B'|'N';title:string;author:string;}
@@ -21,20 +21,14 @@ export interface KnowledgeEntry {
  originalExcerptRaw:string;
 }
 
-type Row=Record<string,unknown>;
-const chars=simplifiedChars as Record<string,string>;
-const simplified=(text:string)=>[...text].map(char=>chars[char]||char).join('');
-const str=(value:unknown)=>typeof value==='string'?simplified(value):typeof value==='number'?String(value):'';
-const row=(value:unknown):Row=>value&&typeof value==='object'&&!Array.isArray(value)?value as Row:{};
-const list=(value:unknown):string[]=>Array.isArray(value)?value.map(str).filter(Boolean):str(value)?[str(value)]:[];
+const simplified=characterMapper(simplifiedChars);
 const unique=(values:string[])=>[...new Set(values.filter(Boolean))];
-const first=(...values:unknown[])=>values.map(str).find(Boolean)||'';
 export const knowledgeBooks=knowledgeBookData.filter(book=>book.id!=='N');
 export const libraryBooks=knowledgeBookData;
 export const libraryEntries:KnowledgeEntry[]=restoreLibraryEntries();
-export const knowledgeEntries=libraryEntries.filter((entry,i)=>authorMethods[i].collection==='core');
-export const noteEntries=libraryEntries.filter((entry,i)=>authorMethods[i].collection==='note');
-export const reviewedEntries=libraryEntries.filter((entry,i)=>authorMethods[i].collection==='review');
+export const knowledgeEntries=libraryEntries.filter((_,i)=>authorMethods[i].collection==='core');
+export const noteEntries=libraryEntries.filter((_,i)=>authorMethods[i].collection==='note');
+export const reviewedEntries=libraryEntries.filter((_,i)=>authorMethods[i].collection==='review');
 const bookById=new Map(libraryBooks.map(book=>[book.id,book]));
 const palaceNames:Record<number,string>={1:'坎一',2:'坤二',3:'震三',4:'巽四',5:'中五',6:'乾六',7:'兑七',8:'艮八',9:'离九'};
 
@@ -56,8 +50,8 @@ const explicitNames:Record<string,string[]>={
  'A-R018':['直符反吟（六仪支冲）','直符反吟'],
  'B-R-017':['腾蛇天矫','螣蛇天矫','螣蛇夭矫','螣蛇妖矫','螣蛇妖蹻'],
 };
-const normalizedNames=new Map<string,string>();
-const key=(text:string)=>{const saved=normalizedNames.get(text);if(saved!==undefined)return saved;const value=normalizeSearchText(simplified(text)).replaceAll('直符','值符').replaceAll('腾蛇','螣蛇').replaceAll('元武','玄武');normalizedNames.set(text,value);return value;};
+const literalKey=(text:string)=>normalizeSearchText(simplified(text));
+const key=(text:string)=>literalKey(text).replaceAll('直符','值符').replaceAll('腾蛇','螣蛇').replaceAll('元武','玄武');
 function isDeity(entry:KnowledgeEntry){return entry.kind==='concept'&&(entry.id.startsWith('B-C-G')||/^A-T0(2[2-9]|3[01])$/.test(entry.id));}
 function namesForEntry(entry:KnowledgeEntry):string[]{
  const exact=[entry.title,...(explicitNames[entry.id]||[])];
@@ -70,7 +64,23 @@ function namesForEntry(entry:KnowledgeEntry):string[]{
  if(palace){const id=Number(palace[1]),name=palaceNames[id];exact.push(name,name+'宫',name[0]+'宫',name[0]+id+'宫',name[0]);}
  return unique(exact.map(key));
 }
-const associations=new Map(knowledgeEntries.map(entry=>[entry.id,new Set(namesForEntry(entry))]));
+export const knowledgeById=new Map(libraryEntries.map(entry=>[entry.id,entry]));
+function associationIndex(entries:KnowledgeEntry[],names:(entry:KnowledgeEntry)=>string[]){
+ const byKey=new Map<string,number[]>();
+ entries.forEach((entry,index)=>{
+  for(const name of names(entry)){
+   const bucket=byKey.get(name);
+   if(bucket)bucket.push(index);else byKey.set(name,[index]);
+  }
+ });
+ return (keys:string[])=>{
+  const matches=new Set<number>();
+  for(const name of keys)for(const index of byKey.get(name)||[])matches.add(index);
+  return [...matches].sort((a,b)=>a-b).map(index=>entries[index]);
+ };
+}
+let coreMatches:ReturnType<typeof associationIndex>|undefined;
+let extraMatches:ReturnType<typeof associationIndex>|undefined;
 type TermIdentity=Pick<Term,'name'|'aliases'|'system'|'category'>;
 function compatible(term:TermIdentity,entry:KnowledgeEntry){
  // Four symbols, heavenly generals, mountains etc. must never inherit Qimen namesakes.
@@ -81,16 +91,20 @@ function compatible(term:TermIdentity,entry:KnowledgeEntry){
  if(['A-T001','A-T002','B-C-002'].includes(entry.id))return !['地支','六十甲子','九星','八门','九宫','八卦'].includes(term.category);
  return true;
 }
-export function getKnowledgeForTerm(term:TermIdentity):KnowledgeEntry[]{
- const names=[term.name,...term.aliases].map(key);
- return knowledgeEntries.filter(entry=>compatible(term,entry)&&names.some(name=>associations.get(entry.id)!.has(name)||name===key('知识卡：'+entry.id)));
+function matchingCore(term:TermIdentity,names:string[]){
+ coreMatches??=associationIndex(knowledgeEntries,entry=>[...namesForEntry(entry),key('知识卡：'+entry.id)]);
+ return coreMatches(names).filter(entry=>compatible(term,entry));
 }
-/** Notes supplement reading only; they never enter dictionary definitions or rule eligibility. */
+export function getKnowledgeForTerm(term:TermIdentity):KnowledgeEntry[]{
+ return matchingCore(term,[term.name,...term.aliases].map(key));
+}
+/** Notes supplement reading only. They never enter dictionary definitions or rule eligibility. */
 export function getAllKnowledgeForTerm(term:TermIdentity):KnowledgeEntry[]{
  const names=[term.name,...term.aliases].map(key);
- const notes=term.system==='奇门'?noteEntries.filter(entry=>entry.relatedTerms?.some(name=>names.includes(key(name)))):[];
- const reviews=term.system==='奇门'?reviewedEntries.filter(entry=>entry.relatedTerms?.some(name=>names.includes(key(name)))):[];
- return [...getKnowledgeForTerm(term),...notes,...reviews];
+ const core=matchingCore(term,names);
+ if(term.system!=='奇门')return core;
+ extraMatches??=associationIndex([...noteEntries,...reviewedEntries],entry=>entry.relatedTerms?.map(key)||[]);
+ return core.concat(extraMatches(names));
 }
 
 function placeholderBrief(brief:string){return brief==='已登记；详细释义与适用判式尚待原典或用户笔记校核。'||/^.+是.+体系的成员。不同体系的同名词独立登记。$/.test(brief);}
@@ -122,24 +136,33 @@ export function enrichDictionaryTerms(base:Term[]):Term[]{
  }
  return terms;
 }
-export function knowledgeEntrySearchRank(entry:KnowledgeEntry,query:string):number|null{
- const words=query.trim().split(/\s+/).map(key).filter(Boolean);
- if(!words.length)return 0;
- const literal=normalizeSearchText(simplified(query));
- if([entry.id,entry.title].some(text=>normalizeSearchText(simplified(text))===literal))return 0;
- const q=key(query),names=namesForEntry(entry);
- if(names.includes(q))return 1;
- if(names.some(name=>name.includes(q)))return 2;
- const metadata=[entry.id,entry.author,entry.school,entry.statusLabel,bookById.get(entry.bookId)?.title||''];
+function buildSearchIndex(entry:KnowledgeEntry){
+ const names=namesForEntry(entry),metadata=[entry.id,entry.author,entry.school,entry.statusLabel,bookById.get(entry.bookId)?.title||''];
  const sources=entry.sources.map(source=>`${source.pdfPage} ${source.printedPage} ${source.region} ${source.sourceImage?`图片${source.sourceImage} image${source.sourceImage} ${source.mdLineStart} ${source.mdLineEnd}`:''}`);
  const indexed=key([...names,...metadata,...sources].join(' '));
- if(words.every(word=>indexed.includes(word)))return 3;
  const text=key([entry.id,entry.title,...names,...metadata,
   entry.summary,entry.role,entry.originalUse,entry.howToUse,...entry.preconditions,...entry.exceptions,...entry.confusions,entry.originalExcerpt,
   entry.body||'',...(entry.relatedTerms||[]),...entry.scope,...sources].join(' '));
- return words.every(word=>text.includes(word))?4:null;
+ return {literals:[entry.id,entry.title].map(literalKey),names,indexed,text};
 }
-export function searchKnowledgeEntry(entry:KnowledgeEntry,query:string):boolean{return knowledgeEntrySearchRank(entry,query)!==null;}
+// Cache only catalog data. Free-form user queries live for the current search.
+const normalizedEntries=new WeakMap<KnowledgeEntry,ReturnType<typeof buildSearchIndex>>();
+export function knowledgeMatcher(query:string){
+ const words=query.trim().split(/\s+/).map(key).filter(Boolean),q=key(query),literal=literalKey(query);
+ return (entry:KnowledgeEntry):number|null=>{
+  if(!words.length)return 0;
+  let data=normalizedEntries.get(entry);
+  if(!data){data=buildSearchIndex(entry);normalizedEntries.set(entry,data);}
+  const {literals,names,indexed,text}=data;
+  if(literals.includes(literal))return 0;
+  if(names.includes(q))return 1;
+  if(names.some(name=>name.includes(q)))return 2;
+  if(words.every(word=>indexed.includes(word)))return 3;
+  return words.every(word=>text.includes(word))?4:null;
+ };
+}
+export function knowledgeEntrySearchRank(entry:KnowledgeEntry,query:string){return knowledgeMatcher(query)(entry);}
+export function searchKnowledgeEntry(entry:KnowledgeEntry,query:string){return knowledgeEntrySearchRank(entry,query)!==null;}
 export function knowledgeAssociationStats(terms:Term[]){
  const linked=terms.map(term=>({term,cards:getKnowledgeForTerm(term)})).filter(item=>item.cards.length);
  const represented=new Set(linked.flatMap(item=>item.cards.map(entry=>entry.id)));

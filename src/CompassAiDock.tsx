@@ -7,14 +7,17 @@ import type {IntentReading} from './intent';
 import type {ActionRole} from './scoring/chartFacts';
 import type {ScoreReport} from './scoring/runtime';
 import {ScorePanel} from './scoring/ScorePanel';
-import {purposeProfiles,detailsFor,effectivePurpose,type PurposeId,type PurposeVariant} from './scoring/purposes.mjs';
+import {purposeProfiles,effectivePurpose,type PurposeId,type PurposeVariant} from './scoring/purposes.mjs';
 import {readLocalPurpose,readLocalDetail,useLocalPurpose,useLocalPurposeDetail} from './scoring/purposePreference';
 import {PurposePicker} from './scoring/PurposePicker';
 import {useTimeSettings} from './TimeSettings';
 import {birthAiContext} from './birthReference';
 import {basisOptions,type TimeOptions} from './timeBasis';
 import {formatTime} from './engine';
-import {runAiReading,aiReadingCacheContext,loadAiConversation,saveAiConversation,clearAiConversation,cachedAiReport,clearAiReportCache,getAiModelStatus,type AiMessage,type AiReport,type AiDisplayOptions} from './ai';
+import {runAiReading,aiReadingCacheContext} from './ai/runtime';
+import {loadAiConversation,saveAiConversation,clearAiConversation,cachedAiReport} from './ai/storage';
+import {getAiModelStatus} from './ai/client';
+import type {AiMessage,AiReport,AiDisplayOptions,AiThinking,AiStreamEvent} from './ai/types';
 import {useAiAnalysis} from './AiAnalysisContext';
 import {AiSources} from './AiReportView';
 import {AiAnswerText} from './AiAnswerText';
@@ -24,16 +27,15 @@ import './aiReading.css';
 import './mobileChat.css';
 import {CloudSuggestionButton} from './cloud/CloudSuggestions';
 import {reportStreamPreview} from './ai/streamPreview';
-import type {AiThinking,AiStreamEvent} from './ai';
 
 function assistantText(content:string){try{const value=JSON.parse(content),r=value.report||value;return [r.judgment,r.summary,...(r.clarificationQuestions||[]),...(r.actions||[])].filter(Boolean).join('\n\n');}catch{return content;}}
 const savedPurpose=()=>{try{const value=JSON.parse(localStorage.getItem('qinglan-ai-purpose-v1')||'null');if(value&&purposeProfiles.some(p=>p.id===value.purpose))return value as {purpose:PurposeId;variant:PurposeVariant};}catch{}return {purpose:readLocalPurpose(),variant:readLocalDetail()};};
 
-export function CompassAppDock({chart,actionRole,onActionRole,onFocus,onReading,onReplay,onLocalAnalysis,liveMode=true,locations,display,base=false,mobile=false,upright=false,mobileOpen=false,onMobileOpen,analysisContent}:{chart:Chart;actionRole:ActionRole;onActionRole:(v:ActionRole)=>void;onFocus:(id:number)=>void;onReading:(r:IntentReading|null)=>void;onReplay:(ms:number,options?:TimeOptions)=>void;onLocalAnalysis?:(r:ScoreReport|null)=>void;liveMode?:boolean;locations?:unknown;display?:AiDisplayOptions;base?:boolean;mobile?:boolean;upright?:boolean;mobileOpen?:boolean;onMobileOpen?:(open:boolean)=>void;analysisContent?:ReactNode}){
+export function CompassAppDock({chart,actionRole,onActionRole,onReading,onReplay,onLocalAnalysis,liveMode=true,locations,display,base=false,mobile=false,upright=false,mobileOpen=false,onMobileOpen,analysisContent}:{chart:Chart;actionRole:ActionRole;onActionRole:(v:ActionRole)=>void;onReading:(r:IntentReading|null)=>void;onReplay:(ms:number,options?:TimeOptions,original?:Chart)=>void;onLocalAnalysis?:(r:ScoreReport|'current'|null)=>void;liveMode?:boolean;locations?:unknown;display?:AiDisplayOptions;base?:boolean;mobile?:boolean;upright?:boolean;mobileOpen?:boolean;onMobileOpen?:(open:boolean)=>void;analysisContent?:ReactNode}){
  const {birth}=useTimeSettings(),analysis=useAiAnalysis();
  const [initialConversation]=useState(loadAiConversation),[initialPurpose]=useState(savedPurpose);
  const [purpose,setPurpose]=useState<PurposeId>(initialPurpose.purpose),[variant,setVariant]=useState<PurposeVariant>(initialPurpose.variant);
- const [localPurpose,setLocalPurpose]=useLocalPurpose();
+ const [localPurpose]=useLocalPurpose();
  const [localVariant]=useLocalPurposeDetail(localPurpose);
  const changeAiPurpose=(next:PurposeId,detail:PurposeVariant)=>{setPurpose(next);setVariant(detail);};
  const [kind,setKind]=useState<'live'|'chat'>(initialConversation.messages.length?'chat':'live'),[auto,setAuto]=useState(!mobile);
@@ -51,7 +53,7 @@ export function CompassAppDock({chart,actionRole,onActionRole,onFocus,onReading,
  useEffect(()=>{setThinking(loadThinking(model)||'medium');},[model]);
  const abort=useRef<AbortController|null>(null),serial=useRef(0),latest=useRef(chart),thread=useRef<HTMLDivElement>(null);
  latest.current=chart;
- const receiveLocalReport=useCallback((report:ScoreReport|null)=>onLocalAnalysis?.(report),[onLocalAnalysis]);
+ const receiveLocalReport=useCallback((report:ScoreReport|'current'|null)=>onLocalAnalysis?.(report),[onLocalAnalysis]);
  useEffect(()=>onReading(null),[onReading]);
  useEffect(()=>{let alive=true;getAiModelStatus().then(value=>{if(alive)setModel(value.model||'待配置模型');}).catch(()=>{if(alive)setModel('待配置模型');});return()=>{alive=false;};},[]);
  useEffect(()=>{try{localStorage.setItem('qinglan-ai-purpose-v1',JSON.stringify({purpose,variant}));}catch{}},[purpose,variant]);
@@ -113,7 +115,7 @@ export function CompassAppDock({chart,actionRole,onActionRole,onFocus,onReading,
   <section className="inquiry-content" role="dialog" aria-label="青岚问事" aria-modal="false">
    <header className="mobile-chat-header"><div><b>青岚</b><small>{kind==='live'?'当前盘解读':'聊聊眼前的事'}</small></div><button type="button" aria-label="问事功能与设置" aria-expanded={mobileTools} onClick={()=>setMobileTools(v=>!v)}>＋</button><button type="button" aria-label="收起问事面板" onClick={()=>{setMobileTools(false);onMobileOpen?.(false);}}>×</button></header>
    {mobileTools&&<div className="mobile-chat-tools" aria-label="问事功能与设置">
-    <div className="ai-chat-modes"><button type="button" aria-pressed={kind==='chat'} onClick={()=>setKind('chat')}>互动问答</button><button type="button" aria-pressed={kind==='live'} onClick={()=>setKind('live')}>实时解读</button><button type="button" onClick={newConversation}>新对话</button><button type="button" onClick={()=>{setMobileTools(false);if(upright)onMobileOpen?.(false);analysis.setSource('local');}}>切回机械</button></div>
+    <div className="ai-chat-modes"><button type="button" aria-pressed={kind==='chat'} onClick={()=>setKind('chat')}>互动问答</button><button type="button" aria-pressed={kind==='live'} onClick={()=>setKind('live')}>实时解读</button><button type="button" onClick={newConversation}>新对话</button><button type="button" onClick={()=>{setMobileTools(false);if(upright)onMobileOpen?.(false);analysis.setSource('local');}}>切回本地分析</button></div>
     <PurposePicker purpose={purpose} variant={variant} label="AI问答目的" detailLabel="AI问答具体目的" scope="ai" onChange={changeAiPurpose}/>
     {sessionOptions}
     {liveMode&&<label className="mobile-chat-auto"><input type="checkbox" checked={auto} onChange={e=>{setAuto(e.target.checked);if(!e.target.checked)stop();}}/>随实际换盘自动更新</label>}
@@ -121,7 +123,7 @@ export function CompassAppDock({chart,actionRole,onActionRole,onFocus,onReading,
    </div>}
    <div className="mobile-chat-body" ref={thread}>
     {kind==='chat'?<>
-     {chatChart&&chatChart.fingerprint!==chart.fingerprint&&<div className="ai-chat-snapshot">继续讨论 {formatTime(chatChart.inputTime)} 的盘面。<button type="button" onClick={()=>{stop();setChatChart(chart);setMessages(previous=>[...previous,{role:'user',content:`从这一步改用 ${formatTime(chart.inputTime)} 的当前盘，保留之前已确认的实际情况。`}]);}}>改用当前盘</button><button type="button" onClick={()=>onReplay(Date.parse(chatChart.inputTime),basisOptions(chatChart.timeBasis))}>查看原盘</button></div>}
+     {chatChart&&chatChart.fingerprint!==chart.fingerprint&&<div className="ai-chat-snapshot">继续讨论 {formatTime(chatChart.inputTime)} 的盘面。<button type="button" onClick={()=>{stop();setChatChart(chart);setMessages(previous=>[...previous,{role:'user',content:`从这一步改用 ${formatTime(chart.inputTime)} 的当前盘，保留之前已确认的实际情况。`}]);}}>改用当前盘</button><button type="button" onClick={()=>onReplay(Date.parse(chatChart.inputTime),basisOptions(chatChart.timeBasis),chatChart)}>查看原盘</button></div>}
      {messages.map((message,i)=><div key={i} className="ai-chat-message" data-role={message.role}>{message.reasoning&&<details className="ai-thinking"><summary><span>思考过程</span></summary><div>{message.reasoning}</div></details>}{message.role==='assistant'?<AiAnswerText text={assistantText(message.content)}/>:message.content}</div>)}
      {!messages.length&&!busy&&!streamText&&<div className="mobile-chat-welcome"><span>青岚 · 问事</span><h3>有什么想聊的？</h3><p>把想做的事和眼前的情况告诉我。</p><button type="button" onClick={()=>setDraft('我准备主动联系客户谈合作，现在应该怎样开口？')}>聊聊怎样推进合作 ↗</button></div>}
      {pendingQuestion&&<div className="ai-chat-message" data-role="user">{pendingQuestion}</div>}
@@ -142,14 +144,14 @@ export function CompassAppDock({chart,actionRole,onActionRole,onFocus,onReading,
   <div className="inquiry-content">
   {mobile&&<div className="mobile-inquiry-heading"><b>{analysis.source==='ai'?'青岚问事':'分析与建议'}</b><button type="button" aria-label="收起问事面板" onClick={()=>onMobileOpen?.(false)}>收起</button></div>}
   <div className="inquiry-bar"><div className="inquiry-tabs" role="tablist" aria-label="分析方式">
-   <button id="inquiry-local-tab" role="tab" aria-selected={analysis.source==='local'} aria-controls="inquiry-local-panel" onClick={()=>analysis.setSource('local')}>{analysis.source==='ai'?'切回机械':'本地分析'}</button>
+   <button id="inquiry-local-tab" role="tab" aria-selected={analysis.source==='local'} aria-controls="inquiry-local-panel" onClick={()=>analysis.setSource('local')}>{analysis.source==='ai'?'切回本地分析':'本地分析'}</button>
    <button id="inquiry-ai-tab" role="tab" aria-selected={analysis.source==='ai'} aria-controls="inquiry-ai-panel" onClick={()=>analysis.setSource('ai')}>✧ AI 解读</button>
-  </div><div role="tabpanel" id="inquiry-local-panel" aria-labelledby="inquiry-local-tab" hidden={analysis.source!=='local'}><ScorePanel chart={chart} actor={actionRole} onActor={onActionRole} onFocus={onFocus} onReplay={onReplay} onReport={receiveLocalReport}/></div>
+  </div><div role="tabpanel" id="inquiry-local-panel" aria-labelledby="inquiry-local-tab" hidden={analysis.source!=='local'}><ScorePanel chart={chart} actor={actionRole} onActor={onActionRole} onReport={receiveLocalReport}/></div>
   {analysis.source==='ai'&&<div className="ai-chat-panel" role="tabpanel" id="inquiry-ai-panel" aria-labelledby="inquiry-ai-tab">
    <div className="ai-chat-modes"><button type="button" aria-pressed={kind==='live'} onClick={()=>setKind('live')}>实时解读</button><button type="button" aria-pressed={kind==='chat'} onClick={()=>{setKind('chat');if(chatReport?.status==='complete'&&chatChart&&chatInputKey.current===inputKey)analysis.publish(chatReport,chatChart);}}>互动问答</button><small>{model||'正在读取模型配置'}</small><div className="ai-chat-toolbar"><button type="button" onClick={()=>{stop();setMessages([]);setChatChart(null);setChatReport(null);setReasoning('');setStreamText('');setPendingQuestion('');clearAiConversation();}}>新对话</button>{busy&&<button type="button" onClick={stop}>停止</button>}</div></div>
    {kind==='live'?<div className="ai-live-controls"><PurposePicker purpose={purpose} variant={variant} label="AI基本目的" detailLabel="AI具体目的" scope="ai" onChange={changeAiPurpose}/><span className="ai-source-label">主动 · 客方</span><button className="inquiry-local-submit" type="button" disabled={busy||base} onClick={()=>void run(liveQuestion,chart,'live')}>{busy?'正在解读…':'解读当前盘'}</button>{liveMode&&<label><input type="checkbox" checked={auto} onChange={e=>{setAuto(e.target.checked);if(!e.target.checked)stop();}}/>随实际换盘自动更新</label>}</div>:<>
     <div className="ai-chat-purpose"><PurposePicker purpose={purpose} variant={variant} label="AI问答目的" detailLabel="AI问答具体目的" scope="ai" onChange={changeAiPurpose}/></div>
-    {chatChart&&chatChart.fingerprint!==chart.fingerprint&&<div className="ai-chat-snapshot">继续讨论 {formatTime(chatChart.inputTime)} 的盘面。<button type="button" onClick={()=>{stop();setChatChart(chart);setMessages(previous=>[...previous,{role:'user',content:`从这一步改用 ${formatTime(chart.inputTime)} 的当前盘，保留之前已确认的实际情况。`}]);}}>改用当前盘</button><button type="button" onClick={()=>onReplay(Date.parse(chatChart.inputTime),basisOptions(chatChart.timeBasis))}>查看原盘</button></div>}
+    {chatChart&&chatChart.fingerprint!==chart.fingerprint&&<div className="ai-chat-snapshot">继续讨论 {formatTime(chatChart.inputTime)} 的盘面。<button type="button" onClick={()=>{stop();setChatChart(chart);setMessages(previous=>[...previous,{role:'user',content:`从这一步改用 ${formatTime(chart.inputTime)} 的当前盘，保留之前已确认的实际情况。`}]);}}>改用当前盘</button><button type="button" onClick={()=>onReplay(Date.parse(chatChart.inputTime),basisOptions(chatChart.timeBasis),chatChart)}>查看原盘</button></div>}
     {messages.length>0&&<div ref={thread} className="ai-chat-thread" aria-label="AI对话记录">{messages.map((message,i)=><div key={i} className="ai-chat-message" data-role={message.role}>{message.reasoning&&<details className="ai-thinking"><summary><span>思考过程</span><small>{message.reasoning.trim().split('\n').filter(Boolean).at(-1)}</small></summary><div>{message.reasoning}</div></details>}{message.role==='assistant'?<AiAnswerText text={assistantText(message.content)}/>:message.content}</div>)}</div>}
 
     {!messages.length&&!busy&&<div className="ai-chat-welcome"><span>青岚 · 问事</span><h3>把眼前的事，说给青岚。</h3><p>说清你想做什么、已有的条件，以及最想知道的一点。</p><button type="button" onClick={()=>setDraft('我准备主动联系客户谈合作，现在应该怎样开口？')}>如何推进一次合作 ↗</button></div>}
@@ -164,7 +166,7 @@ export function CompassAppDock({chart,actionRole,onActionRole,onFocus,onReading,
    {base&&<p className="ai-report-status">当前为固定本位底图；切换实时盘后可解读实际落点。</p>}{error&&<p className="ai-report-error" role="alert">{error}</p>}
    {kind==='live'&&sessionOptions}
   </div>}
-  </div>{mobile&&analysisContent}<div className="inquiry-footnote"><span>当前盘 · {formatTime(chart.inputTime,chart.timeBasis?.place?.zone||chart.timeZone)}</span><span>{analysis.source==='ai'?'分数、档位与重点由 AI 判断':'本机计算'}</span><details className="inquiry-help"><summary aria-label="问事使用说明">?</summary><div><b>按你的问题读盘</b><p>实时解读默认主动客方。只有实际换盘、目的或重要条件变化才重新分析，读秒和转动手机不会调用模型。</p><p>互动问答保留问题与盘面，可以继续补充、比较房源或询问细节。AI 会在缺少重要条件时追问。</p><p>分析与建议、格局、标识和九宫详解跟随当前来源。切回机械直接使用已保存的本地结果。</p><p>排盘与知识检索可在手机上完成。联网调用你配置的模型；命主资料仅按已计算内容提供。</p></div></details></div>
+  </div>{mobile&&analysisContent}<div className="inquiry-footnote"><span>当前盘 · {formatTime(chart.inputTime,chart.timeBasis?.place?.zone||chart.timeZone)}</span><span>{analysis.source==='ai'?'分数、档位与重点由 AI 判断':'本机计算'}</span><details className="inquiry-help"><summary aria-label="问事使用说明">?</summary><div><b>按你的问题读盘</b><p>实时解读默认主动客方。只有实际换盘、目的或重要条件变化才重新分析，读秒和转动手机不会调用模型。</p><p>互动问答保留问题与盘面，可以继续补充、比较房源或询问细节。AI 会在缺少重要条件时追问。</p><p>切换后，分析、格局、标识和九宫详解一起更新，切回本地分析直接查看已保存的本地结果。</p><p>排盘与知识检索可在手机上完成。联网调用你配置的模型；命主资料仅按已计算内容提供。</p></div></details></div>
   </div>
  </div>;
 }

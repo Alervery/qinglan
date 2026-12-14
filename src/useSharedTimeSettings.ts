@@ -1,13 +1,13 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {birthReference} from './birthReference';
-import {readPersonProfile,readTimeSettings,resolveTimeInput,profileKey,emptyPersonProfile,type PersonProfileData,type TimeSettings} from './timeSettingsStore';
+import {readPersonProfile,readTimeSettings,resolveTimeInput,profileKey,emptyPersonProfile,defaultTimeSettings,type PersonProfileData,type TimeSettings} from './timeSettingsStore';
 import {backupBrowserSettings,hasProfileData,SharedSettingsClient,type SharedSettings} from './sharedLocalSettings';
 import {cloudEdition} from './cloud/client';
 import {nativeAiAvailable} from './ai/client';
 const settingsKey='qinglan-time-settings-v1';
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
-export function useSharedTimeSettings(){
- const [profile,setProfileState]=useState(readPersonProfile),[settings,setSettingsState]=useState(readTimeSettings);
+export function useSharedTimeSettings(passive=false){
+ const [profile,setProfileState]=useState(()=>passive?emptyPersonProfile:readPersonProfile()),[settings,setSettingsState]=useState(()=>passive?defaultTimeSettings:readTimeSettings());
  const [sharedReady,setSharedReady]=useState(false),[sharedBusy,setSharedBusy]=useState(false),[sharedStatus,setSharedStatus]=useState('正在读取本机统一资料…'),[storageError,setStorageError]=useState('');
  const [client]=useState(()=>new SharedSettingsClient(undefined,cloudEdition&&!nativeAiAvailable()));
  const remote=useRef<SharedSettings|null>(null),ready=useRef(false),profileDirty=useRef(false),profileGeneration=useRef(0),profileRevision=useRef(0),settingsRevision=useRef(0);
@@ -16,6 +16,7 @@ export function useSharedTimeSettings(){
  const cache=(key:string,value:unknown)=>{try{backupBrowserSettings(localStorage);const text=JSON.stringify(value);if(localStorage.getItem(key)!==text)localStorage.setItem(key,text);return true;}catch{setStorageError('本机资料仍有效，但此浏览器缓存未能保存。');return false;}};
  const accept=(incoming:SharedSettings,force=false)=>{
   const old=remote.current;
+  if(!force&&old&&old.profile?.revision===incoming.profile?.revision&&old.settings?.revision===incoming.settings?.revision&&!settingsPending.current&&!profileDirty.current&&!settingsConflict.current)return;
   // A slow earlier read must not roll back a newer successful save.
   const data:SharedSettings={version:1,profile:(old?.profile?.revision||0)>(incoming.profile?.revision||0)?old!.profile:incoming.profile,settings:(old?.settings?.revision||0)>(incoming.settings?.revision||0)?old!.settings:incoming.settings};remote.current=data;
   if(data.profile&&(!profileDirty.current||force||same(profileNow.current,data.profile.value))){
@@ -32,6 +33,7 @@ export function useSharedTimeSettings(){
   setSharedStatus(conflict?'本机资料已在其他窗口更新；当前输入保留，可点击“载入本机资料”后再修改。':profileDirty.current?'本机共享已连接；当前个人资料修改尚未保存。':data.profile||data.settings?'本机资料已同步，Edge与内置浏览器共用。':'本机共享已连接；在原浏览器刷新一次即可迁移已保存资料。');
  };
  useEffect(()=>{
+  if(passive)return;
   let active=true,reading=false;
   const pull=async()=>{
    if(reading||savingProfile.current)return;reading=true;
@@ -46,10 +48,24 @@ export function useSharedTimeSettings(){
    }catch(e){if(active){setSharedStatus((e as Error).message+' 当前资料仍保留在此浏览器。');setSharedReady(true);}}
    finally{reading=false;}
   };
-  void pull();const focus=()=>void pull(),timer=window.setInterval(()=>{if(document.visibilityState==='visible')void pull();},2000);
-  window.addEventListener('focus',focus);window.addEventListener('storage',focus);
-  return()=>{active=false;clearInterval(timer);window.removeEventListener('focus',focus);window.removeEventListener('storage',focus);};
- },[client]);
+  void pull();
+  const native=nativeAiAvailable();
+  let events:EventSource|undefined;
+  const watch=()=>{
+   if(document.hidden){events?.close();events=undefined;return;}
+   if(native||cloudEdition||events||typeof EventSource==='undefined')return;
+   events=new EventSource('/api/local-settings?watch=1');
+   events.onmessage=({data})=>{
+    const {settings,profile}=JSON.parse(data);
+    if((remote.current?.settings?.revision||0)!==settings||(remote.current?.profile?.revision||0)!==profile)void pull();
+   };
+  };
+  const storage=(e:StorageEvent)=>{if(!native&&cloudEdition&&(e.key==='qinglan-cloud-device-settings-v1'||e.key===null))void pull();};
+  const resume=()=>{watch();if(!document.hidden&&!ready.current)void pull();};
+  watch();
+  document.addEventListener('visibilitychange',resume);window.addEventListener('focus',resume);window.addEventListener('storage',storage);
+  return()=>{active=false;events?.close();document.removeEventListener('visibilitychange',resume);window.removeEventListener('focus',resume);window.removeEventListener('storage',storage);};
+ },[client,passive]);
  const setProfile=(value:PersonProfileData)=>{
   if(!profileDirty.current)profileRevision.current=remote.current?.profile?.revision||0;
   profileDirty.current=true;profileGeneration.current++;profileNow.current=value;setProfileState(value);

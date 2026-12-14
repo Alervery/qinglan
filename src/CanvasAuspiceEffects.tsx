@@ -22,18 +22,21 @@ const goldKey='qinglan-purpose-gold-v1';
 const goldMotionKey='qinglan-purpose-gold-motion-v1';
 const directionKey='qinglan-great-fortune-direction-v1';
 const emptyCounts=()=>({good:0,bad:0,gold:0});
+import {watchAlertSound} from './auspiceEffects';
+import {useCanvasPreferences,type CanvasPreferences} from './canvasPreferences';
 const mechanicalLightsKey='qinglan-mechanical-lights-v1';
-function loadMechanicalLights(){try{const saved=JSON.parse(localStorage.getItem(mechanicalLightsKey)||'null');return {enabled:saved?.enabled!==false,avoid:saved?.avoid!==false,sound:saved?.sound!==false};}catch{return {enabled:true,avoid:true,sound:true};}}
+function loadMechanicalLights(storage:CanvasPreferences){try{const saved=JSON.parse(storage.getItem(mechanicalLightsKey)||'null');return {enabled:saved?.enabled!==false,avoid:saved?.avoid!==false,sound:saved?.sound!==false};}catch{return {enabled:true,avoid:true,sound:true};}}
 
 
 function MechanicalCanvasAuspiceEffects({svg,chart,layoutKey,active,shape,inner,outer,motion,actor='client',controlsTarget,onTerm}:{onTerm?:(name:string)=>void;actor?:ActionRole;svg:RefObject<SVGSVGElement|null>;chart:Chart;layoutKey:string;active:boolean;shape:CanvasDesign['shape'];inner:number;outer:number;motion:boolean;controlsTarget?:HTMLElement|null}){
- const [initialLights]=useState(loadMechanicalLights);const [enabled,setEnabled]=useState(initialLights.enabled),[avoid,setAvoid]=useState(initialLights.avoid),[sound,setSound]=useState(initialLights.sound),[gold,setGold]=useState(()=>{try{return localStorage.getItem(goldKey)!=='false';}catch{return true;}}),[counts,setCounts]=useState(emptyCounts);
- useEffect(()=>{try{localStorage.setItem(mechanicalLightsKey,JSON.stringify({enabled,avoid,sound}));window.dispatchEvent(new Event('qinglan-light-preference'));}catch{}},[enabled,avoid,sound]);
+ const storage=useCanvasPreferences();
+ const [initialLights]=useState(()=>loadMechanicalLights(storage));const [enabled,setEnabled]=useState(initialLights.enabled),[avoid,setAvoid]=useState(initialLights.avoid),[sound,setSound]=useState(initialLights.sound),[gold,setGold]=useState(()=>{try{return storage.getItem(goldKey)!=='false';}catch{return true;}}),[counts,setCounts]=useState(emptyCounts);
+ useEffect(()=>{if(storage.readOnly)return;try{storage.setItem(mechanicalLightsKey,JSON.stringify({enabled,avoid,sound}));window.dispatchEvent(new Event('qinglan-light-preference'));}catch{}},[enabled,avoid,sound]);
  const [purpose]=useLocalPurpose(),[variant]=useLocalPurposeDetail(purpose);
  const scoringSystem=useScoringSystem(),qfdkPurpose=useQfdkPurpose();
- const [goldMotion,setGoldMotion]=useState(()=>{try{return localStorage.getItem(goldMotionKey)!=='false';}catch{return true;}});
- const [showDirections,setShowDirections]=useState(()=>{try{return localStorage.getItem(directionKey)!=='false';}catch{return true;}});
- useEffect(()=>{const sync=(e:StorageEvent)=>{if(e.key===goldKey||e.key===null){try{setGold(localStorage.getItem(goldKey)!=='false');}catch{}}if(e.key===directionKey||e.key===null){try{setShowDirections(localStorage.getItem(directionKey)!=='false');}catch{}}};window.addEventListener('storage',sync);return()=>window.removeEventListener('storage',sync);},[]);
+ const [goldMotion,setGoldMotion]=useState(()=>{try{return storage.getItem(goldMotionKey)!=='false';}catch{return true;}});
+ const [showDirections,setShowDirections]=useState(()=>{try{return storage.getItem(directionKey)!=='false';}catch{return true;}});
+ useEffect(()=>{const sync=(e:StorageEvent)=>{if(e.key===goldKey||e.key===null){try{setGold(storage.getItem(goldKey)!=='false');}catch{}}if(e.key===directionKey||e.key===null){try{setShowDirections(storage.getItem(directionKey)!=='false');}catch{}}};window.addEventListener('storage',sync);return()=>window.removeEventListener('storage',sync);},[]);
  const canGold=active&&chart.timeBasis?.scene!=='birth';
  const focusDoors=useMemo(()=>canGold?specialistFocusDoors(purpose,variant,scoringSystem):[],[canGold,purpose,variant,scoringSystem]);
  const fromCloud=cloudEdition&&!!cloudOrigin(chart);
@@ -47,7 +50,8 @@ function MechanicalCanvasAuspiceEffects({svg,chart,layoutKey,active,shape,inner,
  useLayoutEffect(()=>{
   const world=svg.current?.querySelector<SVGGElement>('[data-world]');if(!world)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');let layer:SVGGElement|null=null,inks:Element[]=[],underlays:SVGElement[]=[],directionOverlays:SVGElement[]=[],disposed=false,firstFrame=0,paintFrame=0;
-  const clear=()=>{layer?.remove();layer=null;for(const el of underlays)el.remove();underlays=[];for(const el of directionOverlays)el.remove();directionOverlays=[];for(const el of inks)el.removeAttribute('data-auspice-ink');inks=[];chime.current?.stop();};
+  const soundMode=watchAlertSound(world,chime.current!,reduced,avoid&&sound&&!storage.readOnly);
+  const clear=()=>{layer?.remove();layer=null;for(const el of underlays)el.remove();underlays=[];for(const el of directionOverlays)el.remove();directionOverlays=[];for(const el of inks)el.removeAttribute('data-auspice-ink');inks=[];soundMode.show(false);};
   const resetCounts=()=>{setCounts(v=>v.good||v.bad||v.gold?emptyCounts():v);world.dataset.auspiceCounts=JSON.stringify(emptyCounts());};
   const palaceOf=(el:Element)=>{
    const direct=el.closest('[data-cell-palace],[data-event-palace],[data-condition-palace],[data-square-owner]');
@@ -107,7 +111,7 @@ function MechanicalCanvasAuspiceEffects({svg,chart,layoutKey,active,shape,inner,
    const artwork=buildAuspiceArtwork(world,targets,prefix,{animate:goldMotion&&!reduced.matches});layer=artwork.layer;inks=artwork.inks;underlays=artwork.underlays;
    world.appendChild(layer);setCounts(artwork.counts);world.dataset.auspiceState='settled';world.dataset.auspiceFingerprint=chart.fingerprint;world.dataset.auspiceActor=actor;world.dataset.auspiceCounts=JSON.stringify(artwork.counts);
    world.dataset.goldPurpose=purpose;world.dataset.goldVariant=variant;world.dataset.goldActor='client';world.dataset.goldSystem=scoringSystem;world.dataset.goldQfdkPurpose=qfdkPurpose;
-   if(avoid&&sound&&artwork.counts.bad&&!reduced.matches&&world.closest('.canvas-workspace')?.getAttribute('data-upright-active')!=='true')chime.current?.start();
+   soundMode.show(artwork.counts.bad>0);
   };
   const scheduleDraw=()=>{if(firstFrame||paintFrame)return;firstFrame=requestAnimationFrame(()=>{firstFrame=0;paintFrame=requestAnimationFrame(()=>{paintFrame=0;draw();});});};
   const start=()=>{cancelAnimationFrame(firstFrame);cancelAnimationFrame(paintFrame);firstFrame=paintFrame=0;clear();resetCounts();world.dataset.fortuneDirections='[]';world.dataset.auspiceState='waiting';};
@@ -117,22 +121,19 @@ function MechanicalCanvasAuspiceEffects({svg,chart,layoutKey,active,shape,inner,
   const resize=svg.current?observeCanvasViewportResize(svg.current,scheduleDraw):null;
   document.fonts?.addEventListener('loadingdone',scheduleDraw);
   world.addEventListener('qinglan-motion-start',start);world.addEventListener('qinglan-motion-settled',scheduleDraw);document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',scheduleDraw);
-  const unlock=()=>{chime.current?.unlock();scheduleDraw();};
-  document.addEventListener('pointerdown',unlock,{once:true});
-  const workspace=world.closest('.canvas-workspace'),soundMode=new MutationObserver(()=>{if(workspace?.getAttribute('data-upright-active')==='true')chime.current?.stop();else scheduleDraw();});if(workspace)soundMode.observe(workspace,{attributes:true,attributeFilter:['data-upright-active']});
   scheduleDraw();
-  return()=>{soundMode.disconnect();document.removeEventListener('pointerdown',unlock);disposed=true;cancelAnimationFrame(firstFrame);cancelAnimationFrame(paintFrame);resize?.disconnect();document.fonts?.removeEventListener('loadingdone',scheduleDraw);clear();world.removeEventListener('qinglan-motion-start',start);world.removeEventListener('qinglan-motion-settled',scheduleDraw);document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',scheduleDraw);};
+  return()=>{soundMode.dispose();disposed=true;cancelAnimationFrame(firstFrame);cancelAnimationFrame(paintFrame);resize?.disconnect();document.fonts?.removeEventListener('loadingdone',scheduleDraw);clear();world.removeEventListener('qinglan-motion-start',start);world.removeEventListener('qinglan-motion-settled',scheduleDraw);document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',scheduleDraw);};
  },[svg,chart,layoutKey,active,enabled,avoid,sound,actor,plan,focusDoors,wonderLimits,bestDirections,shape,inner,outer,motion,purpose,variant,scoringSystem,qfdkPurpose,prefix,goldMotion]);
- const toggleGold=()=>setGold(v=>{const next=!v;try{localStorage.setItem(goldKey,String(next));window.dispatchEvent(new Event('qinglan-light-preference'));}catch{}return next;});
+ const toggleGold=()=>setGold(v=>{const next=!v;try{storage.setItem(goldKey,String(next));window.dispatchEvent(new Event('qinglan-light-preference'));}catch{}return next;});
  return <CanvasEffectControls target={controlsTarget}><div className="auspice-controls" data-canvas-control onPointerDown={e=>e.stopPropagation()}>
   <button aria-label="吉位蓝光" aria-pressed={enabled} onClick={()=>setEnabled(v=>!v)}><span className="auspice-orbit" aria-hidden="true"/>吉光</button>
   <button className="purpose-gold-toggle" aria-label="用事金光" aria-pressed={gold} disabled={!canGold} title={canGold?'按当前事项和主动客方的有效助力点亮':'请先切换到问事动态盘'} onClick={toggleGold}><span className="auspice-star" aria-hidden="true"/>用事金光</button>
-  <button aria-label="最佳方位高亮" aria-pressed={gold&&showDirections} disabled={!canGold||!gold} title={gold?'与分析与建议中的最佳方位一致':'开启用事金光后可使用'} onClick={()=>setShowDirections(v=>{try{localStorage.setItem(directionKey,String(!v));window.dispatchEvent(new Event('qinglan-light-preference'));}catch{}return !v;})}>最佳方位</button>
-  {gold&&canGold&&<button aria-label="重点金光动画" title="重点金光框内斜纹动画" aria-pressed={goldMotion} onClick={()=>setGoldMotion(v=>{try{localStorage.setItem(goldMotionKey,String(!v));}catch{}return !v;})}>{goldMotion?'☀ 动效开':'☀ 动效关'}</button>}
+  <button aria-label="最佳方位高亮" aria-pressed={gold&&showDirections} disabled={!canGold||!gold} title={gold?'与分析与建议中的最佳方位一致':'开启用事金光后可使用'} onClick={()=>setShowDirections(v=>{try{storage.setItem(directionKey,String(!v));window.dispatchEvent(new Event('qinglan-light-preference'));}catch{}return !v;})}>最佳方位</button>
+  {gold&&canGold&&<button aria-label="重点金光动画" title="重点金光框内斜纹动画" aria-pressed={goldMotion} onClick={()=>setGoldMotion(v=>{try{storage.setItem(goldMotionKey,String(!v));}catch{}return !v;})}>{goldMotion?'☀ 动效开':'☀ 动效关'}</button>}
   {active&&canvasTimeEvents(chart).map(event=><button type="button" key={event.name} className="canvas-time-event" data-canvas-time-event={event.name} aria-label={'解释'+event.name} onClick={()=>onTerm?.(event.name)} title={event.detail}>{event.name} · 本时</button>)}
   <button aria-label="避凶红光" aria-pressed={avoid} onClick={()=>{if(!avoid)chime.current?.unlock();setAvoid(v=>!v);}}><span className="auspice-shield" aria-hidden="true"/>避凶</button>
   {avoid&&<button aria-label="避凶提示音" aria-pressed={sound} onClick={()=>{if(!sound)chime.current?.unlock();setSound(v=>!v);}}>{sound?'♫ 轻声':'♪ 静音'}</button>}
-  <details><summary aria-label="吉凶光效说明">？</summary><div className="auspice-help"><b>最佳方位</b><p>与分析与建议中的最佳方位一致；多个方位并列时同时高亮。若没有可推荐的方位则不高亮。颜色透出原有五行底色。关闭用事金光会同时关闭方位高亮；开启金光后也可单独关闭方位高亮。</p><b>红 · 避凶</b><p>按传统分类和本局已成立的凶格标出具体凶项，也提示三奇实际受制。凶项只标在自身位置。专项评分的主用门（如博戏的伤门）不因传统身份亮红；实际成立的门迫、伏吟等另行标出。提示音可单独静音。</p><b>蓝 · 传统吉项</b><p>显示乙丙丁三奇及已接入的传统吉项、实际成立事件。开启避凶后，三奇入墓或干对受制时保留红色限制提示；蓝红可以并存。</p><b>金 · 本次有效助力</b><p>金光跟随所选评分体系和用途；qfdk 使用它自己的用途选择。ocean 按各宫能量和已计入的格局显示。机械金光以主动客方为准。零贡献、中性制化和未满足的组合不点金光；仍有作用的受制项会列出折损。金光不等于整宫判吉。</p><p>重点助力用明亮香槟金，其他助力用暖金色；色调只区分重点，不代表整宫吉凶。所有命中项用清晰框选；门与三奇另沿自身年轮格子加粗描边。边线带明暗隔离，在相近底色上也能分辨。重叠时金优先于蓝；三奇同时受金光标记时，金框外保留蓝边，红色限制仍保留。蓝光、红光及普通金框保持静态。重点有有效助力时，文字框内显示金色斜条纹；重点门与同宫有效三奇相助时，门格内增加向外散开的日晕，受制项不触发日晕。光效位于文字下方，可关闭；换盘中清除，落位后恢复。后台停止；减少动态效果时改为静态并静音。</p><small>蓝 {counts.good} · 金 {counts.gold} · 红 {counts.bad}</small></div></details>
+  <details><summary aria-label="吉凶光效说明">？</summary><div className="auspice-help"><b>最佳方位</b><p>与分析与建议中的最佳方位一致；多个方位并列时同时高亮，颜色透出原有五行底色。关闭用事金光会同时关闭方位高亮；开启金光后也可单独关闭。</p><b>红 · 避凶</b><p>按传统分类和本局已成立的凶格标出具体凶项与三奇受制。专项评分的主用门（如博戏的伤门）按该事项取用处理；实际成立的门迫、伏吟等另行标出。提示音可单独静音。</p><b>蓝 · 传统吉项</b><p>显示乙丙丁三奇及本局成立的传统吉格。开启避凶后，三奇入墓或干对受制时同时保留红色提示。</p><b>金 · 本次有效助力</b><p>金光标出本次用事的实际助力，跟随所选评分体系与用途（本地分析按主动客方计算）；零贡献、中性制化和未满足的组合不点金光，仍有作用的受制项列出折损。</p><p>亮金强调重点助力，暖金标出其他助力。门与三奇另沿年轮格子加粗描边；重叠时金优先于蓝，三奇同时亮金时外沿保留蓝边与红色限制。重点有有效助力时框内显示金色斜条纹，重点门与同宫有效三奇相助时门格内增加日晕。光效位于文字下方，可随时关闭；换盘中清除，落位后恢复，减少动态效果时改为静态并静音。</p><small>蓝 {counts.good} · 金 {counts.gold} · 红 {counts.bad}</small></div></details>
  </div></CanvasEffectControls>;
 }
 

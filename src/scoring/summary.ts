@@ -8,14 +8,14 @@ export function describeScoreCandidate(r:DirectionScore):string[]{
  const topSupport=c.log.filter(x=>x.id!=='base'&&x.delta>0).sort((a,b)=>b.delta-a.delta)[0];
  const topLimit=c.log.filter(x=>x.delta<0).sort((a,b)=>a.delta-b.delta)[0];
  if(c.caps.length&&c.raw!==null&&c.raw>c.upper){const applied=c.caps.filter(x=>x.max===c.upper);lines.push(`原始合计${c.raw}，受本模型最低上限${c.upper}限制，结果为${c.score}分。作用原因：${applied.map(x=>x.reason).join('；')}。`);}
- else lines.push(`本模型合计${c.score}分${c.caps.length?'；虽保留限制上限，本次合计未超过它，不是被较高上限压低':''}。`);
+ else lines.push(`本模型合计${c.score}分${c.caps.length?'；虽保留限制上限，本次合计未超过它，仍按合计分显示':''}。`);
  if(topSupport)lines.push(`主要支持项：${topSupport.reason}，工程记${topSupport.delta>0?'+':''}${topSupport.delta}。`);
  if(topLimit)lines.push(`主要制约项：${topLimit.reason}，工程记${topLimit.delta}。`);
  if(r.facts.actor==='unknown')lines.push('主客未定，没有把利客或利主直接转换为对你有利。');
  return lines;
 }
 export function buildLocalScoreSummary(report:ScoreReport):string[]{
- if(!report.directions.length)return ['本次没有可评分候选，不补造方位或时段。'];
+ if(!report.directions.length)return ['当前没有可比较的方位或时段。'];
  const native=report.directions[0].calculation.native;
  if(native)return [native.analysis.overall,...describeScoreCandidate(report.directions[0]),...(native.system==='ocean'?['整件事指数 '+native.analysis.questionScore+'；单宫能量另列。']:[])];
  if(report.directions.some(r=>r.calculation.assessment)){
@@ -24,9 +24,9 @@ export function buildLocalScoreSummary(report:ScoreReport):string[]{
  }
  const first=report.directions[0],ties=report.directions.filter(x=>x.rank===1);
  return [`${report.purposeName}：本次完整比较${report.windows}个时间片、${report.directions.length}个候选。首位${ties.length}项，最高${first.calculation.score}分；这只是本模型相对排序。`,
-  `先展示${first.direction}的依据便于核对，展示先后不代表并列项中更吉。${describeScoreCandidate(first).slice(1,3).join('')}`,
-  report.robustness.stableBest?'列出的三种参数扰动下首位集合相同；不能据此说已经统计校准。':`首位会随列出的参数扰动改变。请比较${report.robustness.candidateIds.length}项候选组，不强定唯一最佳。`,
-  ...(first.calculation.score!==null&&first.calculation.score<60?['最高候选仍未越过本模型的优选参考线，不能因为排第一就称大吉。']:[]),
-  ...(report.actor==='unknown'?['本次主客仍未定，相关未计项不是中性。']:[]),
+  `先展示${first.direction}的依据，同分项并列，展示先后不代表优劣。${describeScoreCandidate(first).slice(1,3).join('')}`,
+  ...(report.robustness.stableBest===null?[]:[report.robustness.stableBest?'参数变化时首选相同。':'参数变化时首选不同。']),
+  ...(first.calculation.score!==null&&first.calculation.score<60?['最高候选低于本模型优选参考线（60分），整体条件偏弱。']:[]),
+  ...(report.actor==='unknown'?['本次主客仍未定，主客相关条件暂未计分。']:[]),
  ];
 }
